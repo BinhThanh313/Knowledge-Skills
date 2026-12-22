@@ -1,50 +1,26 @@
 # Facade
 
-**Nhóm:** Structural · **Ý định:** Cung cấp **một interface đơn giản** cho một **hệ thống con phức tạp** gồm nhiều class.
+Nhóm: Structural. Ý định: cung cấp một interface đơn giản cho hệ thống con phức tạp gồm nhiều class.
 
-[← Danh sách pattern](README.md)
-
----
-
-## Output 1: Ví dụ thực tế, code mẫu, unit test
-
-### Vấn đề
-
-Đặt hàng cần phối hợp 5 service: kiểm tra kho, tính giá, thanh toán, tạo vận đơn, gửi email. Controller gọi trực tiếp từng cái:
+## Vấn đề
+Controller gọi thẳng 5 service (kho, giá, thanh toán, vận đơn, email), dễ phụ thuộc chặt và phải chép lại cùng chuỗi gọi ở mobile hoặc job nền. Ví dụ đời thực: nút "Xem phim" trên remote bật TV, HDMI, loa và tắt đèn.
 
 ```csharp
-public IActionResult Checkout(CartDto cart)
-{
-    if (!_inventory.IsAvailable(cart.Items)) return BadRequest();
-    var price = _pricing.Calculate(cart.Items, cart.Coupon);
-    var payment = _payment.Charge(cart.CustomerId, price);
-    if (!payment.Success) return BadRequest();
-    _inventory.Reserve(cart.Items);
-    var shipment = _shipping.CreateShipment(cart.Address);
-    _email.SendConfirmation(cart.CustomerId, shipment.TrackingCode);
-    return Ok();
-}
+if (!_inventory.IsAvailable(cart.Items)) return BadRequest();
+var price = _pricing.Calculate(cart.Items, cart.Coupon);
+if (!_payment.Charge(cart.CustomerId, price).Success) return BadRequest();
+_inventory.Reserve(cart.Items);
+var ship = _shipping.CreateShipment(cart.Address);
+_email.SendConfirmation(cart.CustomerId, ship.TrackingCode);
 ```
 
-Controller biết quá nhiều, phụ thuộc 5 service; app mobile hay job xử lý đơn lại phải chép y hệt chuỗi này.
-
-### Ví dụ đời thực
-
-**Nút "Xem phim" trên remote thông minh:** một nút bấm → bật TV, chuyển nguồn HDMI, bật loa, giảm đèn. Bạn không cần biết từng thiết bị hoạt động thế nào; muốn chỉnh riêng loa vẫn được.
-
-### Sơ đồ
+## Sơ đồ
 
 ```mermaid
 classDiagram
     class OrderFacade {
         +PlaceOrder(Cart cart) OrderResult
     }
-    class InventoryService
-    class PricingService
-    class PaymentService
-    class ShippingService
-    class EmailService
-    class CheckoutController
     CheckoutController --> OrderFacade
     OrderFacade --> InventoryService
     OrderFacade --> PricingService
@@ -53,136 +29,52 @@ classDiagram
     OrderFacade --> EmailService
 ```
 
-### Code mẫu
+## Code
 
 ```csharp
-public class OrderFacade(
-    IInventoryService inventory,
-    IPricingService pricing,
-    IPaymentService payment,
-    IShippingService shipping,
-    IEmailService email)
-{
-    public OrderResult PlaceOrder(Cart cart)
-    {
-        if (!inventory.IsAvailable(cart.Items))
-            return OrderResult.Fail("Hết hàng");
-
-        var price = pricing.Calculate(cart.Items, cart.Coupon);
-
-        var charge = payment.Charge(cart.CustomerId, price);
-        if (!charge.Success)
-            return OrderResult.Fail("Thanh toán thất bại");
-
-        inventory.Reserve(cart.Items);
-        var shipment = shipping.CreateShipment(cart.Address);
-        email.SendConfirmation(cart.CustomerId, shipment.TrackingCode);
-
-        return OrderResult.Ok(shipment.TrackingCode);
+public class OrderFacade(IInventoryService inv, IPricingService price, IPaymentService pay, IShippingService ship, IEmailService mail) {
+    public OrderResult PlaceOrder(Cart cart) {
+        if (!inv.IsAvailable(cart.Items)) return OrderResult.Fail("Hết hàng");
+        var total = price.Calculate(cart.Items, cart.Coupon);
+        if (!pay.Charge(cart.CustomerId, total).Success) return OrderResult.Fail("Thanh toán lỗi");
+        inv.Reserve(cart.Items);
+        var s = ship.CreateShipment(cart.Address);
+        mail.SendConfirmation(cart.CustomerId, s.TrackingCode);
+        return OrderResult.Ok(s.TrackingCode);
     }
 }
-
-// Controller giờ rất gọn
-public IActionResult Checkout(Cart cart, [FromServices] OrderFacade facade)
-{
-    var result = facade.PlaceOrder(cart);
-    return result.Success ? Ok(result) : BadRequest(result.Error);
-}
 ```
 
-### Unit test
-
-Facade điều phối nhiều service → dùng **mock** (vd. thư viện Moq hoặc NSubstitute) để kiểm tra **luồng gọi**:
+## Unit test
 
 ```csharp
 [Fact]
-public void PlaceOrder_OutOfStock_DoesNotCharge()
-{
-    // Arrange
-    var inventory = new Mock<IInventoryService>();
+public void PlaceOrder_OutOfStock_DoesNotCharge() {
+    var inventory = new Mock<IInventoryService>(); var payment = new Mock<IPaymentService>();
     inventory.Setup(i => i.IsAvailable(It.IsAny<List<Item>>())).Returns(false);
-    var payment = new Mock<IPaymentService>();
-
-    var facade = new OrderFacade(inventory.Object, Mock.Of<IPricingService>(),
-        payment.Object, Mock.Of<IShippingService>(), Mock.Of<IEmailService>());
-
-    // Act
-    var result = facade.PlaceOrder(new Cart());
-
-    // Assert
-    Assert.False(result.Success);
+    var facade = new OrderFacade(inventory.Object, Mock.Of<IPricingService>(), payment.Object, Mock.Of<IShippingService>(), Mock.Of<IEmailService>());
+    Assert.False(facade.PlaceOrder(new Cart()).Success);
     payment.Verify(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>()), Times.Never);
 }
-
-[Fact]
-public void PlaceOrder_PaymentFails_DoesNotReserveStock()
-{
-    // Arrange: kho còn hàng, thanh toán thất bại
-    // Assert: inventory.Verify(i => i.Reserve(...), Times.Never)
-}
 ```
 
-### Ưu / nhược
+## Ưu / nhược
 
 | Ưu | Nhược |
-|----|-------|
-| Client đơn giản, ít phụ thuộc | Facade có thể thành **God Object** nếu ôm quá nhiều |
-| Che giấu độ phức tạp của hệ thống con | Thêm một lớp trung gian |
-| Đổi bên trong hệ thống con không ảnh hưởng client | |
-| Hệ thống con vẫn dùng trực tiếp được khi cần | |
+| --- | --- |
+| Client gọn, ít phụ thuộc; che giấu độ phức tạp | Dễ thành God Object nếu ôm quá nhiều việc |
+| Đổi bên trong không ảnh hưởng client; vẫn gọi lẻ được | Thêm một lớp trung gian |
 
-**Phân biệt:**
-- **Facade vs Adapter:** Adapter làm **một** interface khớp với interface **có sẵn**; Facade tạo interface **mới, đơn giản hơn** cho **nhiều** class.
-- **Facade vs Mediator:** Facade chỉ là cửa vào một chiều; các service bên trong không biết Facade. Mediator thì các thành phần giao tiếp **qua** mediator.
+Không dùng khi: chỉ bọc một class duy nhất mà không đơn giản hóa gì.
+Dễ nhầm: Adapter làm khớp một interface có sẵn; Facade tạo interface mới đơn giản hơn cho nhiều class. Mediator điều phối giao tiếp hai chiều; Facade là cửa vào một chiều.
 
-**Ứng dụng kiến trúc:** Tầng **Application Service** trong N-tier / Clean Architecture thường đóng vai Facade; **public API của một module** trong Modular Monolith cũng là Facade.
+## Trong .NET
+- `File.ReadAllText` / `WriteAllText` (che `FileStream`, `StreamReader`).
+- `HttpClient` (socket, DNS, TLS, connection pool), `WebApplication.CreateBuilder`.
+- `DbContext` (change tracking, sinh SQL, kết nối, transaction).
 
----
-
-## Output 2: Ví dụ trong .NET
-
-| Nơi dùng | Che giấu điều gì |
-|----------|------------------|
-| `File.ReadAllText`, `File.WriteAllText` | Mở `FileStream`, tạo `StreamReader`, đọc, đóng |
-| `HttpClient` | Kết nối socket, DNS, TLS, pool kết nối, chuỗi handler |
-| `WebApplication.CreateBuilder(args)` | Cấu hình logging, configuration, DI, Kestrel mặc định |
-| `DbContext` (EF Core) | Change tracking, sinh SQL, quản lý kết nối, transaction |
-
-**`File.ReadAllText`**
-
-```csharp
-// Facade: một dòng
-string text = File.ReadAllText("data.txt");
-
-// Những gì nó che giấu
-using (var stream = new FileStream("data.txt", FileMode.Open, FileAccess.Read))
-using (var reader = new StreamReader(stream))
-{
-    string text2 = reader.ReadToEnd();
-}
-```
-
-**`DbContext`**
-
-```csharp
-db.Orders.Add(new Order { CustomerId = 1 });
-await db.SaveChangesAsync();   // mở kết nối, sinh INSERT, chạy transaction, cập nhật Id
-```
-
----
-
-## Output 3: Bài tập nâng cao
-
-**Đề:** **Facade đăng ký khóa học** cho hệ thống e-learning.
-
-Các service con: `IStudentService` (kiểm tra học viên tồn tại, bị khóa?), `ICourseService` (còn chỗ? đã đăng ký?), `IPaymentService`, `IEnrollmentRepository`, `INotificationService`.
-
-**Yêu cầu:**
-- [ ] `EnrollmentFacade.Enroll(int studentId, int courseId)` trả về `EnrollmentResult` (thành công / mã lỗi cụ thể).
-- [ ] Thứ tự: kiểm tra học viên → kiểm tra khóa học → thanh toán → lưu → thông báo.
-- [ ] Bước nào lỗi thì **dừng**, không gọi các bước sau.
-- [ ] Lưu đăng ký thất bại sau khi đã thanh toán → gọi `IPaymentService.Refund`.
-- [ ] Gửi thông báo lỗi **không** làm hỏng việc đăng ký (vẫn trả về thành công, ghi log).
-- [ ] Unit test (dùng mock) cho từng nhánh: học viên bị khóa, hết chỗ, đã đăng ký, thanh toán lỗi, lưu lỗi → hoàn tiền, thông báo lỗi.
-
-**Câu hỏi:** Facade này có vi phạm SRP không? Khi nào nên tách thành nhiều facade nhỏ?
+## Bài tập
+Viết `EnrollmentFacade.Enroll(int studentId, int courseId)` phối hợp `IStudentService`, `ICourseService`, `IPaymentService`, `IEnrollmentRepository`, `INotificationService`:
+- Thứ tự: kiểm tra học viên → khóa học → thanh toán → lưu → thông báo; bước nào lỗi thì dừng.
+- Lưu lỗi sau khi đã thanh toán thì gọi `Refund`; gửi thông báo lỗi vẫn trả thành công và ghi log.
+- Viết unit test (mock) cho từng nhánh lỗi và hoàn tiền.

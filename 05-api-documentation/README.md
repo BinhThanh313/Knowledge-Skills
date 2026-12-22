@@ -1,345 +1,115 @@
-# 05 · API Documentation (OpenAPI)
+# API Documentation (OpenAPI)
 
-> Cheatsheet ôn thi tự luận: **OpenAPI là gì → Cấu trúc file → Code-first vs Design-first → Trong ASP.NET Core → Viết tài liệu API tốt.**
+**OpenAPI Specification (OAS)**: chuẩn mô tả REST API dạng YAML/JSON, độc lập ngôn ngữ. Dùng để hiển thị tài liệu, sinh client/server, mock server, test, giúp FE và BE làm song song.
 
-## Mục lục
+| Tên | Nghĩa |
+| --- | --- |
+| Swagger 2.0 | Tên cũ của đặc tả (trước 2015, SmartBear) |
+| OpenAPI (3.0 / 3.1) | Tên mới sau khi chuyển cho Linux Foundation |
+| Swagger UI / Editor / Codegen | Bộ công cụ làm việc với OpenAPI |
 
-1. [Vì sao cần tài liệu API?](#1-vì-sao-cần-tài-liệu-api)
-2. [OpenAPI là gì?](#2-openapi-là-gì)
-3. [Cấu trúc một file OpenAPI](#3-cấu-trúc-một-file-openapi)
-4. [Code-first vs Design-first](#4-code-first-vs-design-first)
-5. [OpenAPI trong ASP.NET Core](#5-openapi-trong-aspnet-core)
-6. [Thiết kế & viết tài liệu REST API tốt](#6-thiết-kế--viết-tài-liệu-rest-api-tốt)
-7. [Câu hỏi tự luận thường gặp](#7-câu-hỏi-tự-luận-thường-gặp)
-8. [Bài luyện viết tay](#8-bài-luyện-viết-tay)
+Dễ nhầm: OpenAPI là đặc tả, Swagger là công cụ.
 
----
-
-## 1. Vì sao cần tài liệu API?
-
-API là **hợp đồng** giữa bên cung cấp (backend) và bên sử dụng (frontend, mobile, đối tác). Không có tài liệu:
-- Frontend phải đọc code backend hoặc hỏi liên tục.
-- Mỗi người hiểu một kiểu → tích hợp sai.
-- Đổi API làm hỏng client mà không ai biết.
-
-Tài liệu tốt cho phép: **làm song song** FE và BE, **sinh code client** tự động, **test** và **mock** API, onboarding người mới nhanh.
-
----
-
-## 2. OpenAPI là gì?
-
-**Định nghĩa:** **OpenAPI Specification (OAS)** là **chuẩn mô tả REST API** dạng máy đọc được (**YAML** hoặc **JSON**), không phụ thuộc ngôn ngữ lập trình. Từ một file OpenAPI có thể: hiển thị tài liệu, sinh code client/server, tạo mock server, kiểm thử.
-
-**OpenAPI vs Swagger (rất hay bị hỏi):**
-
-| | |
-|-|-|
-| **Swagger** | Tên gốc của đặc tả (đến **Swagger 2.0**), do SmartBear phát triển |
-| **OpenAPI** | Năm 2015 đặc tả được tặng cho Linux Foundation, đổi tên thành **OpenAPI** từ **3.0** (hiện có 3.1) |
-| **Swagger ngày nay** | Tên **bộ công cụ** làm việc với OpenAPI: **Swagger UI** (giao diện xem/thử API), **Swagger Editor**, **Swagger Codegen** |
-
-> Tóm lại: **OpenAPI là đặc tả, Swagger là công cụ.**
-
----
-
-## 3. Cấu trúc một file OpenAPI
-
-```mermaid
-flowchart TD
-    R[OpenAPI document] --> O[openapi: phiên bản]
-    R --> I[info: tên, mô tả, version API]
-    R --> S[servers: URL gốc]
-    R --> P[paths: các endpoint]
-    R --> C[components: thành phần dùng lại]
-    R --> SE[security: yêu cầu xác thực]
-    R --> T[tags: nhóm endpoint]
-    P --> OP[operation: get/post/put/delete]
-    OP --> PA[parameters]
-    OP --> RB[requestBody]
-    OP --> RS[responses]
-    C --> SC[schemas]
-    C --> SS[securitySchemes]
-```
-
-| Phần | Vai trò |
-|------|---------|
-| `openapi` | Phiên bản đặc tả (`3.0.3`, `3.1.0`) |
-| `info` | Tiêu đề, mô tả, **phiên bản của API**, liên hệ |
-| `servers` | URL các môi trường (dev, staging, production) |
-| `paths` | Danh sách endpoint, mỗi endpoint có các **operation** (HTTP method) |
-| `parameters` | Tham số: `in: path`, `query`, `header`, `cookie` |
-| `requestBody` | Dữ liệu gửi lên (POST/PUT) |
-| `responses` | Kết quả theo **mã trạng thái HTTP** |
-| `components/schemas` | Mô hình dữ liệu dùng lại, tham chiếu bằng `$ref` |
-| `components/securitySchemes` | Cách xác thực: API key, HTTP Bearer (JWT), OAuth2 |
-| `tags` | Nhóm endpoint để hiển thị gọn |
-
-### Ví dụ đầy đủ (YAML)
+## Cấu trúc file OpenAPI
+- `openapi`: phiên bản đặc tả (`3.0.3`, `3.1.0`).
+- `info`: tên, mô tả, version của API. `servers`: URL các môi trường. `tags`: nhóm endpoint.
+- `paths`: các endpoint, mỗi endpoint gồm operation (`get`/`post`/`put`/`delete`), `parameters` (`path`, `query`, `header`, `cookie`), `requestBody`, `responses` (theo mã HTTP), `security`.
+- `components`: `schemas` (dùng lại qua `$ref`), `securitySchemes` (API key, Bearer JWT, OAuth2).
 
 ```yaml
 openapi: 3.0.3
-info:
-  title: Shop API
-  description: API quản lý đơn hàng
-  version: 1.0.0
-servers:
-  - url: https://api.shop.vn/v1
-
+info: { title: Shop API, version: 1.0.0 }
+servers: [{ url: https://api.shop.vn/v1 }]
 paths:
   /orders/{orderId}:
     get:
       tags: [Orders]
       summary: Lấy chi tiết đơn hàng
-      operationId: getOrderById
       parameters:
-        - name: orderId
-          in: path
-          required: true
-          schema:
-            type: integer
+        - { name: orderId, in: path, required: true, schema: { type: integer } }
       responses:
         '200':
-          description: Thành công
+          description: OK
           content:
             application/json:
-              schema:
-                $ref: '#/components/schemas/Order'
-        '404':
-          description: Không tìm thấy đơn hàng
-      security:
-        - bearerAuth: []
-
-  /orders:
-    post:
-      tags: [Orders]
-      summary: Tạo đơn hàng mới
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CreateOrderRequest'
-      responses:
-        '201':
-          description: Đã tạo
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Order'
-        '400':
-          description: Dữ liệu không hợp lệ
-
+              schema: { $ref: '#/components/schemas/Order' }
+        '404': { description: Không tìm thấy }
+      security: [{ bearerAuth: [] }]
 components:
   schemas:
     Order:
       type: object
       properties:
-        id:          { type: integer, example: 101 }
-        customerId:  { type: integer, example: 7 }
-        totalAmount: { type: number, format: double, example: 250000 }
-        status:
-          type: string
-          enum: [Pending, Paid, Shipped, Cancelled]
-    CreateOrderRequest:
-      type: object
-      required: [customerId, items]
-      properties:
-        customerId: { type: integer }
-        items:
-          type: array
-          minItems: 1
-          items:
-            type: object
-            properties:
-              productId: { type: integer }
-              quantity:  { type: integer, minimum: 1 }
+        id: { type: integer, example: 101 }
+        totalAmount: { type: number, example: 250000 }
+        status: { type: string, enum: [Pending, Paid, Shipped, Cancelled] }
   securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
 ```
 
-> **`$ref`** giúp định nghĩa schema **một lần**, dùng lại nhiều nơi (DRY).
+## Code-first vs Design-first
 
----
+| Tiêu chí | Code-first | Design-first (API-first) |
+| --- | --- | --- |
+| Cách làm | Viết code trước, sinh OpenAPI từ code | Viết OpenAPI trước, code theo spec |
+| Ưu | Nhanh, tài liệu luôn khớp code | FE/BE làm song song (mock), review hợp đồng sớm |
+| Nhược | FE phải chờ BE | Tốn công viết và giữ code khớp spec |
+| Phù hợp | Team nhỏ, API nội bộ | API công khai, nhiều team, đối tác |
 
-## 4. Code-first vs Design-first
-
-| | **Code-first** | **Design-first** (API-first) |
-|-|----------------|------------------------------|
-| Cách làm | Viết code trước, **sinh** OpenAPI từ code | Viết file OpenAPI trước, rồi **code theo** |
-| Ưu | Nhanh, tài liệu luôn khớp code | FE/BE làm **song song** từ đầu (dùng mock server); thống nhất hợp đồng sớm; review API trước khi code |
-| Nhược | FE phải chờ BE; thiết kế API bị ảnh hưởng bởi code | Tốn công viết spec; phải giữ code khớp với spec |
-| Phù hợp | Team nhỏ, API nội bộ | API công khai, nhiều team, đối tác bên ngoài |
-
-```mermaid
-flowchart LR
-    subgraph Code-first
-        A1[Viết code] --> A2[Sinh OpenAPI] --> A3[FE đọc tài liệu]
-    end
-    subgraph Design-first
-        B1[Viết OpenAPI] --> B2[Review hợp đồng]
-        B2 --> B3[BE code theo spec]
-        B2 --> B4[FE dùng mock server]
-    end
-```
-
----
-
-## 5. OpenAPI trong ASP.NET Core
-
-| Công cụ | Ghi chú |
-|---------|---------|
-| **Microsoft.AspNetCore.OpenApi** | Có sẵn từ **.NET 9**: `AddOpenApi()` + `MapOpenApi()` sinh `/openapi/v1.json` |
-| **Swashbuckle** | Thư viện phổ biến trước đây, kèm Swagger UI |
-| **NSwag** | Sinh OpenAPI + sinh code client C#/TypeScript |
-| **Scalar**, **Swagger UI** | Giao diện xem và thử API |
-
-**Code-first với .NET 9+**
+## Trong ASP.NET Core
+Công cụ: `Microsoft.AspNetCore.OpenApi` (có sẵn từ .NET 9, sinh `/openapi/v1.json`), Swashbuckle, NSwag (sinh client C#/TS), Scalar hoặc Swagger UI (giao diện xem/thử).
 
 ```csharp
-var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
-
 var app = builder.Build();
-app.MapOpenApi();                        // GET /openapi/v1.json
-
+app.MapOpenApi();
 app.MapGet("/orders/{id:int}", (int id) => Results.Ok(new Order(id, 250_000)))
-   .WithName("GetOrderById")
-   .WithSummary("Lấy chi tiết đơn hàng")
-   .WithTags("Orders")
-   .Produces<Order>(StatusCodes.Status200OK)
-   .Produces(StatusCodes.Status404NotFound);
-
-app.Run();
+   .WithSummary("Lấy chi tiết đơn hàng").WithTags("Orders")
+   .Produces<Order>(200).Produces(404);
 ```
 
-**Với Controller: mô tả bằng attribute và XML comment**
+Với Controller dùng `[ProducesResponseType<OrderDto>(200)]` và XML comment `/// <summary>`.
 
-```csharp
-[ApiController]
-[Route("api/[controller]")]
-public class OrdersController : ControllerBase
-{
-    /// <summary>Lấy chi tiết đơn hàng</summary>
-    /// <param name="id">Mã đơn hàng</param>
-    [HttpGet("{id:int}")]
-    [ProducesResponseType<OrderDto>(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public ActionResult<OrderDto> Get(int id) { ... }
-}
-```
+## Thiết kế REST API và tài liệu
+- URL: danh từ số nhiều, kebab-case (`/orders`, `/orders/101`, `/customers/7/orders`, `/order-items`), không dùng động từ (`/getAllOrders`, `/createOrder`).
+- Versioning: URL (`/v1/orders`, phổ biến nhất), query (`?api-version=1.0`), hoặc header (`X-Api-Version: 1`). Breaking change (xóa field, đổi kiểu) thì tăng version chính.
+- Checklist endpoint: `summary`/`description`, kiểu và bắt buộc của tham số, schema kèm `example`, liệt kê đủ mã lỗi, yêu cầu xác thực, ràng buộc (`minLength`, `minimum`, `enum`), phân trang (`?page=1&pageSize=20`).
 
----
+**Idempotent**: gọi nhiều lần cho cùng kết quả như gọi một lần.
 
-## 6. Thiết kế & viết tài liệu REST API tốt
+| Method | Ý nghĩa | Idempotent |
+| --- | --- | --- |
+| GET | Đọc | Có |
+| POST | Tạo mới | Không |
+| PUT | Thay thế toàn bộ | Có |
+| PATCH | Sửa một phần | Không (thường) |
+| DELETE | Xóa | Có |
 
-### Quy ước đặt URL
+| Mã | Nghĩa / Dùng khi |
+| --- | --- |
+| 200 OK / 201 Created / 204 No Content | Thành công / Đã tạo (POST, kèm `Location`) / Không có body (DELETE) |
+| 400 Bad Request | Dữ liệu sai (validate lỗi) |
+| 401 Unauthorized | Chưa xác thực (thiếu/sai token) |
+| 403 Forbidden | Đã đăng nhập nhưng không có quyền |
+| 404 Not Found / 409 Conflict | Không tìm thấy / Xung đột (vd. trùng email) |
+| 422 Unprocessable Entity / 500 | Đúng định dạng nhưng sai nghiệp vụ / Lỗi server |
 
-| ✅ Nên | ❌ Không nên |
-|--------|-------------|
-| `GET /orders` | `GET /getAllOrders` |
-| `GET /orders/101` | `GET /order?id=101` (cho tài nguyên cụ thể) |
-| `POST /orders` | `POST /createOrder` |
-| `GET /customers/7/orders` | `GET /getOrdersOfCustomer?cid=7` |
-| Danh từ số nhiều, kebab-case: `/order-items` | Động từ trong URL |
-
-### HTTP method
-
-| Method | Ý nghĩa | Idempotent? |
-|--------|---------|-------------|
-| `GET` | Đọc | ✅ |
-| `POST` | Tạo mới | ❌ |
-| `PUT` | Thay thế toàn bộ | ✅ |
-| `PATCH` | Sửa một phần | ❌ (thường) |
-| `DELETE` | Xóa | ✅ |
-
-**Idempotent:** gọi nhiều lần cho cùng kết quả như gọi một lần.
-
-### Mã trạng thái HTTP cần nhớ
-
-| Mã | Ý nghĩa | Khi nào |
-|----|---------|---------|
-| `200 OK` | Thành công | GET, PUT, PATCH |
-| `201 Created` | Đã tạo | POST (kèm header `Location`) |
-| `204 No Content` | Thành công, không có body | DELETE |
-| `400 Bad Request` | Dữ liệu sai | Validate thất bại |
-| `401 Unauthorized` | **Chưa xác thực** | Thiếu / sai token |
-| `403 Forbidden` | **Không có quyền** | Đã đăng nhập nhưng không đủ quyền |
-| `404 Not Found` | Không tìm thấy | |
-| `409 Conflict` | Xung đột | Email đã tồn tại |
-| `422 Unprocessable Entity` | Đúng định dạng nhưng sai nghiệp vụ | |
-| `500 Internal Server Error` | Lỗi server | |
-
-### Định dạng lỗi thống nhất: Problem Details (RFC 9457)
-
+Lỗi thống nhất theo Problem Details (RFC 9457), bật trong ASP.NET Core bằng `AddProblemDetails()`:
 ```json
-{
-  "type": "https://api.shop.vn/errors/validation",
-  "title": "Dữ liệu không hợp lệ",
-  "status": 400,
-  "errors": { "items": ["Đơn hàng phải có ít nhất 1 sản phẩm"] }
-}
+{ "type": "https://api.shop.vn/errors/validation", "title": "Dữ liệu không hợp lệ", "status": 400, "errors": { "items": ["Cần ít nhất 1 sản phẩm"] } }
 ```
 
-ASP.NET Core hỗ trợ sẵn: `builder.Services.AddProblemDetails();`
+## Câu hỏi hay ra
+1. OpenAPI là gì? Phân biệt OpenAPI và Swagger.
+   - Chuẩn mô tả REST API YAML/JSON (lợi ích: tài liệu, sinh code, mock, test); OpenAPI là đặc tả, Swagger là bộ công cụ (Swagger 2.0 là tên cũ).
+2. Trình bày cấu trúc file OpenAPI và viết YAML cho một endpoint.
+   - Nêu `openapi`, `info`, `servers`, `paths`, `components` (`schemas`, `securitySchemes`), `$ref`, kèm một endpoint `GET /resource/{id}` có 200/404 và security.
+3. So sánh Code-first và Design-first.
+   - Kẻ bảng cách làm, ưu/nhược, trường hợp phù hợp.
+4. Phân biệt 401 và 403; PUT và PATCH; idempotent là gì?
+   - 401 chưa xác thực, 403 thiếu quyền; PUT thay toàn bộ, PATCH sửa một phần; idempotent là gọi n lần như gọi 1 lần.
 
-### Versioning
-
-| Cách | Ví dụ |
-|------|-------|
-| URL (phổ biến nhất) | `/v1/orders` |
-| Query string | `/orders?api-version=1.0` |
-| Header | `X-Api-Version: 1` |
-
-Thay đổi **phá vỡ** (breaking change: xóa field, đổi kiểu, đổi nghĩa) → tăng version chính.
-
-### Checklist một endpoint được tài liệu hóa tốt
-
-- [ ] `summary` + `description` rõ ràng
-- [ ] Mọi tham số có kiểu, bắt buộc/không, mô tả
-- [ ] Request/response có **schema** + **ví dụ** (`example`)
-- [ ] Liệt kê **tất cả** mã lỗi có thể trả về, không chỉ `200`
-- [ ] Ghi rõ yêu cầu xác thực
-- [ ] Ràng buộc: `minLength`, `minimum`, `enum`, `format`
-- [ ] Phân trang cho danh sách: `?page=1&pageSize=20`
-
----
-
-## 7. Câu hỏi tự luận thường gặp
-
-<details><summary><b>Câu 1.</b> OpenAPI là gì? Phân biệt OpenAPI và Swagger.</summary>
-
-Định nghĩa + lợi ích (tài liệu, sinh code, mock, test) + bảng phân biệt (đặc tả vs bộ công cụ, đổi tên từ 3.0).
-</details>
-
-<details><summary><b>Câu 2.</b> Trình bày cấu trúc của một file OpenAPI. Viết đặc tả cho một endpoint.</summary>
-
-Vẽ sơ đồ cây các phần chính → giải thích từng phần → viết YAML cho một `GET /resource/{id}` có tham số path, response 200 tham chiếu schema, response 404, security.
-</details>
-
-<details><summary><b>Câu 3.</b> So sánh Code-first và Design-first.</summary>
-
-Bảng so sánh + sơ đồ luồng + nêu khi nào chọn cách nào.
-</details>
-
-<details><summary><b>Câu 4.</b> Thiết kế API cho chức năng X (vd. quản lý sản phẩm).</summary>
-
-Bảng endpoint (method, URL, mô tả, mã trạng thái) → schema request/response → định dạng lỗi → phân trang → xác thực.
-</details>
-
-<details><summary><b>Câu 5.</b> Phân biệt 401 và 403; PUT và PATCH; idempotent là gì?</summary>
-
-401 = chưa biết bạn là ai; 403 = biết bạn là ai nhưng không cho phép. PUT thay toàn bộ, PATCH sửa một phần. Idempotent: gọi n lần = gọi 1 lần.
-</details>
-
----
-
-## 8. Bài luyện viết tay
-
-1. Thiết kế bảng endpoint cho **quản lý sản phẩm**: liệt kê, xem chi tiết, tạo, sửa, xóa, tìm theo danh mục có phân trang. Ghi method, URL, mã trạng thái thành công và lỗi.
-2. Viết YAML OpenAPI cho `POST /products`: request có `name` (bắt buộc, 3–100 ký tự), `price` (> 0), `categoryId`; response `201`, `400`, `409` (trùng tên); xác thực bằng JWT.
-3. Viết body lỗi dạng Problem Details khi `price = -5`.
-
-Tiếp theo: [06 · Architecture & Code Structure](../06-architecture/)
+## Bài tập
+1. Thiết kế bảng endpoint quản lý sản phẩm (liệt kê, xem, tạo, sửa, xóa, tìm theo danh mục có phân trang) kèm method, URL và mã trạng thái.
+2. Viết YAML OpenAPI cho `POST /products` (`name` bắt buộc 3–100 ký tự, `price` > 0, `categoryId`; response 201, 400, 409; JWT).
+3. Viết body lỗi Problem Details khi `price = -5`.
