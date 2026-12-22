@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# .NET
+bin/
+obj/
+.vs/
+*.user
+TestResults/
