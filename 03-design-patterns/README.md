@@ -9,7 +9,7 @@
 | Behavioral | [Chain of Responsibility](docs/chain-of-responsibility.md) | Chuyển request qua chuỗi handler | Tổng đài chuyển cấp | Middleware pipeline |
 | Behavioral | [Template Method](docs/template-method.md) | Lớp cha giữ khung, lớp con điền bước | Công thức pha đồ uống | `BackgroundService` |
 | Creational | [Factory Method](docs/factory-method.md) | Giao việc tạo object cho lớp con/hàm riêng | Gọi món theo tên | `ILoggerFactory`, `IHttpClientFactory` |
-| Creational | [Builder](builder.md) | Tạo object phức tạp từng bước | Gọi bánh mì chọn từng lớp | `StringBuilder`, `WebApplicationBuilder` |
+| Creational | [Builder](docs/builder.md) | Tạo object phức tạp từng bước | Gọi bánh mì chọn từng lớp | `StringBuilder`, `WebApplicationBuilder` |
 | Creational | [Singleton](singleton.md) | Đảm bảo một class chỉ có một instance | Một quốc gia một chính phủ | `AddSingleton`, `Lazy<T>` |
 | Structural | [Adapter](adapter.md) | Đổi interface này sang interface client cần | Cục chuyển ổ cắm | `StreamReader` |
 | Structural | [Decorator](decorator.md) | Bọc object để thêm hành vi | Cà phê thêm sữa, kem | `GZipStream`, `BufferedStream` |
