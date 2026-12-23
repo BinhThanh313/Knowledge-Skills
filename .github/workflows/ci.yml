@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: dotnet test 03-design-patterns/src/DesignPatterns.sln
+      - run: dotnet test 03-design-patterns
 
   links:
     runs-on: ubuntu-latest
@@ -22,5 +22,5 @@ jobs:
       - name: Check internal Markdown links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --exclude-path 03-design-patterns/docs/_template './**/*.md'
+          args: --offline --no-progress './**/*.md'
           fail: true
