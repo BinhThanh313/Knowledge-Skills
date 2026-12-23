@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Cà phê thêm sữa rồi thêm kem, tương ứng các repository bọc lồng nhau">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text x="30" y="34" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Đời thực</text>
+  <text x="30" y="305" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Trong code</text>
+  <path d="M30 275H930" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M136 156H204L200 190H140Z" fill="#7c4a21" stroke="#7c4a21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M124 84L142 192H198L216 84" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="170" y="222" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Cà phê đen</text>
+  <text x="170" y="245" font-size="16" fill="#334155" text-anchor="middle" font-weight="400">25.000đ</text>
+  <path d="M250 140L395 140" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="322" y="122" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">bọc thêm</text>
+  <path d="M446 156H514L510 190H450Z" fill="#7c4a21" stroke="#7c4a21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M442 122H518L514 156H446Z" fill="#e7c9a0" stroke="#7c4a21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M434 84L452 192H508L526 84" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="480" y="222" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">+ Sữa</text>
+  <text x="480" y="245" font-size="16" fill="#334155" text-anchor="middle" font-weight="400">30.000đ</text>
+  <path d="M560 140L705 140" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="632" y="122" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">bọc thêm</text>
+  <path d="M756 156H824L820 190H760Z" fill="#7c4a21" stroke="#7c4a21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M752 122H828L824 156H756Z" fill="#e7c9a0" stroke="#7c4a21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M748 88H832L828 122H752Z" fill="#fff7ed" stroke="#7c4a21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M744 84L762 192H818L836 84" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="790" y="222" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">+ Kem</text>
+  <text x="790" y="245" font-size="16" fill="#334155" text-anchor="middle" font-weight="400">40.000đ</text>
+  <rect x="30" y="385" width="130" height="62" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="95.0" y="422.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Client</text>
+  <path d="M162 416L216 416" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="220" y="325" width="710" height="180" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+  <text x="240" y="350" font-size="17" fill="#0f172a" text-anchor="start" font-weight="600">LoggingProductRepository</text>
+  <text x="240" y="374" font-size="14" fill="#334155" text-anchor="start" font-weight="400">ghi log</text>
+  <rect x="440" y="368" width="470" height="122" rx="10" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/>
+  <text x="460" y="393" font-size="17" fill="#0f172a" text-anchor="start" font-weight="600">CachedProductRepository</text>
+  <text x="460" y="417" font-size="14" fill="#334155" text-anchor="start" font-weight="400">nhớ kết quả</text>
+  <rect x="630" y="412" width="262" height="62" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="761.0" y="438.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">InMemoryProductRepository</text><text x="761.0" y="460.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">object gốc</text>
+  <text x="480" y="540" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Lớp nào cũng cùng interface, nên bọc thêm mà client không biết.</text>
+</svg>

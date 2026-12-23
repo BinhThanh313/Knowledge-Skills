@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Một nút trên remote điều khiển bốn thiết bị, tương ứng OrderFacade gọi năm service">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="680" fill="#ffffff"/>
+  <text x="30" y="34" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Đời thực</text>
+  <text x="30" y="345" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Trong code</text>
+  <path d="M30 315H930" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="110" y="65" width="80" height="190" rx="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="150" cy="105" r="17" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+  <path d="M145 97L158 105L145 113Z" fill="#c2410c" stroke="#c2410c" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="133" cy="150" r="8" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="167" cy="150" r="8" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="133" cy="182" r="8" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="167" cy="182" r="8" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="133" cy="214" r="8" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="167" cy="214" r="8" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="150" y="282" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Bấm "Xem phim"</text>
+  <path d="M205 130L555 81" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="560" y="60" width="250" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="685.0" y="87.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Bật TV</text>
+  <path d="M205 130L555 138" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="560" y="117" width="250" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="685.0" y="144.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Chọn cổng HDMI</text>
+  <path d="M205 130L555 195" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="560" y="174" width="250" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="685.0" y="201.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Bật loa</text>
+  <path d="M205 130L555 252" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="560" y="231" width="250" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="685.0" y="258.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Tắt đèn</text>
+  <rect x="30" y="455" width="200" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="130.0" y="487.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">CheckoutController</text><text x="130.0" y="509.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">PlaceOrder(cart)</text>
+  <path d="M232 492L316 492" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="320" y="445" width="200" height="94" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="420.0" y="487.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">OrderFacade</text><text x="420.0" y="509.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">biết thứ tự gọi</text>
+  <path d="M522 492L636 376" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="640" y="355" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="382.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IInventoryService</text>
+  <path d="M522 492L636 432" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="640" y="411" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="438.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IPricingService</text>
+  <path d="M522 492L636 488" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="640" y="467" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="494.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IPaymentService</text>
+  <path d="M522 492L636 544" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="640" y="523" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="550.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IShippingService</text>
+  <path d="M522 492L636 600" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="640" y="579" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="606.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IEmailService</text>
+  <text x="480" y="660" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Client chỉ gọi một chỗ, phần phức tạp nằm sau cửa.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Tổng đài chuyển cuộc gọi lên từng cấp, tương ứng chuỗi TeamLead, Manager, Director">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <text x="30" y="34" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Đời thực</text>
+  <text x="30" y="300" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Trong code</text>
+  <path d="M30 270H930" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="120" cy="110" r="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><path d="M92 168V156Q92 132 120 132Q148 132 148 156V168Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="205" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Khách hàng</text>
+  <path d="M165 140L310 140" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="238" y="122" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">Gọi tổng đài</text>
+  <circle cx="360" cy="110" r="16" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><path d="M332 168V156Q332 132 360 132Q388 132 388 156V168Z" fill="#ffedd5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="360" y="205" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Nhân viên</text>
+  <path d="M405 140L550 140" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="478" y="122" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">Không xử lý được</text>
+  <circle cx="600" cy="110" r="16" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><path d="M572 168V156Q572 132 600 132Q628 132 628 156V168Z" fill="#ffedd5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="205" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Trưởng nhóm</text>
+  <path d="M645 140L790 140" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="718" y="122" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">Không xử lý được</text>
+  <circle cx="840" cy="110" r="16" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><path d="M812 168V156Q812 132 840 132Q868 132 868 156V168Z" fill="#ffedd5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="840" y="205" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Quản lý</text>
+  <text x="840" y="232" font-size="15" fill="#15803d" text-anchor="middle" font-weight="600">Xử lý xong, dừng lại</text>
+  <text x="80" y="363" font-size="18" fill="#1d4ed8" text-anchor="middle" font-weight="700">30 triệu</text>
+  <path d="M35 382L125 382" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="130" y="347" width="165" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="212.5" y="377.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">TeamLead</text><text x="212.5" y="399.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">đến 1 triệu</text>
+  <path d="M297 382L350 382" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="324" y="366" font-size="14" fill="#334155" text-anchor="middle" font-weight="400" font-family="Consolas, monospace">next</text>
+  <rect x="355" y="347" width="165" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="437.5" y="377.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Manager</text><text x="437.5" y="399.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">đến 10 triệu</text>
+  <path d="M522 382L575 382" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="549" y="366" font-size="14" fill="#334155" text-anchor="middle" font-weight="400" font-family="Consolas, monospace">next</text>
+  <rect x="580" y="347" width="165" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="662.5" y="377.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Director</text><text x="662.5" y="399.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">đến 50 triệu</text>
+  <path d="M747 382L800 382" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="774" y="366" font-size="14" fill="#334155" text-anchor="middle" font-weight="400" font-family="Consolas, monospace">next</text>
+  <rect x="805" y="347" width="125" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/><text x="867.5" y="388.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Từ chối</text>
+  <path d="M662 420L662 455" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="662" y="480" font-size="16" fill="#15803d" text-anchor="middle" font-weight="600">trả "Giám đốc"</text>
+  <text x="480" y="520" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Mỗi mắc xích tự quyết: xử lý hoặc chuyển tiếp.</text>
+</svg>

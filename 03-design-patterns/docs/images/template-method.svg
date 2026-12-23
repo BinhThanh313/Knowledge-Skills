@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Pha trà và cà phê cùng quy trình, tương ứng CsvExporter và HtmlExporter dùng chung khung Export">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="570" fill="#ffffff"/>
+  <text x="30" y="34" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Đời thực</text>
+  <text x="30" y="320" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Trong code</text>
+  <path d="M30 290H930" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="80" y="108" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="700">Trà</text>
+  <rect x="150" y="70" width="165" height="62" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="232.5" y="107.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Đun nước</text>
+  <path d="M318 101L347 101" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="350" y="70" width="165" height="62" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="432.5" y="107.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Ngâm lá trà</text>
+  <path d="M518 101L547 101" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="550" y="70" width="165" height="62" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="632.5" y="107.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Rót ra ly</text>
+  <path d="M718 101L747 101" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="750" y="70" width="165" height="62" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="832.5" y="107.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Thêm chanh</text>
+  <text x="80" y="203" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="700">Cà phê</text>
+  <rect x="150" y="165" width="165" height="62" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="232.5" y="202.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Đun nước</text>
+  <path d="M318 196L347 196" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="350" y="165" width="165" height="62" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="432.5" y="202.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Lọc bột cà phê</text>
+  <path d="M518 196L547 196" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="550" y="165" width="165" height="62" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="632.5" y="202.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Rót ra ly</text>
+  <path d="M718 196L747 196" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="750" y="165" width="165" height="62" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="832.5" y="202.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Thêm sữa</text>
+  <rect x="330" y="250" width="16" height="16" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="354" y="264" font-size="15" fill="#334155" text-anchor="start" font-weight="400">bước chung</text>
+  <rect x="490" y="250" width="16" height="16" rx="3" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="514" y="264" font-size="15" fill="#334155" text-anchor="start" font-weight="400">bước lớp con tự viết</text>
+  <text x="480" y="335" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">ReportExporter.Export(): thứ tự cố định</text>
+  <text x="80" y="391" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="700">Csv</text>
+  <rect x="150" y="355" width="165" height="62" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="232.5" y="381.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Lọc dữ liệu</text><text x="232.5" y="403.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">Amount &gt; 0</text>
+  <path d="M318 386L347 386" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="350" y="355" width="165" height="62" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="432.5" y="381.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">FormatHeader</text><text x="432.5" y="403.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">Product,Amount</text>
+  <path d="M518 386L547 386" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="550" y="355" width="165" height="62" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="632.5" y="381.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">FormatBody</text><text x="632.5" y="403.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">"Pen",10</text>
+  <path d="M718 386L747 386" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="750" y="355" width="165" height="62" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="832.5" y="381.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">FormatFooter</text><text x="832.5" y="403.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">mặc định: rỗng</text>
+  <text x="80" y="476" font-size="20" fill="#0f172a" text-anchor="middle" font-weight="700">Html</text>
+  <rect x="150" y="440" width="165" height="62" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="232.5" y="466.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Lọc dữ liệu</text><text x="232.5" y="488.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">Amount &gt; 0</text>
+  <path d="M318 471L347 471" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="350" y="440" width="165" height="62" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="432.5" y="466.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">FormatHeader</text><text x="432.5" y="488.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">&lt;table&gt;</text>
+  <path d="M518 471L547 471" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="550" y="440" width="165" height="62" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="632.5" y="466.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">FormatBody</text><text x="632.5" y="488.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">&lt;tr&gt;...&lt;/tr&gt;</text>
+  <path d="M718 471L747 471" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="750" y="440" width="165" height="62" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="832.5" y="466.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">FormatFooter</text><text x="832.5" y="488.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">&lt;/table&gt;</text>
+  <text x="480" y="550" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Lớp cha giữ khung, lớp con chỉ điền bước khác biệt.</text>
+</svg>

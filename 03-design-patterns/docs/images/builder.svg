@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Làm bánh mì từng lớp, tương ứng EmailBuilder tạo Email từng bước">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="470" fill="#ffffff"/>
+  <text x="30" y="34" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Đời thực</text>
+  <text x="30" y="285" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Trong code</text>
+  <path d="M30 255H930" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M65 175h110v-10q0 -8 -8 -8h-94q-8 0 -8 8Z" fill="#fcd9a5" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="212" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Bánh</text>
+  <path d="M195 150L285 150" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M305 175h110v-10q0 -8 -8 -8h-94q-8 0 -8 8Z" fill="#fcd9a5" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="302" y="143" width="116" height="13" rx="6" fill="#b45309"/>
+  <text x="360" y="212" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">+ Nhân thịt</text>
+  <path d="M435 150L525 150" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M545 175h110v-10q0 -8 -8 -8h-94q-8 0 -8 8Z" fill="#fcd9a5" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="542" y="143" width="116" height="13" rx="6" fill="#b45309"/><path d="M540 138q10 -10 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="212" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">+ Rau</text>
+  <path d="M675 150L765 150" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M785 175h110v-10q0 -8 -8 -8h-94q-8 0 -8 8Z" fill="#fcd9a5" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="782" y="143" width="116" height="13" rx="6" fill="#b45309"/><path d="M780 138q10 -10 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M785 129h110q0 -34 -55 -34t-55 34Z" fill="#fcd9a5" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="840" y="212" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">+ Nắp bánh</text>
+  <rect x="30" y="330" width="155" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="107.5" y="360.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">.To(...)</text><text x="107.5" y="382.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">"a@x.com"</text>
+  <path d="M187 365L214 365" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="217" y="330" width="155" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="294.5" y="360.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">.Subject(...)</text><text x="294.5" y="382.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">"Báo cáo"</text>
+  <path d="M374 365L401 365" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="404" y="330" width="155" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="481.5" y="360.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">.HighPriority()</text><text x="481.5" y="382.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">ưu tiên cao</text>
+  <path d="M561 365L588 365" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="591" y="330" width="140" height="70" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="661.0" y="360.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">.Build()</text><text x="661.0" y="382.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">kiểm tra hợp lệ</text>
+  <path d="M733 365L776 365" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="780" y="330" width="150" height="70" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="855.0" y="360.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Email</text><text x="855.0" y="382.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">bất biến</text>
+  <text x="480" y="450" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Chọn từng bước theo ý mình, chỉ lấy kết quả khi đã đủ.</text>
+</svg>
