@@ -11,7 +11,7 @@
 | Creational | [Factory Method](docs/factory-method.md) | Giao việc tạo object cho lớp con/hàm riêng | Gọi món theo tên | `ILoggerFactory`, `IHttpClientFactory` |
 | Creational | [Builder](docs/builder.md) | Tạo object phức tạp từng bước | Gọi bánh mì chọn từng lớp | `StringBuilder`, `WebApplicationBuilder` |
 | Creational | [Singleton](docs/singleton.md) | Đảm bảo một class chỉ có một instance | Một quốc gia một chính phủ | `AddSingleton`, `Lazy<T>` |
-| Structural | [Adapter](adapter.md) | Đổi interface này sang interface client cần | Cục chuyển ổ cắm | `StreamReader` |
+| Structural | [Adapter](docs/adapter.md) | Đổi interface này sang interface client cần | Cục chuyển ổ cắm | `StreamReader` |
 | Structural | [Decorator](decorator.md) | Bọc object để thêm hành vi | Cà phê thêm sữa, kem | `GZipStream`, `BufferedStream` |
 | Structural | [Facade](facade.md) | Interface đơn giản cho hệ thống con | Nút "Xem phim" trên remote | `HttpClient`, `File.ReadAllText` |
 
