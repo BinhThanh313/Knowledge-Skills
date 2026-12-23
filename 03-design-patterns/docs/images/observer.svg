@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Kênh YouTube báo video mới cho người đăng ký, tương ứng OrderService báo cho các observer">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text x="30" y="34" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Đời thực</text>
+  <text x="30" y="355" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Trong code</text>
+  <path d="M30 325H930" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="70" y="115" width="200" height="120" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M150 148L195 175L150 202Z" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="170" y="268" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="400">Kênh YouTube ra video mới</text>
+  <rect x="576" y="44" width="48" height="76" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><path d="M590 88Q593 84 593 76Q593 68 600 68Q607 68 607 76Q607 84 610 88ZM598 93H602" fill="#fff" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="645" y="88" font-size="17" fill="#0f172a" text-anchor="start" font-weight="400">An: đang đăng ký</text>
+  <path d="M285 175L565 82" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="576" y="136" width="48" height="76" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><path d="M590 180Q593 176 593 168Q593 160 600 160Q607 160 607 168Q607 176 610 180ZM598 185H602" fill="#fff" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="645" y="180" font-size="17" fill="#0f172a" text-anchor="start" font-weight="400">Bình: đang đăng ký</text>
+  <path d="M285 175L565 174" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="576" y="228" width="48" height="76" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/><path d="M590 272Q593 268 593 260Q593 252 600 252Q607 252 607 260Q607 268 610 272ZM598 277H602" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M585 246L615 282" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="645" y="272" font-size="17" fill="#0f172a" text-anchor="start" font-weight="400">Chi: đã hủy đăng ký</text>
+  <text x="400" y="95" font-size="15" fill="#334155" text-anchor="middle" font-weight="400">Thông báo</text>
+  <rect x="50" y="425" width="230" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="165.0" y="457.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">OrderService</text><text x="165.0" y="479.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">PlaceOrder(order)</text>
+  <rect x="600" y="362" width="280" height="56" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="740.0" y="385.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">EmailNotifier</text><text x="740.0" y="407.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">gửi email</text>
+  <path d="M284 462L594 390" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="600" y="434" width="280" height="56" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="740.0" y="457.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">InventoryUpdater</text><text x="740.0" y="479.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">trừ kho</text>
+  <path d="M284 462L594 462" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="600" y="506" width="280" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/><text x="740.0" y="529.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Observer đã Unsubscribe</text><text x="740.0" y="551.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">không được gọi</text>
+  <text x="395" y="395" font-size="15" fill="#334155" text-anchor="middle" font-weight="400" font-family="Consolas, monospace">OnOrderPlaced</text>
+  <text x="480" y="600" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Bên phát không biết ai đang nghe, chỉ báo cho người còn đăng ký.</text>
+</svg>
