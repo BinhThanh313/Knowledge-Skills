@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Mọi công dân cùng làm việc với một chính phủ, tương ứng mọi thread dùng chung một AppConfig">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="570" fill="#ffffff"/>
+  <text x="30" y="34" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Đời thực</text>
+  <text x="30" y="315" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Trong code</text>
+  <path d="M30 285H930" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <g transform="translate(45 52) scale(.8)"><circle cx="60" cy="20" r="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><path d="M32 78V66Q32 42 60 42Q88 42 88 66V78Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="130" y="88" font-size="17" fill="#0f172a" text-anchor="start" font-weight="400">Công dân</text>
+  <path d="M260 82L560 150" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <g transform="translate(45 126) scale(.8)"><circle cx="60" cy="20" r="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><path d="M32 78V66Q32 42 60 42Q88 42 88 66V78Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="130" y="162" font-size="17" fill="#0f172a" text-anchor="start" font-weight="400">Doanh nghiệp</text>
+  <path d="M260 156L560 150" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <g transform="translate(45 200) scale(.8)"><circle cx="60" cy="20" r="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><path d="M32 78V66Q32 42 60 42Q88 42 88 66V78Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="130" y="236" font-size="17" fill="#0f172a" text-anchor="start" font-weight="400">Tổ chức</text>
+  <path d="M260 230L560 150" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M595 120L680 78L765 120Z" fill="#ffedd5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="608" y="122" width="16" height="70" rx="2" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><rect x="650" y="122" width="16" height="70" rx="2" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><rect x="692" y="122" width="16" height="70" rx="2" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><rect x="734" y="122" width="16" height="70" rx="2" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><rect x="592" y="194" width="176" height="16" rx="2" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+  <text x="680" y="245" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Một chính phủ duy nhất</text>
+  <rect x="50" y="335" width="170" height="46" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="135.0" y="364.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Thread 1</text>
+  <path d="M222 358L560 420" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="50" y="397" width="170" height="46" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="135.0" y="426.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Thread 2</text>
+  <path d="M222 420L560 420" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="50" y="459" width="170" height="46" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="135.0" y="488.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Thread 3</text>
+  <path d="M222 482L560 420" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="565" y="375" width="250" height="90" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="690.0" y="415.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">AppConfig</text><text x="690.0" y="437.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">tạo đúng một lần</text>
+  <text x="690" y="350" font-size="15" fill="#334155" text-anchor="middle" font-weight="400" font-family="Consolas, monospace">AppConfig.Instance</text>
+  <text x="480" y="550" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Ai hỏi, lúc nào hỏi, cũng nhận cùng một object.</text>
+</svg>
