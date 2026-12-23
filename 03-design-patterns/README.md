@@ -2,6 +2,16 @@
 
 **Design pattern**: giải pháp đã kiểm chứng cho vấn đề thiết kế lặp lại (không phải code copy). Nhóm Gang of Four (1994) chia 23 pattern thành 3 loại: Creational (khởi tạo), Structural (cấu trúc), Behavioral (hành vi).
 
+| Thư mục | Nội dung |
+| --- | --- |
+| [docs/](docs/) | Mỗi pattern một bài; bài mới chép từ [_template.md](docs/_template.md) |
+| [src/](src/) | Code và unit test của cả 10 pattern, mỗi pattern một thư mục |
+| [mindmap/](mindmap/) | Sơ đồ tư duy ([bản chữ](mindmap/mindmap.md), [ảnh](<mindmap/design patterns.png>)) |
+
+Chạy toàn bộ test: `dotnet test src/DesignPatterns.sln`
+
+## Danh sách pattern
+
 | Nhóm | Pattern | Ý định | Đời thực | Trong .NET |
 | --- | --- | --- | --- | --- |
 | Behavioral | [Strategy](docs/strategy.md) | Đóng gói thuật toán để đổi lúc chạy | Google Maps chọn ô tô/xe máy | `IComparer<T>`, `JsonNamingPolicy` |
