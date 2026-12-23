@@ -2,28 +2,32 @@
 
 **Design pattern**: giải pháp đã kiểm chứng cho vấn đề thiết kế lặp lại (không phải code copy). Nhóm Gang of Four (1994) chia 23 pattern thành 3 loại: Creational (khởi tạo), Structural (cấu trúc), Behavioral (hành vi).
 
+Mỗi pattern một thư mục, bên trong có 3 output:
+
 | Thư mục | Nội dung |
 | --- | --- |
-| [docs/](docs/) | Mỗi pattern một bài; bài mới chép từ [_template.md](docs/_template.md) |
-| [src/](src/) | Code và unit test của cả 10 pattern, mỗi pattern một thư mục |
-| [mindmap/](mindmap/) | Sơ đồ tư duy ([bản chữ](mindmap/mindmap.md), [ảnh](<mindmap/design patterns.png>)) |
+| `<pattern>/1-example/` | Ví dụ thực tế bằng hình ảnh, code sample, cách dùng unit test |
+| `<pattern>/2-dotnet/` | Ví dụ thực tế trong .NET |
+| `<pattern>/3-exercise/` | Bài tập nâng cao: đề bài, lời giải, unit test |
 
-Chạy toàn bộ test: `dotnet test src/DesignPatterns.sln`
+Sơ đồ tư duy ở [mindmap/](mindmap/) ([bản chữ](mindmap/mindmap.md), [ảnh](<mindmap/design patterns.png>)).
+
+Chạy toàn bộ test: `dotnet test`. Chạy riêng một pattern: `dotnet test --filter "FullyQualifiedName~Tests.Strategy"`.
 
 ## Danh sách pattern
 
 | Nhóm | Pattern | Ý định | Đời thực | Trong .NET |
 | --- | --- | --- | --- | --- |
-| Behavioral | [Strategy](docs/strategy.md) | Đóng gói thuật toán để đổi lúc chạy | Google Maps chọn ô tô/xe máy | `IComparer<T>`, `JsonNamingPolicy` |
-| Behavioral | [Observer](docs/observer.md) | Đổi trạng thái tự báo cho nhiều object | Đăng ký kênh YouTube | `event`, `IObservable<T>` |
-| Behavioral | [Chain of Responsibility](docs/chain-of-responsibility.md) | Chuyển request qua chuỗi handler | Tổng đài chuyển cấp | Middleware pipeline |
-| Behavioral | [Template Method](docs/template-method.md) | Lớp cha giữ khung, lớp con điền bước | Công thức pha đồ uống | `BackgroundService` |
-| Creational | [Factory Method](docs/factory-method.md) | Giao việc tạo object cho lớp con/hàm riêng | Gọi món theo tên | `ILoggerFactory`, `IHttpClientFactory` |
-| Creational | [Builder](docs/builder.md) | Tạo object phức tạp từng bước | Gọi bánh mì chọn từng lớp | `StringBuilder`, `WebApplicationBuilder` |
-| Creational | [Singleton](docs/singleton.md) | Đảm bảo một class chỉ có một instance | Một quốc gia một chính phủ | `AddSingleton`, `Lazy<T>` |
-| Structural | [Adapter](docs/adapter.md) | Đổi interface này sang interface client cần | Cục chuyển ổ cắm | `StreamReader` |
-| Structural | [Decorator](docs/decorator.md) | Bọc object để thêm hành vi | Cà phê thêm sữa, kem | `GZipStream`, `BufferedStream` |
-| Structural | [Facade](docs/facade.md) | Interface đơn giản cho hệ thống con | Nút "Xem phim" trên remote | `HttpClient`, `File.ReadAllText` |
+| Behavioral | [Strategy](strategy/) | Đóng gói thuật toán để đổi lúc chạy | Google Maps chọn ô tô/xe máy | `IComparer<T>`, `JsonNamingPolicy` |
+| Behavioral | [Observer](observer/) | Đổi trạng thái tự báo cho nhiều object | Đăng ký kênh YouTube | `event`, `IObservable<T>` |
+| Behavioral | [Chain of Responsibility](chain-of-responsibility/) | Chuyển request qua chuỗi handler | Tổng đài chuyển cấp | Middleware pipeline |
+| Behavioral | [Template Method](template-method/) | Lớp cha giữ khung, lớp con điền bước | Công thức pha đồ uống | `BackgroundService` |
+| Creational | [Factory Method](factory-method/) | Giao việc tạo object cho lớp con/hàm riêng | Gọi món theo tên | `ILoggerFactory`, `IHttpClientFactory` |
+| Creational | [Builder](builder/) | Tạo object phức tạp từng bước | Gọi bánh mì chọn từng lớp | `StringBuilder`, `WebApplicationBuilder` |
+| Creational | [Singleton](singleton/) | Đảm bảo một class chỉ có một instance | Một quốc gia một chính phủ | `AddSingleton`, `Lazy<T>` |
+| Structural | [Adapter](adapter/) | Đổi interface này sang interface client cần | Cục chuyển ổ cắm | `StreamReader` |
+| Structural | [Decorator](decorator/) | Bọc object để thêm hành vi | Cà phê thêm sữa, kem | `GZipStream`, `BufferedStream` |
+| Structural | [Facade](facade/) | Interface đơn giản cho hệ thống con | Nút "Xem phim" trên remote | `HttpClient`, `File.ReadAllText` |
 
 ## Cặp dễ nhầm
 
