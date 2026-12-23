@@ -4,7 +4,7 @@
 
 | Nhóm | Pattern | Ý định | Đời thực | Trong .NET |
 | --- | --- | --- | --- | --- |
-| Behavioral | [Strategy](strategy.md) | Đóng gói thuật toán để đổi lúc chạy | Google Maps chọn ô tô/xe máy | `IComparer<T>`, `JsonNamingPolicy` |
+| Behavioral | [Strategy](docs/strategy.md) | Đóng gói thuật toán để đổi lúc chạy | Google Maps chọn ô tô/xe máy | `IComparer<T>`, `JsonNamingPolicy` |
 | Behavioral | [Observer](observer.md) | Đổi trạng thái tự báo cho nhiều object | Đăng ký kênh YouTube | `event`, `IObservable<T>` |
 | Behavioral | [Chain of Responsibility](chain-of-responsibility.md) | Chuyển request qua chuỗi handler | Tổng đài chuyển cấp | Middleware pipeline |
 | Behavioral | [Template Method](template-method.md) | Lớp cha giữ khung, lớp con điền bước | Công thức pha đồ uống | `BackgroundService` |

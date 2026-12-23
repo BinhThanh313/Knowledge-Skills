@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Bản đồ chọn ô tô, xe máy hay đi bộ cho cùng một lộ trình, tương ứng Checkout chọn cách tính phí giao hàng">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text x="30" y="34" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Đời thực</text>
+  <text x="30" y="355" font-size="16" fill="#64748b" text-anchor="start" font-weight="700">Trong code</text>
+  <path d="M30 325H930" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="60" y="75" width="150" height="190" rx="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="74" y="93" width="122" height="140" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M95 210Q95 165 135 165T172 118" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="95" cy="210" r="7" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="172" cy="118" r="7" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="135" y="292" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="400">Nhà → công ty</text>
+  <path d="M225 170L415 100" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="420" y="68" width="330" height="64" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+  <path d="M436 110V96L450 94L460 80H484L494 94L504 98V110Z" fill="#ffedd5" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="452" cy="111" r="7" fill="#fff" stroke="#334155" stroke-width="3"/><circle cx="488" cy="111" r="7" fill="#fff" stroke="#334155" stroke-width="3"/>
+  <text x="530" y="106" font-size="18" fill="#0f172a" text-anchor="start" font-weight="600">Ô tô</text>
+  <text x="730" y="106" font-size="16" fill="#334155" text-anchor="end" font-weight="400">25 phút</text>
+  <path d="M225 170L415 178" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="420" y="146" width="330" height="64" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+  <circle cx="448" cy="186" r="10" fill="#fff" stroke="#334155" stroke-width="3"/><circle cx="492" cy="186" r="10" fill="#fff" stroke="#334155" stroke-width="3"/><path d="M448 186L464 170H482L492 186M482 170L478 156H488M446 168H466" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="530" y="184" font-size="18" fill="#0f172a" text-anchor="start" font-weight="600">Xe máy</text>
+  <text x="730" y="184" font-size="16" fill="#334155" text-anchor="end" font-weight="400">18 phút</text>
+  <path d="M225 170L415 256" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="420" y="224" width="330" height="64" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+  <circle cx="470" cy="238" r="7" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><path d="M470 246V262L460 278M470 262L481 278M459 258L470 250L482 259" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="530" y="262" font-size="18" fill="#0f172a" text-anchor="start" font-weight="600">Đi bộ</text>
+  <text x="730" y="262" font-size="16" fill="#334155" text-anchor="end" font-weight="400">70 phút</text>
+  <text x="840" y="166" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="400">Chọn một cách,</text>
+  <text x="840" y="190" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="400">đích không đổi</text>
+  <rect x="50" y="420" width="170" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="135.0" y="461.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Checkout</text>
+  <path d="M222 455L296 455" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="300" y="420" width="220" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/><text x="410.0" y="450.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">IShippingStrategy</text><text x="410.0" y="472.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">CalculateFee(order)</text>
+  <path d="M522 455L636 385" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="640" y="357" width="260" height="56" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="770.0" y="380.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">StandardShipping</text><text x="770.0" y="402.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">15.000 + 5.000/kg</text>
+  <path d="M522 455L636 455" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="640" y="427" width="260" height="56" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="770.0" y="450.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">ExpressShipping</text><text x="770.0" y="472.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">40.000 + 10.000/kg</text>
+  <path d="M522 455L636 525" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="640" y="497" width="260" height="56" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="770.0" y="520.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">FreeShipping</text><text x="770.0" y="542.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">miễn phí từ ngưỡng</text>
+  <text x="480" y="600" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Đổi thuật toán mà không sửa nơi dùng nó.</text>
+</svg>

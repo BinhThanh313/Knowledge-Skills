@@ -7,16 +7,20 @@ public interface IShippingStrategy
     decimal CalculateFee(Order order);
 }
 
-/// <summary>15.000đ + 5.000đ mỗi kg.</summary>
 public sealed class StandardShipping : IShippingStrategy
 {
-    public decimal CalculateFee(Order order) => 15_000m + order.WeightKg * 5_000m;
+    private const decimal BaseFee = 15_000m;
+    private const decimal FeePerKg = 5_000m;
+
+    public decimal CalculateFee(Order order) => BaseFee + order.WeightKg * FeePerKg;
 }
 
-/// <summary>40.000đ + 10.000đ mỗi kg.</summary>
 public sealed class ExpressShipping : IShippingStrategy
 {
-    public decimal CalculateFee(Order order) => 40_000m + order.WeightKg * 10_000m;
+    private const decimal BaseFee = 40_000m;
+    private const decimal FeePerKg = 10_000m;
+
+    public decimal CalculateFee(Order order) => BaseFee + order.WeightKg * FeePerKg;
 }
 
 /// <summary>Miễn phí cho đơn từ ngưỡng trở lên, dưới ngưỡng thì dùng strategy dự phòng.</summary>
