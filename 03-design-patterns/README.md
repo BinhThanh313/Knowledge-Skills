@@ -7,7 +7,7 @@
 | Behavioral | [Strategy](docs/strategy.md) | Đóng gói thuật toán để đổi lúc chạy | Google Maps chọn ô tô/xe máy | `IComparer<T>`, `JsonNamingPolicy` |
 | Behavioral | [Observer](docs/observer.md) | Đổi trạng thái tự báo cho nhiều object | Đăng ký kênh YouTube | `event`, `IObservable<T>` |
 | Behavioral | [Chain of Responsibility](docs/chain-of-responsibility.md) | Chuyển request qua chuỗi handler | Tổng đài chuyển cấp | Middleware pipeline |
-| Behavioral | [Template Method](template-method.md) | Lớp cha giữ khung, lớp con điền bước | Công thức pha đồ uống | `BackgroundService` |
+| Behavioral | [Template Method](docs/template-method.md) | Lớp cha giữ khung, lớp con điền bước | Công thức pha đồ uống | `BackgroundService` |
 | Creational | [Factory Method](factory-method.md) | Giao việc tạo object cho lớp con/hàm riêng | Gọi món theo tên | `ILoggerFactory`, `IHttpClientFactory` |
 | Creational | [Builder](builder.md) | Tạo object phức tạp từng bước | Gọi bánh mì chọn từng lớp | `StringBuilder`, `WebApplicationBuilder` |
 | Creational | [Singleton](singleton.md) | Đảm bảo một class chỉ có một instance | Một quốc gia một chính phủ | `AddSingleton`, `Lazy<T>` |
