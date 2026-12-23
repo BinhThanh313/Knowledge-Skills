@@ -15,12 +15,23 @@ flowchart TD
     D --> DB[(Database)]
 ```
 
-Quy tắc: mỗi layer chỉ gọi layer ngay dưới. Cấu trúc thư mục: `Shop.Web/`, `Shop.Business/`, `Shop.DataAccess/`.
+- Presentation: nhận request, validate định dạng, trả response (`OrdersController`).
+- Business Logic (BLL): quy tắc nghiệp vụ, điều phối (`OrderService`).
+- Data Access (DAL): đọc/ghi dữ liệu (`OrderRepository`, `DbContext`).
+
+Quy tắc: mỗi layer chỉ gọi layer ngay dưới.
+
+```text
+Shop.sln
+├── Shop.Web/         # Presentation: Controllers, Views
+├── Shop.Business/    # BLL: Services, DTOs
+└── Shop.DataAccess/  # DAL: Repositories, DbContext, Entities
+```
 
 | Ưu | Nhược |
 | --- | --- |
 | Đơn giản, dễ hiểu, hợp CRUD nhỏ–vừa | Business phụ thuộc Data Access (khó test không DB) |
-| Tách trách nhiệm cơ bản | Dễ anemic; thêm một tính năng phải sửa mọi layer |
+| Tách trách nhiệm cơ bản | Dễ anemic (service chỉ chuyển tiếp xuống repo); thêm tính năng phải sửa mọi layer |
 
 ## Clean Architecture
 Do Robert C. Martin đề xuất (cùng họ Hexagonal/Ports & Adapters và Onion).
@@ -28,10 +39,10 @@ Do Robert C. Martin đề xuất (cùng họ Hexagonal/Ports & Adapters và Onio
 
 ```mermaid
 flowchart TB
-    subgraph L4["WebApi / Frameworks: Web, DB, UI"]
-        subgraph L3["Infrastructure / Adapters: Repository, Email, Payment"]
-            subgraph L2["Application / Use Cases: handler, interface (port), DTO"]
-                L1["Domain / Entities: quy tắc nghiệp vụ"]
+    subgraph L4["Frameworks & Drivers (Web, DB, UI)"]
+        subgraph L3["Interface Adapters (Controllers, Repositories)"]
+            subgraph L2["Application / Use Cases (handler, port interface, DTO)"]
+                L1["Domain / Entities (quy tắc nghiệp vụ)"]
             end
         end
     end
@@ -49,7 +60,18 @@ flowchart LR
 ```
 
 Đảo ngược phụ thuộc (DIP): Application định nghĩa `IOrderRepository`, Infrastructure cài đặt nó.
-Tham chiếu project: `WebApi → Application, Infrastructure`, `Infrastructure → Application`, `Application → Domain`, `Domain → (không)`.
+Ánh xạ sang 4 project .NET: `WebApi → Application, Infrastructure` (`WebApi` chỉ tham chiếu `Infrastructure` để đăng ký DI ở Composition Root), `Infrastructure → Application`, `Application → Domain`, `Domain → (không)`.
+
+```text
+Shop.sln
+├── src/
+│   ├── Shop.Domain/           # Entities, Value Objects, Domain Exceptions
+│   ├── Shop.Application/      # Use cases, Interfaces (ports), DTOs
+│   ├── Shop.Infrastructure/   # EF Core, Repositories, Email, Payment (adapters)
+│   └── Shop.WebApi/           # Controllers, Program.cs (DI)
+└── tests/
+    └── Shop.Application.Tests/
+```
 
 ```csharp
 // Domain
@@ -58,7 +80,11 @@ class Order { public void AddItem(int pid, int qty, decimal p) { if (qty <= 0) t
 interface IOrderRepository { Task AddAsync(Order order); }
 class PlaceOrderHandler(IOrderRepository repo) { public Task Handle(Order o) => repo.AddAsync(o); }
 // Infrastructure
-class EfOrderRepository(ShopDbContext db) : IOrderRepository { public Task AddAsync(Order o) => Task.CompletedTask; }
+class EfOrderRepository(ShopDbContext db) : IOrderRepository {
+    public Task AddAsync(Order o) { db.Orders.Add(o); return db.SaveChangesAsync(); }
+}
+// Presentation
+app.MapPost("/orders", (Order o, PlaceOrderHandler h) => h.Handle(o));
 ```
 
 | Ưu | Nhược |
@@ -68,6 +94,22 @@ class EfOrderRepository(ShopDbContext db) : IOrderRepository { public Task AddAs
 
 ## Modular Monolith
 **Modular Monolith**: một ứng dụng triển khai duy nhất nhưng bên trong chia thành các module độc lập theo nghiệp vụ, giao tiếp qua public API hoặc event trong bộ nhớ.
+
+```mermaid
+flowchart LR
+    subgraph M["Monolith truyền thống"]
+        X["Code trộn lẫn<br/>gọi chéo tùy ý"]
+    end
+    subgraph MM["Modular Monolith"]
+        O[Orders] -- ICatalogApi --> C[Catalog]
+        O -- IPaymentsApi --> P[Payments]
+        P -. OrderPaid .-> O
+    end
+    subgraph MS["Microservices"]
+        S1[Orders svc] -. HTTP/Queue .-> S2[Catalog svc]
+        S1 -. HTTP/Queue .-> S3[Payments svc]
+    end
+```
 
 | Tiêu chí | Monolith truyền thống | Modular Monolith | Microservices |
 | --- | --- | --- | --- |
@@ -81,15 +123,33 @@ class EfOrderRepository(ShopDbContext db) : IOrderRepository { public Task AddAs
 Quy tắc module:
 1. Chia theo nghiệp vụ (`Orders`, `Catalog`, `Payments`), không theo kỹ thuật.
 2. Đóng gói: code bên trong để `internal`, chỉ mở `*.Contracts` (interface, DTO, integration event).
-3. Mỗi module sở hữu dữ liệu riêng (schema `orders.*`, `catalog.*`), không query DB module khác.
-4. Giao tiếp đồng bộ qua interface (`ICatalogApi`), bất đồng bộ qua event (`OrderPlacedEvent`). Có thể dùng test kiến trúc (NetArchTest) để chặn phụ thuộc sai (`Orders` chỉ tham chiếu `Catalog.Contracts`, không tham chiếu `Catalog`).
+3. Mỗi module sở hữu dữ liệu riêng (schema `orders.*`, `catalog.*`, `payments.*`), không query DB module khác.
+4. Giao tiếp đồng bộ qua interface (`ICatalogApi`, `IPaymentsApi`), bất đồng bộ qua event (`OrderPaidEvent`); dùng test kiến trúc (NetArchTest) để chặn `Orders` tham chiếu `Shop.Catalog`.
 
 ```text
 Shop.sln
-├── src/Shop.Host/
-├── src/Modules/Orders/    (Shop.Orders.Contracts/, Shop.Orders/)
-├── src/Modules/Catalog/   (Shop.Catalog.Contracts/, Shop.Catalog/)
-└── tests/Shop.ArchitectureTests/
+├── src/
+│   ├── Shop.Host/
+│   ├── Modules/
+│   │   ├── Orders/    (Shop.Orders.Contracts/, Shop.Orders/)
+│   │   ├── Catalog/   (Shop.Catalog.Contracts/, Shop.Catalog/)
+│   │   └── Payments/  (Shop.Payments.Contracts/, Shop.Payments/)
+│   └── Shared/
+└── tests/
+    └── Shop.ArchitectureTests/
+```
+
+```csharp
+// Shop.Catalog.Contracts (public)
+public interface ICatalogApi { Task<decimal?> GetPriceAsync(int productId); }
+// Shop.Payments.Contracts (public)
+public record OrderPaidEvent(int OrderId, decimal Amount);
+// Shop.Catalog (internal)
+internal class CatalogApi(CatalogDbContext db) : ICatalogApi {
+    public async Task<decimal?> GetPriceAsync(int id) => (await db.Products.FindAsync(id))?.Price;
+}
+// NetArchTest: chặn Orders tham chiếu trực tiếp Shop.Catalog
+Types.InAssembly(typeof(PlaceOrderHandler).Assembly).ShouldNot().HaveDependencyOn("Shop.Catalog");
 ```
 
 | Ưu | Nhược |
