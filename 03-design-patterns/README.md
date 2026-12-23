@@ -13,7 +13,7 @@
 | Creational | [Singleton](docs/singleton.md) | Đảm bảo một class chỉ có một instance | Một quốc gia một chính phủ | `AddSingleton`, `Lazy<T>` |
 | Structural | [Adapter](docs/adapter.md) | Đổi interface này sang interface client cần | Cục chuyển ổ cắm | `StreamReader` |
 | Structural | [Decorator](docs/decorator.md) | Bọc object để thêm hành vi | Cà phê thêm sữa, kem | `GZipStream`, `BufferedStream` |
-| Structural | [Facade](facade.md) | Interface đơn giản cho hệ thống con | Nút "Xem phim" trên remote | `HttpClient`, `File.ReadAllText` |
+| Structural | [Facade](docs/facade.md) | Interface đơn giản cho hệ thống con | Nút "Xem phim" trên remote | `HttpClient`, `File.ReadAllText` |
 
 ## Cặp dễ nhầm
 
