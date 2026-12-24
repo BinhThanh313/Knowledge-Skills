@@ -177,8 +177,3 @@ Các kiểu không loại trừ nhau: một Modular Monolith có thể dùng Cle
    - Định nghĩa, kẻ bảng so sánh 3 kiểu, nêu quy tắc đóng gói, schema riêng, giao tiếp qua contracts/event.
 4. Chọn kiến trúc cho dự án X.
    - Dựa vào quy mô team, độ phức tạp nghiệp vụ, yêu cầu scale và nêu đánh đổi (CRUD nhỏ → N-tier; nhiều team/nghiệp vụ → Modular Monolith).
-
-## Bài tập
-1. Vẽ sơ đồ Clean Architecture cho chức năng đăng ký khóa học (tên class ở từng vòng).
-2. Chia hệ thống quản lý bệnh viện thành các module Modular Monolith (tên, trách nhiệm, public API, event).
-3. Kẻ bảng so sánh 3 kiến trúc theo 5 tiêu chí.

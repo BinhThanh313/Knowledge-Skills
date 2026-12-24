@@ -108,8 +108,3 @@ Lỗi thống nhất theo Problem Details (RFC 9457), bật trong ASP.NET Core b
    - Kẻ bảng cách làm, ưu/nhược, trường hợp phù hợp.
 4. Phân biệt 401 và 403; PUT và PATCH; idempotent là gì?
    - 401 chưa xác thực, 403 thiếu quyền; PUT thay toàn bộ, PATCH sửa một phần; idempotent là gọi n lần như gọi 1 lần.
-
-## Bài tập
-1. Thiết kế bảng endpoint quản lý sản phẩm (liệt kê, xem, tạo, sửa, xóa, tìm theo danh mục có phân trang) kèm method, URL và mã trạng thái.
-2. Viết YAML OpenAPI cho `POST /products` (`name` bắt buộc 3–100 ký tự, `price` > 0, `categoryId`; response 201, 400, 409; JWT).
-3. Viết body lỗi Problem Details khi `price = -5`.

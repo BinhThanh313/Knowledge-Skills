@@ -278,9 +278,3 @@ stateDiagram-v2
    - Đủ PK/FK, ký hiệu Crow's Foot, đọc thành câu từng quan hệ, tách bảng trung gian cho N–N.
 4. Vẽ state diagram và phân biệt sơ đồ tĩnh/động.
    - Tĩnh (C4, Component, Class, ER), động (Sequence, State); không nhầm state với flowchart, đủ trạng thái đầu/cuối và nhãn mũi tên.
-
-## Bài tập
-Với hệ thống đặt vé xem phim online (xem lịch, chọn ghế, thanh toán, nhận vé qua email; rạp quản lý phim và suất chiếu):
-1. Vẽ C4 Context, C4 Container và Component diagram cho backend (Modular Monolith) và frontend.
-2. Vẽ ER diagram cho `Movie`, `Showtime`, `Room`, `Seat`, `Booking`, `Customer`.
-3. Vẽ sequence diagram (chọn ghế → giữ ghế 10 phút → thanh toán → nhận vé, có nhánh hết hạn) và state diagram cho ghế trong suất chiếu (Trống, Đang giữ, Đã bán).
