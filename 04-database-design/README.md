@@ -126,8 +126,3 @@ erDiagram
    - Kẻ bảng fact vs dimension, xác định grain, vẽ 1 fact + 3–4 dim, phân biệt additive/semi/non-additive.
 4. So sánh OLTP vs OLAP và Star vs Snowflake.
    - OLTP ghi nhiều nên chuẩn hóa; OLAP quét lớn nên phi chuẩn hóa (ETL nối giữa). Star ít JOIN làm mặc định, Snowflake khi dimension rất lớn.
-
-## Bài tập
-1. Chuẩn hóa bảng `Student(StudentId, StudentName, ClassId, ClassName, TeacherName, Courses)` (cột `Courses` dạng `"Toán: 8, Văn: 7"`) lên 3NF và vẽ ER.
-2. Thiết kế star schema cho đặt phòng khách sạn (grain, fact table, 4 dimension, phân loại measure).
-3. Đề xuất 2 điểm denormalize cho bài 1 nếu màn hình bảng điểm lớp chậm và cách giữ nhất quán.
