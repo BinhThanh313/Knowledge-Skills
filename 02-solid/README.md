@@ -2,6 +2,8 @@
 
 5 nguyên lý thiết kế hướng đối tượng do Robert C. Martin tổng hợp để code dễ mở rộng, dễ bảo trì, dễ test.
 
+Mới học hoặc cần ôn nhanh: [on-thi.md](on-thi.md) (dịch từng từ, code ngắn, tự kiểm tra).
+
 | Chữ | Tên | Ý chính |
 | --- | --- | --- |
 | S | Single Responsibility Principle (SRP) | Một class chỉ có một lý do để thay đổi |
@@ -79,6 +81,18 @@ Lợi ích lớn nhất: dễ unit test (truyền `FakeOrderRepository` thay rep
 | IoC Container | Công cụ tự động tạo và tiêm dependency (`IServiceCollection`) |
 
 Dễ nhầm: DIP là nguyên lý, DI là kỹ thuật, IoC Container là công cụ.
+
+## SOLID trong design pattern
+
+| Nguyên lý | Pattern | Vì sao |
+| --- | --- | --- |
+| SRP | [Decorator](../03-design-patterns/decorator/) | Mỗi lớp bọc chỉ thêm một việc |
+| OCP | [Strategy](../03-design-patterns/strategy/), [Factory Method](../03-design-patterns/factory-method/) | Thêm class mới, không sửa code đang chạy |
+| LSP | [Template Method](../03-design-patterns/template-method/) | Lớp con nào cũng phải chạy đúng trong khung của lớp cha |
+| ISP | [Adapter](../03-design-patterns/adapter/) | Client chỉ thấy interface nhỏ mà nó cần |
+| DIP | [Strategy](../03-design-patterns/strategy/), [Observer](../03-design-patterns/observer/) | Bên dùng chỉ biết interface hoặc event, không biết class cụ thể |
+
+Ngược lại, [Singleton](../03-design-patterns/singleton/) tự viết dễ vi phạm DIP: code gọi thẳng `Instance` nên khó thay bằng bản giả khi test.
 
 ## Câu hỏi hay ra
 1. Trình bày 5 nguyên lý SOLID kèm ví dụ.

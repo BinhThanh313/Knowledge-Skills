@@ -12,6 +12,8 @@ Mỗi pattern một thư mục, bên trong có 3 output:
 
 Sơ đồ tư duy ở [mindmap/](mindmap/) ([bản chữ](mindmap/mindmap.md), [ảnh](<mindmap/design patterns.png>)).
 
+Mới học hoặc cần ôn nhanh: [on-thi.md](on-thi.md) (dịch từng từ, code ngắn, bài tập có lời giải).
+
 Chạy toàn bộ test: `dotnet test`. Chạy riêng một pattern: `dotnet test --filter "FullyQualifiedName~Tests.Strategy"`.
 
 ## Danh sách pattern
