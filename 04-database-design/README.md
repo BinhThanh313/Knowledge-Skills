@@ -1,128 +1,135 @@
-# Database Design
+# Database Design 
 
-## Khái niệm nền
-- Primary Key (PK): xác định duy nhất một dòng. Composite Key: khóa gồm nhiều cột `(OrderId, ProductId)`.
-- Candidate Key: tập cột tối thiểu có thể làm khóa (chọn một làm PK).
-- Foreign Key (FK): tham chiếu PK bảng khác. Quan hệ: 1–1 (FK + UNIQUE), 1–N (FK ở bảng nhiều), N–N (bảng trung gian).
-- Functional Dependency (`A → B`): biết A xác định duy nhất B. Partial: phụ thuộc một phần khóa ghép. Transitive: `A → B → C` (cột không khóa phụ thuộc cột không khóa khác).
+| Chủ đề | Câu trả lời ngắn | Ví dụ |
+|---|---|---|
+| **Normalization** | Tổ chức dữ liệu để giảm trùng lặp và tránh lỗi khi thêm, sửa, xóa. | Tách khách hàng khỏi đơn hàng. |
+| **Denormalization** | Lưu thêm dữ liệu có chủ đích để đọc nhanh hơn, đổi lại phải giữ các bản sao nhất quán. | Lưu sẵn tổng tiền đơn hàng. |
+| **Fact & Dimension** | Fact ghi nhận sự kiện và số đo. Dimension mô tả ngữ cảnh để phân tích. | Bán **bao nhiêu** bút **theo từng tháng**? |
 
-## Chuẩn hóa (Normalization)
-**Chuẩn hóa**: tổ chức dữ liệu thành các bảng để loại bỏ dư thừa và tránh bất thường (anomaly) khi ghi.
-- Update anomaly: sửa thông tin (vd. số điện thoại khách) ở nhiều dòng, sót một dòng gây mâu thuẫn.
-- Insert anomaly: không thêm được khách mới khi chưa có đơn.
-- Delete anomaly: xóa đơn duy nhất làm mất luôn thông tin khách.
+## 1. Normalization — Chuẩn hóa
 
-Ví dụ bảng gốc: `Orders(OrderId, OrderDate, CustomerName, CustomerPhone, Products)` với `Products = "Bút (2), Vở (5)"`.
-- **1NF**: mỗi ô giá trị nguyên tử, không nhóm cột lặp (`Product1`, `Product2`), có khóa chính. Tách mỗi sản phẩm thành một dòng, PK = `(OrderId, ProductId)`.
-- **2NF**: đạt 1NF và không có phụ thuộc bộ phận (chỉ xét khi PK là khóa ghép). Tách `Orders(OrderId, OrderDate, CustomerName, CustomerPhone)`, `Products(ProductId, ProductName, UnitPrice)`, `OrderItems(OrderId, ProductId, Quantity)`.
-- **3NF**: đạt 2NF và không có phụ thuộc bắc cầu (trong `Orders`: `OrderId → CustomerPhone → CustomerName`). Tách `Customers(CustomerId, CustomerName, CustomerPhone)`, `Orders(OrderId, OrderDate, CustomerId)`.
-- **BCNF**: với mọi `X → Y`, X phải là siêu khóa. Vd. `Teaching(Student, Subject, Teacher)` có `Teacher → Subject` nhưng `Teacher` không là khóa; tách `TeacherSubject(Teacher, Subject)` và `StudentTeacher(Student, Teacher)`.
+**Cách nhớ 1NF → 2NF → 3NF** · Một ô một giá trị → Phụ thuộc toàn bộ khóa → Loại bỏ phụ thuộc bắc cầu.
 
-Câu nhớ: mọi cột không khóa phụ thuộc vào khóa (1NF), toàn bộ khóa (2NF), chỉ duy nhất khóa (3NF).
-Dễ nhầm: `OrderItems` vẫn lưu `UnitPrice` để giữ giá tại thời điểm mua (dữ liệu lịch sử, không phải dư thừa).
+### Ví dụ từ một đơn hàng
+
+Đơn 101 của khách C1 (Nam) lưu cả danh sách `Bút × 2, Vở × 5` trong một ô. Giả sử mỗi sản phẩm chỉ xuất hiện một lần trong mỗi đơn.
+
+**1NF — Mỗi ô chứa một giá trị nguyên tử.** Tách từng sản phẩm thành một dòng.
+
+| OrderId | CustomerId | CustomerName | ProductId | ProductName | Quantity | SalePrice (đ) |
+|---|---|---|---|---|---:|---:|
+| 101 | C1 | Nam | P1 | Bút | 2 | 5.000 |
+| 101 | C1 | Nam | P2 | Vở | 5 | 10.000 |
+
+Khóa chính ghép là `(OrderId, ProductId)`. Chỉ biết mã đơn thì chưa biết khách mua bao nhiêu **bút**.
+
+**2NF — Đạt 1NF và mọi thuộc tính ngoài khóa đều phụ thuộc đầy đủ vào từng khóa ứng viên.** Xét hai phần của khóa ghép trong ví dụ.
+
+| Biết gì? | Xác định được gì? | Tách vào bảng |
+|---|---|---|
+| Mã đơn | Mã khách, tên khách | Orders |
+| Mã sản phẩm | Tên sản phẩm | Products |
+| Cả mã đơn và mã sản phẩm | Số lượng, đơn giá lúc mua | OrderItems |
+
+**3NF — Đạt 2NF và loại bỏ phụ thuộc bắc cầu của thuộc tính ngoài khóa vào khóa.** Trong bảng Orders, ta có `OrderId → CustomerId → CustomerName`. Tách tên khách sang Customers và giữ CustomerId trong Orders để liên kết.
+
+### Sơ đồ sau khi chuẩn hóa
 
 ```mermaid
 erDiagram
-    CUSTOMERS ||--o{ ORDERS : "đặt"
-    ORDERS ||--|{ ORDER_ITEMS : "gồm"
-    PRODUCTS ||--o{ ORDER_ITEMS : "trong"
-    CUSTOMERS { int CustomerId PK
+    Customers ||--o{ Orders : "đặt"
+    Orders ||--|{ OrderItems : "gồm"
+    Products ||--o{ OrderItems : "xuất hiện trong"
+    Customers {
+        string CustomerId PK
         string CustomerName
-        string CustomerPhone }
-    ORDERS { int OrderId PK
-        date OrderDate
-        int CustomerId FK }
-    ORDER_ITEMS { int OrderId PK, FK
-        int ProductId PK, FK
+    }
+    Orders {
+        int OrderId PK
+        string CustomerId FK
+    }
+    OrderItems {
+        int OrderId PK, FK
+        string ProductId PK, FK
         int Quantity
-        decimal UnitPrice }
-    PRODUCTS { int ProductId PK
+        decimal SalePrice
+    }
+    Products {
+        string ProductId PK
         string ProductName
-        decimal UnitPrice }
+    }
 ```
 
-| Ưu (chuẩn hóa) | Nhược |
-| --- | --- |
-| Ít dư thừa, không anomaly, ghi nhanh | Nhiều JOIN khi đọc, truy vấn báo cáo phức tạp |
+**Vẽ tay** — Nối Customers **1–N** Orders. Đặt OrderItems giữa Orders và Products để tách quan hệ **N–N** thành hai quan hệ **1–N**. Gạch chân khóa chính (PK) và đánh dấu khóa ngoại (FK).
 
-## Phi chuẩn hóa (Denormalization)
-**Phi chuẩn hóa**: cố ý thêm dư thừa vào database đã chuẩn hóa để tăng tốc đọc (đánh đổi chi phí ghi và rủi ro lệch dữ liệu). Phải chuẩn hóa trước rồi mới phi chuẩn hóa chỗ thật sự chậm.
-- Kỹ thuật: cột tính sẵn (`Orders.TotalAmount`), sao chép cột (`CustomerName` trong `Orders`), cột đếm (`ReviewCount`), bảng tổng hợp (`DailySales`), gộp bảng 1–1, materialized/indexed view.
-- Giữ nhất quán: cập nhật cùng transaction, trigger, job định kỳ (chấp nhận trễ), hoặc event (`OrderPlaced`).
-- Nên dùng khi đọc nhiều hơn ghi rõ rệt và đã đo thấy JOIN chậm; tránh khi dữ liệu đổi liên tục hoặc thiếu cơ chế đồng bộ.
+**Ba lỗi cần tránh** khi lưu thông tin khách cùng đơn hàng
 
-| Tiêu chí | Normalization | Denormalization |
-| --- | --- | --- |
-| Mục tiêu | Toàn vẹn dữ liệu | Hiệu năng đọc |
-| Dư thừa | Tối thiểu | Có chủ đích |
-| Đọc / Ghi | Chậm hơn (JOIN) / Nhanh | Nhanh hơn / Chậm hơn (sửa nhiều chỗ) |
-| Phù hợp | OLTP | OLAP, báo cáo |
+- **Thêm** — Chưa có đơn thì không lưu được khách mới.
+- **Sửa** — Đổi tên ở một dòng nhưng bỏ sót dòng khác.
+- **Xóa** — Xóa đơn cuối cùng làm mất thông tin khách.
 
-## OLTP vs OLAP
-Dữ liệu chuyển từ OLTP sang OLAP qua ETL (Extract → Transform → Load) hoặc ELT.
+## 2. Denormalization — Phi chuẩn hóa
 
-| Tiêu chí | OLTP | OLAP |
-| --- | --- | --- |
-| Mục đích | Vận hành hằng ngày (đặt hàng, thanh toán) | Phân tích, báo cáo |
-| Thao tác | Nhiều giao dịch nhỏ, INSERT/UPDATE | Ít truy vấn, quét rất nhiều dòng |
-| Thiết kế | Chuẩn hóa (3NF) | Phi chuẩn hóa (Star/Snowflake) |
-| Dữ liệu | Hiện tại | Lịch sử nhiều năm |
-| Hệ thống | SQL Server, PostgreSQL, MySQL | BigQuery, Snowflake, Synapse |
+**Khi nào dùng?** Khi đo thấy việc tính tổng cho từng đơn làm chậm truy vấn thường dùng, có thể lưu sẵn kết quả vào Orders.
 
-## Fact & Dimension tables
-Trong Data Warehouse (Dimensional Modeling của Ralph Kimball). **Grain**: ý nghĩa của một dòng trong fact table (vd. một sản phẩm trong một đơn hàng), cần xác định đầu tiên.
+| OrderId | CustomerId | TotalAmount (đ) |
+|---|---|---:|
+| 101 | C1 | 60.000 |
 
-| Tiêu chí | Fact table | Dimension table |
-| --- | --- | --- |
-| Chứa | Số đo (measures): `Quantity`, `Revenue`, `Discount` | Ngữ cảnh: ai, cái gì, ở đâu, khi nào (`Category`, `City`, `Month`) |
-| Số dòng / Thay đổi | Rất nhiều / Chỉ thêm mới | Ít hơn / Ít thay đổi |
-| Khóa | FK tới các dimension | Surrogate key (số tự tăng) |
-| Câu hỏi | "Bao nhiêu?" | "Theo cái gì?" |
+Đơn 101 có tổng tiền **2 × 5.000 + 5 × 10.000 = 60.000 đồng**. Nếu khách mua thêm một chiếc bút, phải sửa số lượng thành 3 và tổng tiền thành 65.000 đồng trong cùng một giao dịch để tránh lệch dữ liệu.
+
+**Vẽ tay** — Giữ sơ đồ ở phần 1, thêm cột `TotalAmount` vào Orders. Ghi cạnh bảng công thức `SUM(Quantity × SalePrice)`.
+
+> **Dễ nhầm** — SalePrice lưu giá tại thời điểm mua. Giá bán hiện tại có thể thay đổi, nên cần giữ giá lịch sử để tính đúng tiền đơn cũ.
+
+## 3. Fact & Dimension Tables — Bảng sự kiện và bảng chiều
+
+**Câu hỏi mẫu** — Trong tháng 12, cửa hàng bán được bao nhiêu chiếc bút và thu về bao nhiêu tiền?
+
+| Thành phần | Cách nhận biết | Ví dụ |
+|---|---|---|
+| Grain | Một dòng đại diện cho điều gì? | Một sản phẩm trong một đơn hàng |
+| FactSales | Đo bao nhiêu? | Quantity, Revenue |
+| DimProduct | Bán gì? | Bút, vở |
+| DimDate | Khi nào? | Tháng 12 |
+| DimCustomer | Bán cho ai? | Nam |
+
+Với đơn 101, FactSales có **hai dòng**. Dòng bút ghi 2 chiếc và 10.000 đồng. Dòng vở ghi 5 quyển và 50.000 đồng.
+
+### Star Schema — Sơ đồ hình sao
 
 ```mermaid
 erDiagram
-    FACT_SALES }o--|| DIM_DATE : ""
-    FACT_SALES }o--|| DIM_PRODUCT : ""
-    FACT_SALES }o--|| DIM_CUSTOMER : ""
-    FACT_SALES }o--|| DIM_STORE : ""
-    FACT_SALES { int DateKey FK
-        int ProductKey FK
-        int CustomerKey FK
-        int StoreKey FK
+    DimDate ||--o{ FactSales : "ngày bán"
+    DimProduct ||--o{ FactSales : "sản phẩm"
+    DimCustomer ||--o{ FactSales : "khách mua"
+    FactSales {
+        int OrderId PK
+        string ProductId PK, FK
+        int DateKey FK
+        string CustomerId FK
         int Quantity
-        decimal Revenue }
-    DIM_DATE { int DateKey PK
+        decimal Revenue
+    }
+    DimDate {
+        int DateKey PK
         int Month
-        int Quarter
-        int Year }
-    DIM_PRODUCT { int ProductKey PK
+        int Year
+    }
+    DimProduct {
+        string ProductId PK
         string ProductName
-        string Category }
-    DIM_CUSTOMER { int CustomerKey PK
+    }
+    DimCustomer {
+        string CustomerId PK
         string CustomerName
-        string City }
-    DIM_STORE { int StoreKey PK
-        string StoreName
-        string Region }
+    }
 ```
 
-**Star schema**: dimension phẳng (mặc định). **Snowflake schema**: chuẩn hóa tiếp dimension (`DimProduct → DimCategory`).
+**Vẽ tay** — Đặt FactSales ở giữa, ghi số lượng và doanh thu. Vẽ ba bảng chiều xung quanh. Nối khóa chính của mỗi bảng chiều với khóa ngoại tương ứng ở FactSales, đặt phía **N** ở FactSales.
 
-| Tiêu chí | Star | Snowflake |
-| --- | --- | --- |
-| JOIN / Tốc độ đọc | Ít / Nhanh hơn | Nhiều / Chậm hơn |
-| Dung lượng / Độ dễ hiểu | Dư thừa hơn / Dễ | Tiết kiệm hơn / Phức tạp hơn |
+## Tự kiểm tra trên giấy
 
-- Measure: Additive (cộng mọi chiều: doanh thu), Semi-additive (không cộng theo thời gian: tồn kho, số dư), Non-additive (tỷ lệ %, đơn giá).
-- Loại fact: Transaction (mỗi giao dịch), Periodic Snapshot (tồn kho cuối ngày), Accumulating Snapshot (các mốc của một đơn).
-- SCD (Slowly Changing Dimension): Type 1 (ghi đè, mất lịch sử), Type 2 (thêm dòng mới có `ValidFrom`, `ValidTo`, `IsCurrent` — phổ biến nhất), Type 3 (thêm cột `PreviousCity`).
-
-## Câu hỏi hay ra
-1. Trình bày 1NF, 2NF, 3NF kèm ví dụ.
-   - Nêu 3 loại anomaly, đưa một bảng chưa chuẩn hóa qua từng bước (quy tắc, vi phạm, tách bảng), vẽ ER cuối.
-2. Khi nào denormalize và giữ dữ liệu nhất quán bằng cách nào?
-   - Nêu điều kiện (đọc nhiều hơn ghi, đã đo JOIN chậm), 2–3 kỹ thuật, cách đồng bộ (transaction, trigger, job, event).
-3. Phân biệt fact, dimension và vẽ star schema.
-   - Kẻ bảng fact vs dimension, xác định grain, vẽ 1 fact + 3–4 dim, phân biệt additive/semi/non-additive.
-4. So sánh OLTP vs OLAP và Star vs Snowflake.
-   - OLTP ghi nhiều nên chuẩn hóa; OLAP quét lớn nên phi chuẩn hóa (ETL nối giữa). Star ít JOIN làm mặc định, Snowflake khi dimension rất lớn.
+- [ ] Từ đơn 101, giải thích vì sao tách Products ở 2NF và Customers ở 3NF.
+- [ ] Thêm TotalAmount vào sơ đồ và giải thích cách cập nhật khi số lượng thay đổi.
+- [ ] Vẽ Star Schema, nêu ý nghĩa một dòng FactSales và chỉ ra bảng dùng để lọc theo tháng.
