@@ -1,134 +1,274 @@
-# Interactive LMS: Mây Game Center
+# Interactive LMS
 
-**Ý tưởng:** giáo viên chọn một khóa học có sẵn, AI biến nó thành game, học sinh chơi, hệ thống tìm chỗ yếu và cho ôn lại.
+## 1. Tổng quan sản phẩm
 
-Trang này chỉ nêu **việc phải làm**. Phần tìm hiểu đối thủ nằm ở [Phân tích sản phẩm](phan-tich-san-pham.md).
+### Vấn đề
 
-> Giả định: người dùng là **giáo viên và học sinh**, xây trên LMS mã nguồn mở LearnHouse. Nếu đổi sang doanh nghiệp thì phải xếp lại thứ tự ưu tiên.
+Nội dung trên LMS (hệ thống quản lý học tập) chủ yếu là tài liệu, video, slide và câu hỏi kiểm tra. Người học ít được thực hành, ít được tự quyết định và thấy hệ quả của quyết định đó.
 
-## Cần biết trước
+Giáo viên muốn làm bài học tương tác thì phải tự nghĩ kịch bản và dựng bài, rất tốn thời gian.
 
-LearnHouse **đã có** tính năng game tên là Plays, có AI viết nháp, XP, streak và huy hiệu. Tính năng này nằm trong gói trả phí. Attensi cũng có AI biến tài liệu thành game.
+> Đây là giả định ban đầu, cần hỏi giáo viên và người học để xác nhận.
 
-Vì vậy "AI tạo game" chưa đủ khác biệt. Ta nên khác ở **cả vòng khép kín**:
+### Giải pháp
 
-```mermaid
-flowchart LR
-    A[Khóa học có sẵn] --> B[AI tạo chuỗi màn chơi]
-    B --> C[Giáo viên sửa và đăng]
-    C --> D[Học sinh chơi]
-    D --> E[Tìm chỗ yếu]
-    E --> F[Màn ôn riêng]
-    F --> D
-    E --> G[Báo cho giáo viên]
-```
+Interactive LMS lấy nội dung có sẵn trong LMS, dùng AI giúp giáo viên chuyển thành bài học tương tác, tình huống mô phỏng và trò chơi học tập.
 
-## Đổi khóa học thành game
+### Giá trị cốt lõi
 
-| Trong LMS | Trong game | Ví dụ: Hành trình của nước |
+- **Với giáo viên:** có bài tương tác từ tài liệu sẵn có, không phải dựng từ đầu.
+- **Với người học:** được thử, được sai và biết vì sao sai.
+- **Với đơn vị đào tạo:** biết người học hay quyết định sai ở đâu để sửa nội dung.
+
+### Mục tiêu
+
+- Giảm thời gian xây dựng bài học tương tác.
+- Tăng cơ hội thực hành và vận dụng kiến thức.
+- Giúp người học nhận ra và cải thiện phần kiến thức còn yếu.
+- Giúp giáo viên đánh giá và cải thiện nội dung giảng dạy.
+
+## 2. Đối tượng sử dụng
+
+| Đối tượng | Nhu cầu chính |
+| --- | --- |
+| Giáo viên | Tạo, chỉnh sửa và xuất bản bài học tương tác |
+| Người thiết kế game | Tạo, cấu hình và xuất bản trò chơi học tập |
+| Người học | Học, thực hành, chơi và ôn tập |
+| Quản lý đào tạo | Theo dõi và đánh giá hiệu quả đào tạo |
+| Quản trị viên | Quản lý hệ thống, phân quyền và dữ liệu |
+
+Một người có thể giữ nhiều vai trò. Ví dụ, giáo viên cũng có thể là người thiết kế game.
+
+## 3. Mô hình hoạt động tổng thể
+
+![Sơ đồ tính năng Interactive LMS](so-do-interactive-lms.png)
+
+**Trình soạn bài tương tác (Editor)** là trung tâm của sản phẩm.
+
+| Từ | Sang | Nội dung được chuyển |
 | --- | --- | --- |
-| Khóa học | Thế giới | Hành trình của nước |
-| Chương | Hòn đảo | Đảo Đại Dương |
-| Bài học | Màn chơi | Nước bay hơi |
-| Mục tiêu bài học | Nhiệm vụ | Giúp giọt nước bay lên trời |
-| Câu hỏi | Thử thách | Ghép "bay hơi" với "lỏng thành khí" |
-| Phần còn yếu | Màn ôn | Chơi lại phần ngưng tụ |
+| Chuyển đổi nội dung | Editor soạn bài | Câu hỏi đã chuẩn hóa |
+| Editor soạn bài | Học tương tác | Bài học đã xuất bản |
+| Editor soạn bài | Game Center | Bộ câu hỏi, game đã xuất bản |
+| Báo cáo | Editor soạn bài | Câu cần sửa, điểm hay chọn sai |
 
-Bài kiểm tra chính thức vẫn để riêng, không trộn vào điểm game.
+Bốn mối nối này tạo thành vòng lặp: **soạn bài → học → báo cáo → cải thiện nội dung**.
 
-## Top-down: tính năng và giải pháp
+### Kết quả lựa chọn (Outcome)
 
-Cột **GĐ** là giai đoạn làm: 1 làm trước, 3 làm sau.
+Mỗi lựa chọn của người học dẫn tới một kết quả riêng. Trên sơ đồ, phần này ghi là "output". Một kết quả có thể gồm bốn thành phần:
 
-### 1. AI tạo game từ khóa học
+| Thành phần | Ý nghĩa |
+| --- | --- |
+| Phản hồi | Lời giải thích đúng, sai và lý do |
+| Hậu quả | Điều xảy ra trong tình huống |
+| Điểm | Cộng hoặc trừ điểm |
+| Màn tiếp theo | Tình huống được chuyển tới |
 
-| Phải có | Giải pháp | Học từ | GĐ |
-| --- | --- | --- | --- |
-| Chọn một chương | Đọc nội dung bài học từ LearnHouse, không bắt tải lại tài liệu | 360Learning | 1 |
-| AI tạo bản nháp | AI chỉ **chọn mẫu và điền nội dung**; hệ thống chạy game và tính điểm | Duolingo | 1 |
-| Ba mẫu game | Ghép cặp, phân loại, tình huống chọn đáp án | Duolingo, Attensi | 1 |
-| Chặn nội dung sai | Tự kiểm bản nháp: đủ đáp án, không trùng, mỗi câu ghi rõ lấy từ bài nào | Duolingo | 1 |
-| Thêm mẫu game | Sắp thứ tự, điền chỗ trống, chọn trên hình | Duolingo | 2 |
+**Ví dụ:** khách báo hàng giao tới bị vỡ, bạn làm gì?
 
-### 2. Giáo viên sửa và đăng
+| Lựa chọn | Phản hồi | Hậu quả | Điểm | Màn tiếp theo |
+| --- | --- | --- | --- | --- |
+| Xin lỗi, hỏi mã đơn | Đúng, cần có thông tin trước khi xử lý | Khách bình tĩnh lại | Cộng | Kiểm tra đơn hàng |
+| Bảo khách tự gọi bên giao hàng | Chưa đúng, đây là việc của cửa hàng | Khách bực hơn | Trừ | Khách đòi gặp quản lý |
+| Hứa đổi hàng ngay | Hơi vội, chưa kiểm tra đơn | Khách vui, nhưng có thể không đổi được | Không đổi | Phát hiện đơn đã quá hạn đổi |
 
-| Phải có | Giải pháp | Học từ | GĐ |
-| --- | --- | --- | --- |
-| Sửa dễ | Bấm vào câu nào sửa câu đó, xem thử ngay bên cạnh | Articulate | 1 |
-| Giáo viên duyệt | Chưa bấm duyệt thì học sinh không thấy | Articulate, 360Learning | 1 |
-| Bản cũ vẫn chạy | Sửa trên bản nháp mới, đăng xong mới thay bản cũ | Đề xuất | 2 |
-| Giao cho nhiều lớp | Một game, mỗi lớp có hạn nộp và báo cáo riêng | 360Learning | 2 |
-| Tự đặt luật chơi | "Khi nào, điều kiện gì, thì làm gì" | Articulate | 3 |
+## 4. Luồng sử dụng chính
 
-### 3. Học sinh chơi
+### Giáo viên tạo bài học
 
-| Phải có | Giải pháp | Học từ | GĐ |
-| --- | --- | --- | --- |
-| Màn 3-5 phút | Chạy trên web điện thoại, thoát ra vào lại chơi tiếp được | Duolingo | 1 |
-| Phản hồi ngay | Sai thì giải thích ngắn rồi cho làm lại | Duolingo | 1 |
-| Không chặn việc học | Hết mạng thì chơi lại màn, không bắt chờ | Đề xuất | 1 |
-| Báo câu sai | Nút báo lỗi ngay trên câu hỏi, gửi thẳng cho giáo viên | 360Learning | 2 |
-| Bản đồ, streak, huy hiệu | Thêm khi ba mẫu game đã chạy tốt | Duolingo | 2 |
+1. Chọn nội dung có sẵn và kiểu bài. AI gợi ý kiểu bài phù hợp.
+2. AI tạo bản nháp gồm tình huống, lựa chọn và kết quả của từng lựa chọn.
+3. Giáo viên chỉnh sửa trong Editor.
+4. AI kiểm tra và báo phần còn thiếu.
+5. Giáo viên xem trước, duyệt và xuất bản.
 
-### 4. Tìm chỗ yếu và ôn lại
+AI chỉ tạo bản nháp. **Người học chỉ thấy nội dung đã được giáo viên duyệt.**
 
-| Phải có | Giải pháp | Học từ | GĐ |
-| --- | --- | --- | --- |
-| Lưu mọi lần trả lời | Lưu từng câu, từng lần, không ghi đè | Attensi | 1 |
-| Gắn kiến thức | Mỗi câu gắn với một ý kiến thức, ví dụ "ngưng tụ" | Duolingo | 1 |
-| Câu sai quay lại | Cho làm lại ở cuối màn | Duolingo | 1 |
-| Màn ôn riêng | Đúng thì lâu mới gặp lại, sai thì hôm sau gặp lại | Duolingo | 2 |
-| Độ khó tự đổi | Chỉ làm khi đã đủ dữ liệu | Duolingo | 3 |
+### Người học tham gia bài học
 
-### 5. Báo cáo cho giáo viên
+1. Mở bài từ LMS, không phải đăng nhập lại.
+2. Đọc tình huống, xem video hoặc slide, rồi chọn cách xử lý.
+3. Nhận kết quả của lựa chọn và đi tiếp.
+4. Quay lại điểm đã chọn để thử hướng khác.
+5. Ôn phần còn yếu bằng bài ôn hoặc game.
 
-| Phải có | Giải pháp | Học từ | GĐ |
-| --- | --- | --- | --- |
-| Câu nào cả lớp hay sai | Xếp từ sai nhiều đến sai ít | Attensi | 1 |
-| Ai cần giúp | Danh sách học sinh kèm phần còn yếu | Attensi | 2 |
-| Có tiến bộ không | So lần đầu với lần tốt nhất | Attensi | 2 |
-| Màn nào có vấn đề | Tỷ lệ qua màn và bỏ giữa chừng | Đề xuất | 2 |
+### Giáo viên đánh giá và cải thiện nội dung
 
-## Dữ liệu phải chốt sớm
+1. Xem báo cáo về lựa chọn hay sai và câu hỏi gây nhầm.
+2. Mở nội dung đó trong Editor để sửa.
+3. Xuất bản lại và so sánh kết quả trước, sau khi sửa.
 
-Mọi mẫu game dùng chung một khuôn. Ví dụ AI chỉ cần điền như sau:
+## 5. Các nhóm chức năng
 
-```json
-{
-  "mau": "ghep-cap",
-  "kienThuc": "bay-hoi",
-  "nguon": "Bài 1, đoạn 2",
-  "cap": [
-    { "trai": "Bay hơi", "phai": "Lỏng thành khí" },
-    { "trai": "Ngưng tụ", "phai": "Khí thành lỏng" }
-  ]
-}
-```
+| Nhóm | Thành phần |
+| --- | --- |
+| **1. Xây dựng nội dung** | Chuyển đổi nội dung, Editor soạn bài |
+| **2. Trải nghiệm học tập** | Học tương tác, Game Center, Thực hành với AI |
+| **3. Cá nhân hóa và tạo động lực** | Ôn tập cá nhân hóa, Tạo động lực |
+| **4. Quản lý và vận hành** | Kết nối LMS, Báo cáo, Quản trị |
 
-| Bảng | Lưu gì | Để làm gì |
+### Nhóm 1. Xây dựng nội dung
+
+#### Chuyển đổi nội dung
+
+Biến nội dung có sẵn trong LMS thành nguyên liệu để soạn bài.
+
+| Đầu vào | AI xử lý | Bản nháp tạo ra |
 | --- | --- | --- |
-| Màn chơi | Mẫu game, nội dung, phiên bản | Sửa mà không hỏng bản đang chạy |
-| Lần trả lời | Ai, câu nào, đúng hay sai, lúc nào | Mọi báo cáo đều lấy từ đây |
-| Mức hiểu | Ai, ý kiến thức nào, mức mấy, bao giờ ôn lại | Tạo màn ôn |
+| Tài liệu | Phân tích kiến thức chính | Quiz, tình huống |
+| Video | Phân tích lời thoại và nội dung | Video tương tác |
+| Slide | Xác định nội dung và điểm tương tác | Slide tương tác |
+| Ngân hàng câu hỏi | Phân loại, chuẩn hóa | Bộ câu hỏi, game |
+| Khóa học | Phân tích cấu trúc và mục tiêu học tập | Game hoặc hành trình học tập |
 
-**Tách ba loại điểm:** điểm chơi (XP), tiến độ học, và mức hiểu bài. Nhiều XP không có nghĩa là hiểu bài.
+Riêng câu hỏi có sẵn cần thêm hai bước:
 
-## Thứ tự làm
-
-| Giai đoạn | Làm gì | Xong khi |
+| Tính năng | Mô tả | AI hỗ trợ |
 | --- | --- | --- |
-| **1. Một đường đi trọn vẹn** | Một chương → ba mẫu game → giáo viên sửa → học sinh chơi → xem câu hay sai | Một giáo viên thật tự làm và dùng được trong lớp |
-| **2. Khác biệt** | Màn ôn riêng, bản đồ, giao nhiều lớp, thêm mẫu | Học sinh ôn xong thì làm đúng nhiều hơn |
-| **3. Mở rộng** | Tự đặt luật chơi, độ khó tự đổi, đóng vai với AI | Giáo viên tự rủ giáo viên khác dùng |
+| Chuẩn hóa câu hỏi | Định dạng chung, báo câu trùng, báo câu thiếu đáp án | |
+| Gắn thẻ | Chủ đề, kỹ năng, độ khó, loại kiến thức | Gợi ý thẻ, giáo viên xác nhận |
 
-**Chưa làm:** mô phỏng 3D, chơi nhiều người, chợ bán game, đánh boss, nhân vật đại diện.
+#### Editor soạn bài
 
-## Việc cần làm ngay
+Nơi giáo viên tạo, chỉnh sửa và xuất bản bài học.
 
-1. **Dùng thử Plays của LearnHouse** với bài "Nước bay hơi". Ghi lại nó làm được gì và thiếu gì.
-2. **Quyết định cách xây:** tự làm phần game trên bản miễn phí, hay mua bản có Plays rồi làm phần tìm chỗ yếu.
-3. **Hỏi về giấy phép AGPL-3.0** trước khi sửa mã LearnHouse để bán.
-4. **Hỏi 5 giáo viên:** có muốn biến bài thành game không, ngại nhất điều gì.
-5. **Làm thử trên giấy** một màn cho mỗi mẫu game, cho học sinh chơi.
-6. **Thử AI với 3 bài học khác môn.** Đếm số câu giáo viên phải sửa.
-7. **Hỏi quy định về dữ liệu học sinh.** Chỉ lưu thứ thật sự cần.
+| Tính năng | Giáo viên thực hiện | AI hỗ trợ |
+| --- | --- | --- |
+| Tạo bài từ mẫu | Chọn câu hỏi, chọn kiểu bài, xem trước | Gợi ý kiểu bài phù hợp với bài giảng |
+| Editor tình huống rẽ nhánh | Kéo thả sơ đồ nhánh, nhập kết quả cho từng lựa chọn, nối sang màn tiếp theo | Sinh tình huống, sinh lựa chọn, sinh kết quả cho từng lựa chọn |
+| Editor video tương tác | Đặt mốc dừng, gắn lựa chọn, chọn đoạn phát tiếp | Gợi ý mốc dừng và câu hỏi từ lời thoại |
+| Editor slide tương tác | Gắn nút chọn lên slide, nối sang slide khác | Gợi ý điểm tương tác theo nội dung slide |
+| Editor quiz và game | Soạn câu hỏi, chọn bộ câu hỏi, chọn kiểu chơi | Sinh câu hỏi, đáp án nhiễu, giải thích từng đáp án |
+| Duyệt và xuất bản | Xem trước, sửa, duyệt nội dung AI, gắn vào bài học gốc | Báo nhánh cụt, báo lựa chọn chưa có kết quả |
+
+*Đáp án nhiễu là đáp án sai nhưng dễ nhầm với đáp án đúng. Nhánh cụt là lựa chọn chưa nối tới màn nào.*
+
+### Nhóm 2. Trải nghiệm học tập
+
+#### Học tương tác
+
+Người học đưa ra lựa chọn và thấy kết quả ngay trong bài.
+
+| Tính năng | Mô tả |
+| --- | --- |
+| Tình huống rẽ nhánh | Tình huống, các lựa chọn, kết quả riêng cho từng lựa chọn, nhiều kết thúc |
+| Kết quả theo lựa chọn | Phản hồi riêng, hậu quả, điểm, màn tiếp theo |
+| Video tương tác | Chọn tại mốc thời gian, mỗi lựa chọn phát một đoạn khác |
+| Slide tương tác | Chọn ngay trên slide, mỗi lựa chọn mở một slide khác |
+| Quiz trong bài học | Mỗi đáp án có giải thích riêng, gợi ý xem lại đoạn liên quan |
+| Thử lại lựa chọn | Quay lại điểm đã chọn, thử hướng khác, so sánh kết quả |
+
+#### Game Center
+
+Không gian để người học chơi và củng cố kiến thức đã học.
+
+| Tính năng | Mô tả |
+| --- | --- |
+| Trang chủ game | Game theo khóa đang học, nhiệm vụ hôm nay, streak |
+| Kho game | Nhập vai xử lý tình huống, quiz tốc độ, ghép cặp, sắp xếp thứ tự |
+| Chế độ chơi | Luyện một mình, thử thách nhóm, đấu 1-1 |
+| Thi đua | Bảng xếp hạng theo lớp, bảng xếp hạng theo nhóm |
+| Giải đấu | Thăng/rớt hạng theo tuần |
+| Lịch sử chơi | Kết quả từng lượt, kỷ lục cá nhân, câu hay sai |
+| Quản lý game | Chọn bộ câu hỏi, bật/tắt theo khóa, đặt thời gian mở |
+| Luật chơi | Mở game theo bài đã học, số câu hỏi tối thiểu, giảm XP khi chơi lại |
+
+#### Thực hành với AI
+
+Người học luyện tập trực tiếp với AI và nhận góp ý.
+
+| Tính năng | Mô tả |
+| --- | --- |
+| Giải thích lỗi sai | Trả lời dựa trên bài giảng gốc |
+| Role-play (đóng vai) văn bản | Nhân vật phản ứng theo từng câu trả lời, kịch bản, chấm theo tiêu chí |
+| Role-play giọng nói | Hội thoại nói, xem lại lượt tập |
+
+### Nhóm 3. Cá nhân hóa và tạo động lực
+
+#### Ôn tập cá nhân hóa
+
+Chọn nội dung ôn dựa trên mức độ nắm vững của từng người học.
+
+| Tính năng | Mô tả |
+| --- | --- |
+| Ôn câu sai | Tự gom câu sai, làm lại |
+| Ôn ngắt quãng | Lịch ôn tự động, bài ôn hôm nay 3-5 phút |
+| Kiểm tra đầu vào | Bỏ qua phần đã biết |
+| Lộ trình thích ứng | Gợi ý bài tiếp theo, chỉnh độ khó |
+
+#### Tạo động lực
+
+Khuyến khích người học duy trì việc học.
+
+| Tính năng | Mô tả |
+| --- | --- |
+| Điểm và thành tích | XP (điểm kinh nghiệm), huy hiệu |
+| Thói quen | Streak (số ngày học liên tiếp), bảo vệ streak, nhắc học |
+| Nhiệm vụ | Mục tiêu ngày/tuần, nhiệm vụ nhóm |
+
+XP phản ánh **mức độ tham gia**, không phản ánh mức độ hiểu bài. Hai chỉ số này cần tách riêng trong báo cáo.
+
+### Nhóm 4. Quản lý và vận hành
+
+#### Kết nối LMS
+
+Nhận dữ liệu từ LMS đang dùng và trả kết quả học tập về.
+
+| Tính năng | Mô tả |
+| --- | --- |
+| Lấy dữ liệu | Tài khoản, khóa học, video, slide, bài giảng, câu hỏi, đáp án |
+| Trả kết quả | Điểm, trạng thái hoàn thành |
+| Hiển thị trong LMS | Đăng nhập một lần, nút mở bài, widget (ô nhỏ) hiện XP/streak |
+
+#### Báo cáo
+
+Xác định người học cần hỗ trợ và nội dung cần cải thiện.
+
+| Tính năng | Mô tả |
+| --- | --- |
+| Ghi nhận hoạt động | Lựa chọn đã chọn, kết quả nhận được, thời gian, điểm đạt được |
+| Báo cáo học viên | Tiến độ, điểm mạnh/yếu |
+| Báo cáo lớp/nhóm | Mức tham gia, kỹ năng còn thiếu |
+| Chất lượng câu hỏi | Câu quá dễ, câu quá khó, câu hay gây nhầm |
+| Phân tích lựa chọn | Tỷ lệ chọn từng phương án, đường đi phổ biến, điểm hay chọn sai |
+| Hiệu quả game | Lượt chơi tự nguyện, so sánh điểm kiểm tra |
+
+#### Quản trị
+
+Phân quyền, đặt luật chung và bảo vệ dữ liệu.
+
+| Tính năng | Mô tả |
+| --- | --- |
+| Phân quyền | Theo vai trò, theo lớp, theo đơn vị |
+| Cấu hình luật | Mức XP, giới hạn XP/ngày, bật/tắt theo khóa |
+| Bảo vệ dữ liệu | Đồng ý, xóa dữ liệu, nhật ký truy cập |
+| Quản lý AI | Hạn mức chi phí, lọc dữ liệu cá nhân, nhật ký |
+
+## 6. Lộ trình triển khai
+
+| Giai đoạn | Phạm vi | Tiêu chí hoàn thành |
+| --- | --- | --- |
+| **1. Kiểm chứng giá trị cốt lõi** | Tải lên tài liệu có sẵn, AI tạo bản nháp, Editor tình huống rẽ nhánh, duyệt và xuất bản, màn học, ghi nhận hoạt động | Giáo viên tự tạo và xuất bản được một bài từ tài liệu của mình. Người học hoàn thành bài và hệ thống ghi lại từng lựa chọn |
+| **2. Dùng với khóa học thật** | Kết nối LMS, video tương tác, slide tương tác, quiz, báo cáo | Nhập được nội dung từ LMS, xuất bản bài tương tác và đồng bộ kết quả về LMS |
+| **3. Duy trì việc học** | Game Center, tạo động lực, ôn tập cá nhân hóa | Đo được tỷ lệ người học tự nguyện quay lại ôn trong 7 ngày |
+| **4. Nâng cao** | Role-play với AI, giải đấu, lộ trình thích ứng, chuyển cả khóa học thành hành trình học tập | Người học hoàn thành phiên thực hành với AI và nhận đánh giá theo tiêu chí xác định |
+
+Phân quyền và bảo vệ dữ liệu được làm dần từ giai đoạn 1.
+
+## 7. Chỉ số đánh giá hiệu quả
+
+| Mục tiêu | Chỉ số | Cách đo |
+| --- | --- | --- |
+| Giảm thời gian soạn bài | Thời gian từ lúc chọn tài liệu đến lúc xuất bản | So với cách làm hiện tại của giáo viên |
+| AI hỗ trợ hiệu quả | Tỷ lệ nội dung AI được giữ lại sau khi duyệt | So bản nháp với bản xuất bản |
+| Tăng thực hành | Tỷ lệ hoàn thành bài, số lần thử lại lựa chọn | Dữ liệu ghi nhận hoạt động |
+| Cải thiện kiến thức yếu | Tỷ lệ làm đúng khi gặp lại câu từng sai, điểm kiểm tra trước và sau | So trên cùng người học, cùng phần kiến thức |
+| Cải thiện nội dung | Tỷ lệ chọn sai trước và sau khi giáo viên sửa | So hai phiên bản của cùng nội dung |
+| Duy trì việc học | Tỷ lệ tự nguyện quay lại ôn trong 7 ngày | Chỉ tính lượt không bắt buộc |
+
+Chưa đặt con số mục tiêu. Giai đoạn 1 dùng để đo mức ban đầu, sau đó mới đặt mục tiêu cho từng chỉ số.
+
+## Tài liệu liên quan
+
+- [Phân tích sản phẩm](phan-tich-san-pham.md): Duolingo, Attensi, Articulate 360, 360Learning, LearnHouse.
