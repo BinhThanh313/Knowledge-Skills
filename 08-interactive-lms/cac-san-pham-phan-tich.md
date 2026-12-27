@@ -228,5 +228,3 @@ Vì vậy, chỉ có "AI soạn bài" hoặc "tình huống rẽ nhánh" thì **
 23. [LearnHouse: Plays](https://www.learnhouse.app/playgrounds)
 24. [LearnHouse: Analytics](https://www.learnhouse.app/features/analytics)
 25. [LearnHouse: giấy phép](https://github.com/learnhouse/learnhouse/blob/dev/LICENSE)
-
-(*) Lấy qua kết quả tìm kiếm, chưa đọc trực tiếp trang gốc. Một phần khung phân tích ban đầu tham khảo từ bản nháp do ChatGPT viết.
