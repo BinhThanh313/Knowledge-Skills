@@ -271,4 +271,4 @@ Chưa đặt con số mục tiêu. Giai đoạn 1 dùng để đo mức ban đ�
 
 ## Tài liệu liên quan
 
-- [Phân tích sản phẩm](phan-tich-san-pham.md): Duolingo, Attensi, Articulate 360, 360Learning, LearnHouse.
+- [Phân tích sản phẩm](cac-san-pham-phan-tich.md): Duolingo, Attensi, Articulate 360, 360Learning, LearnHouse.
