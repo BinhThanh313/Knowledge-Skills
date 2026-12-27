@@ -10,3 +10,4 @@ Mỗi thư mục là một chủ đề độc lập.
 - [06-architecture](06-architecture/)
 - [07-architecture-documentation](07-architecture-documentation/)
 - [08-interactive-lms](08-interactive-lms/)
+- [09-information-architecture](09-information-architecture/)

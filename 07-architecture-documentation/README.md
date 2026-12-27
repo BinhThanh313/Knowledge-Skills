@@ -107,6 +107,53 @@ classDiagram
 
 Ký hiệu class diagram: `+`/`-`/`#` = public/private/protected; nét liền tam giác rỗng = kế thừa; nét đứt tam giác rỗng = implement; hình thoi đặc = composition (con chết theo cha); hình thoi rỗng = aggregation (con sống độc lập); nét liền = association; nét đứt = dependency.
 
+### Sơ đồ bổ trợ
+Bốn mức trên chỉ mô tả cấu trúc tĩnh của một hệ thống; C4 có thêm 3 sơ đồ cho phần còn thiếu:
+
+| Sơ đồ | Trả lời câu hỏi |
+| --- | --- |
+| System Landscape | Tổ chức có những hệ thống nào, liên quan nhau ra sao? (Context nhưng không xoay quanh một hệ thống) |
+| Dynamic | Các phần tử phối hợp thế nào trong một kịch bản? (đánh số thứ tự mũi tên; vai trò giống Sequence) |
+| Deployment | Container chạy trên máy/môi trường nào, bao nhiêu bản? |
+
+Ví dụ Deployment cho môi trường Production: hộp ngoài là nơi chạy (Deployment Node), hộp trong là container đã có ở Level 2. Đây mới là chỗ thể hiện Docker, Kubernetes, máy ảo.
+
+```mermaid
+flowchart TB
+    subgraph device["Máy khách hàng [Deployment Node: Trình duyệt]"]
+        spa["<b>Web App</b><br/>[Container: React]"]
+    end
+    subgraph prod["Production [Deployment Node: Cloud]"]
+        subgraph app["App Server x2 [Deployment Node: Docker]"]
+            api["<b>Backend API</b><br/>[Container: ASP.NET Core]"]
+        end
+        subgraph mq["Message Broker [Deployment Node: Docker]"]
+            queue[["<b>Queue</b><br/>[Container: RabbitMQ]"]]
+        end
+        subgraph dbs["DB Server [Deployment Node: Máy ảo]"]
+            db[("<b>Database</b><br/>[Container: SQL Server]")]
+        end
+    end
+    spa -->|"Gọi API<br/>[JSON/HTTPS]"| api
+    api -->|"Đọc/ghi<br/>[EF Core / SQL]"| db
+    api -->|"Phát/nhận sự kiện<br/>[AMQP]"| queue
+```
+
+### Dùng C4 trong thực tế
+- Không cần vẽ đủ 4 mức: Context và Container là đủ cho đa số team; Component chỉ vẽ khi thật sự có ích; Code nên để IDE sinh khi cần vì lỗi thời rất nhanh.
+- C4 không quy định ký hiệu: hình khối, màu sắc tùy chọn, miễn có Legend và nhất quán giữa các mức.
+- Phân biệt Container và Component: Container chạy/triển khai riêng được; Component nằm trong một container và không triển khai riêng.
+- Diagrams as code (Structurizr DSL, Mermaid, PlantUML): lưu sơ đồ cùng repo, review qua pull request. Structurizr định nghĩa một model rồi sinh nhiều sơ đồ, nên đổi tên một phần tử thì mọi mức cùng đổi.
+
+Lỗi thường gặp:
+
+| Lỗi | Sửa |
+| --- | --- |
+| Trộn mức: class nằm cạnh hệ thống ngoài | Mỗi sơ đồ giữ một mức, cần chi tiết thì vẽ sơ đồ mức dưới |
+| Mũi tên trống hoặc chỉ ghi "Dùng" | Ghi hành động cụ thể + giao thức: "Tạo thanh toán [HTTPS]" |
+| Vẽ thư viện (EF Core, Serilog) thành container | Ghi vào phần công nghệ của container hoặc trên mũi tên |
+| Vẽ hệ thống ngoài kèm chi tiết bên trong | Giữ là một hộp `[Software System]` vì mình không sở hữu nó |
+
 ## Sequence Diagram
 Mô tả thứ tự tương tác giữa các thành phần trong một kịch bản theo thời gian (trên xuống dưới).
 Ký hiệu: participant/actor (trái sang phải: user → FE → BE → DB → ngoài), lifeline (nét đứt dọc), activation bar, nét liền đầu đặc (gọi đồng bộ), nét liền đầu hở (bất đồng bộ), nét đứt (trả về); khung `alt`/`else`, `opt`, `loop`, `par`.
@@ -266,6 +313,7 @@ stateDiagram-v2
 | Ai dùng hệ thống, kết nối với hệ thống ngoài nào | C4 Level 1 (Context) |
 | Các ứng dụng, DB, queue và công nghệ | C4 Level 2 (Container) |
 | Bên trong BE/FE chia thành phần nào | C4 Level 3 / Component |
+| Container chạy ở đâu, bao nhiêu bản | C4 Deployment |
 | Cấu trúc class một module / cấu trúc dữ liệu | Class diagram / ER diagram |
 | Một luồng tương tác / vòng đời một đối tượng | Sequence diagram / State diagram |
 
