@@ -145,27 +145,29 @@ Mỗi sản phẩm được đọc từ trên xuống (top-down): **giúp ai →
 
 ## So sánh
 
-✅ có · ➖ có một phần hoặc không phải trọng tâm · ❔ chưa thấy họ nói tới
+- **Có**: họ có tính năng này.
+- Một phần: có nhưng chưa đủ, hoặc không phải trọng tâm.
+- Chưa rõ: chưa thấy họ nói tới.
 
 | | Duolingo | Attensi | Articulate | 360Learning | LearnHouse |
 | --- | --- | --- | --- | --- | --- |
 | **Xây dựng nội dung** | | | | | |
-| Người dạy tự soạn bài | ❔ | ✅ | ✅ | ✅ | ✅ |
-| AI viết nháp từ tài liệu có sẵn | ❔ | ✅ | ✅ | ✅ | ✅ |
-| Nhiều người cùng soạn hoặc góp ý | ❔ | ❔ | ✅ | ✅ | ✅ |
+| Người dạy tự soạn bài | Chưa rõ | **Có** | **Có** | **Có** | **Có** |
+| AI viết nháp từ tài liệu có sẵn | Chưa rõ | **Có** | **Có** | **Có** | **Có** |
+| Nhiều người cùng soạn hoặc góp ý | Chưa rõ | Chưa rõ | **Có** | **Có** | **Có** |
 | **Trải nghiệm học tập** | | | | | |
-| Tình huống rẽ nhánh | ➖ | ✅ | ✅ | ❔ | ✅ |
-| Video tương tác | ❔ | ❔ | ✅ | ❔ | ❔ |
-| Mô phỏng thao tác phần mềm | ❔ | ✅ | ✅ | ❔ | ❔ |
-| Đóng vai với AI | ✅ | ✅ | ➖ | ✅ | ➖ |
+| Tình huống rẽ nhánh | Một phần | **Có** | **Có** | Chưa rõ | **Có** |
+| Video tương tác | Chưa rõ | Chưa rõ | **Có** | Chưa rõ | Chưa rõ |
+| Mô phỏng thao tác phần mềm | Chưa rõ | **Có** | **Có** | Chưa rõ | Chưa rõ |
+| Đóng vai với AI | **Có** | **Có** | Một phần | **Có** | Một phần |
 | **Cá nhân hóa và tạo động lực** | | | | | |
-| Chọn bài theo mức nắm vững | ✅ | ➖ | ❔ | ✅ | ❔ |
-| Giữ thói quen quay lại | ✅ | ✅ | ➖ | ➖ | ✅ |
+| Chọn bài theo mức nắm vững | **Có** | Một phần | Chưa rõ | **Có** | Chưa rõ |
+| Giữ thói quen quay lại | **Có** | **Có** | Một phần | Một phần | **Có** |
 | **Quản lý và vận hành** | | | | | |
-| Đo tiến bộ, không chỉ "đã học xong" | ✅ | ✅ | ➖ | ✅ | ➖ |
-| Nối với LMS khác | ❔ | ✅ | ✅ | ✅ | ➖ |
+| Đo tiến bộ, không chỉ "đã học xong" | **Có** | **Có** | Một phần | **Có** | Một phần |
+| Nối với LMS khác | Chưa rõ | **Có** | **Có** | **Có** | Một phần |
 
-Bảng này xếp theo những gì đọc được, không phải điểm chất lượng. Dấu ❔ không có nghĩa là họ không có.
+Bảng này xếp theo những gì đọc được, không phải điểm chất lượng. "Chưa rõ" không có nghĩa là họ không có.
 
 ## Rút ra cho Interactive LMS
 
