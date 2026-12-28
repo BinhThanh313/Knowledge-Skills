@@ -1,5 +1,5 @@
 # Knowledge & Skills
-
+Daily report hàng ngày và tài liệu tìm hiểu cá nhân dự án nhóm
 Mỗi thư mục là một chủ đề độc lập.
 
 - [01-clean-code](01-clean-code/)
