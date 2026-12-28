@@ -35,7 +35,7 @@ flowchart TB
     customer(["<b>Khách hàng</b><br/>[Person]"])
     subgraph shop["Shop Online [Software System]"]
         spa["<b>Web App</b><br/>[Container: React]<br/>Giao diện mua hàng"]
-        api["<b>Backend API</b><br/>[Container: ASP.NET Core]<br/>Orders, Catalog, Payments"]
+        api["<b>Backend API</b><br/>[Container: FastAPI]<br/>Orders, Catalog, Payments"]
         db[("<b>Database</b><br/>[Container: SQL Server]<br/>Schema theo module")]
         queue[["<b>Queue</b><br/>[Container: RabbitMQ]<br/>Sự kiện bất đồng bộ"]]
     end
@@ -43,7 +43,7 @@ flowchart TB
     email["<b>Email</b><br/>[Software System]<br/>SendGrid"]
     customer -->|"Dùng<br/>[HTTPS]"| spa
     spa -->|"Gọi API<br/>[JSON/HTTPS]"| api
-    api -->|"Đọc/ghi<br/>[EF Core / SQL]"| db
+    api -->|"Đọc/ghi<br/>[SQLAlchemy / SQL]"| db
     api -->|"Phát/nhận sự kiện<br/>[AMQP]"| queue
     api -->|"Thanh toán<br/>[HTTPS]"| payment
     api -->|"Gửi email<br/>[HTTPS]"| email
@@ -54,8 +54,8 @@ flowchart TB
 ```mermaid
 flowchart TB
     spa["<b>Web App</b><br/>[Container: React]"]
-    subgraph api["Backend API [Container: ASP.NET Core]"]
-        auth["<b>Auth</b><br/>[Component: ASP.NET Identity + JWT]<br/>Xác thực, phân quyền"]
+    subgraph api["Backend API [Container: FastAPI]"]
+        auth["<b>Auth</b><br/>[Component: FastAPI Security + JWT]<br/>Xác thực, phân quyền"]
         orders["<b>Orders Module</b><br/>[Component: Clean Architecture]<br/>Tạo, theo dõi đơn"]
         catalog["<b>Catalog Module</b><br/>[Component: N-tier]<br/>Sản phẩm, giá, tồn kho"]
         payments["<b>Payments Module</b><br/>[Component: Service]<br/>Xử lý thanh toán"]
@@ -65,8 +65,8 @@ flowchart TB
     spa -->|"Đăng nhập<br/>[JSON/HTTPS]"| auth
     spa -->|"POST /orders<br/>[JSON/HTTPS]"| orders
     spa -->|"GET /products<br/>[JSON/HTTPS]"| catalog
-    orders -->|"Lấy giá<br/>[ICatalogApi]"| catalog
-    orders -->|"Tạo phiên thanh toán<br/>[IPaymentsApi]"| payments
+    orders -->|"Lấy giá<br/>[CatalogApi]"| catalog
+    orders -->|"Tạo phiên thanh toán<br/>[PaymentsApi]"| payments
     payments -.->|"Báo kết quả<br/>[OrderPaid / PaymentFailed event]"| orders
     auth -->|"Đọc/ghi<br/>[identity.*]"| db
     orders -->|"Đọc/ghi<br/>[orders.*]"| db
@@ -80,28 +80,28 @@ flowchart TB
 ```mermaid
 classDiagram
     class Order {
-        +int Id
-        +OrderStatus Status
-        +AddItem(productId, qty, price)
-        +Pay()
-        +Cancel()
-        +decimal Total
+        +int id
+        +OrderStatus status
+        +add_item(product_id, quantity, price)
+        +pay()
+        +cancel()
+        +Decimal total
     }
     class OrderItem {
-        +int ProductId
-        +int Quantity
-        +decimal Price
+        +int product_id
+        +int quantity
+        +Decimal price
     }
-    class IOrderRepository {
+    class OrderRepository {
         <<interface>>
-        +AddAsync(Order)
-        +GetAsync(int id) Order
+        +add(Order)
+        +get(int id) Order
     }
     class PlaceOrderHandler {
-        +Handle(PlaceOrderCommand) int
+        +handle(PlaceOrderCommand) int
     }
     Order "1" *-- "1..*" OrderItem
-    PlaceOrderHandler --> IOrderRepository
+    PlaceOrderHandler --> OrderRepository
     PlaceOrderHandler ..> Order : tạo
 ```
 
@@ -125,7 +125,7 @@ flowchart TB
     end
     subgraph prod["Production [Deployment Node: Cloud]"]
         subgraph app["App Server x2 [Deployment Node: Docker]"]
-            api["<b>Backend API</b><br/>[Container: ASP.NET Core]"]
+            api["<b>Backend API</b><br/>[Container: FastAPI]"]
         end
         subgraph mq["Message Broker [Deployment Node: Docker]"]
             queue[["<b>Queue</b><br/>[Container: RabbitMQ]"]]
@@ -135,7 +135,7 @@ flowchart TB
         end
     end
     spa -->|"Gọi API<br/>[JSON/HTTPS]"| api
-    api -->|"Đọc/ghi<br/>[EF Core / SQL]"| db
+    api -->|"Đọc/ghi<br/>[SQLAlchemy / SQL]"| db
     api -->|"Phát/nhận sự kiện<br/>[AMQP]"| queue
 ```
 
@@ -151,7 +151,7 @@ Lỗi thường gặp:
 | --- | --- |
 | Trộn mức: class nằm cạnh hệ thống ngoài | Mỗi sơ đồ giữ một mức, cần chi tiết thì vẽ sơ đồ mức dưới |
 | Mũi tên trống hoặc chỉ ghi "Dùng" | Ghi hành động cụ thể + giao thức: "Tạo thanh toán [HTTPS]" |
-| Vẽ thư viện (EF Core, Serilog) thành container | Ghi vào phần công nghệ của container hoặc trên mũi tên |
+| Vẽ thư viện (SQLAlchemy, structlog) thành container | Ghi vào phần công nghệ của container hoặc trên mũi tên |
 | Vẽ hệ thống ngoài kèm chi tiết bên trong | Giữ là một hộp `[Software System]` vì mình không sở hữu nó |
 
 ## Sequence Diagram
@@ -173,10 +173,10 @@ sequenceDiagram
     C->>FE: Đặt hàng
     FE->>API: POST /orders
     activate API
-    API->>CAT: GetPrice(productIds)
+    API->>CAT: get_prices(product_ids)
     CAT-->>API: Bảng giá
     API->>DB: INSERT Order (Pending)
-    API->>PM: CreatePayment(orderId, amount)
+    API->>PM: create_payment(order_id, amount)
     activate PM
     PM->>DB: INSERT Payment (Pending)
     PM->>PAY: Tạo phiên thanh toán
@@ -243,19 +243,19 @@ erDiagram
 Tương ứng C4 Level 3, tách riêng cho Backend và Frontend.
 
 ### Backend
-Gồm API Layer (routing, JWT, middleware), các module nghiệp vụ (`Orders`, `Catalog`, `Payments`) mỗi module một schema DB riêng, và phần Shared (event bus, logging). Orders gọi Payments đồng bộ qua `IPaymentsApi` để lấy paymentUrl; Payments phát event `OrderPaid` hoặc `PaymentFailed` khi có kết quả.
+Gồm API Layer (routing, JWT, middleware), các module nghiệp vụ (`Orders`, `Catalog`, `Payments`) mỗi module một schema DB riêng, và phần Shared (event bus, logging). Orders gọi Payments đồng bộ qua `PaymentsApi` để lấy paymentUrl; Payments phát event `OrderPaid` hoặc `PaymentFailed` khi có kết quả.
 
 ```mermaid
 flowchart TB
-    subgraph BE["Backend API (ASP.NET Core)"]
-        GW["API Layer<br/>Controllers, Auth, Middleware"]
+    subgraph BE["Backend API (FastAPI)"]
+        GW["API Layer<br/>Routers, Auth, Middleware"]
         ORD["Orders Module"]
         CAT["Catalog Module"]
         PAY["Payments Module"]
         SH["Shared<br/>Event Bus, Logging"]
         GW --> ORD & CAT & PAY
-        ORD -- ICatalogApi --> CAT
-        ORD -- IPaymentsApi --> PAY
+        ORD -- CatalogApi --> CAT
+        ORD -- PaymentsApi --> PAY
         PAY -. "OrderPaid / PaymentFailed event" .-> ORD
         ORD & CAT & PAY --> SH
     end

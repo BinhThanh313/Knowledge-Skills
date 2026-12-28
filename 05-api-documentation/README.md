@@ -56,19 +56,23 @@ components:
 | Nhược | FE phải chờ BE | Tốn công viết và giữ code khớp spec |
 | Phù hợp | Team nhỏ, API nội bộ | API công khai, nhiều team, đối tác |
 
-## Trong ASP.NET Core
-Công cụ: `Microsoft.AspNetCore.OpenApi` (có sẵn từ .NET 9, sinh `/openapi/v1.json`), Swashbuckle, NSwag (sinh client C#/TS), Scalar hoặc Swagger UI (giao diện xem/thử).
+## Trong Python (FastAPI)
+Công cụ: FastAPI (tự sinh `/openapi.json`, kèm Swagger UI ở `/docs` và ReDoc ở `/redoc`), drf-spectacular (Django REST Framework), openapi-python-client (sinh client Python).
 
-```csharp
-builder.Services.AddOpenApi();
-var app = builder.Build();
-app.MapOpenApi();
-app.MapGet("/orders/{id:int}", (int id) => Results.Ok(new Order(id, 250_000)))
-   .WithSummary("Lấy chi tiết đơn hàng").WithTags("Orders")
-   .Produces<Order>(200).Produces(404);
+```python
+app = FastAPI(title="Shop API", version="1.0.0")
+
+
+@app.get("/orders/{order_id}", summary="Lấy chi tiết đơn hàng", tags=["Orders"],
+         responses={404: {"description": "Không tìm thấy"}})
+def get_order(order_id: int) -> Order:
+    order = orders.get(order_id)
+    if order is None:
+        raise HTTPException(status_code=404, detail="Không tìm thấy")
+    return order
 ```
 
-Với Controller dùng `[ProducesResponseType<OrderDto>(200)]` và XML comment `/// <summary>`.
+Kiểu trả về và model Pydantic (`class Order(BaseModel)`) thành schema trong `components`; docstring của hàm thành `description`.
 
 ## Thiết kế REST API và tài liệu
 - URL: danh từ số nhiều, kebab-case (`/orders`, `/orders/101`, `/customers/7/orders`, `/order-items`), không dùng động từ (`/getAllOrders`, `/createOrder`).
@@ -94,7 +98,7 @@ Với Controller dùng `[ProducesResponseType<OrderDto>(200)]` và XML comment `
 | 404 Not Found / 409 Conflict | Không tìm thấy / Xung đột (vd. trùng email) |
 | 422 Unprocessable Entity / 500 | Đúng định dạng nhưng sai nghiệp vụ / Lỗi server |
 
-Lỗi thống nhất theo Problem Details (RFC 9457), bật trong ASP.NET Core bằng `AddProblemDetails()`:
+Lỗi thống nhất theo Problem Details (RFC 9457), trong FastAPI tự viết bằng `@app.exception_handler` (mặc định FastAPI trả `{"detail": ...}`):
 ```json
 { "type": "https://api.shop.vn/errors/validation", "title": "Dữ liệu không hợp lệ", "status": 400, "errors": { "items": ["Cần ít nhất 1 sản phẩm"] } }
 ```

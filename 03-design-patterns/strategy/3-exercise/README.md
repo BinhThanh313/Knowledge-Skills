@@ -1,32 +1,34 @@
 # Strategy: bài tập nâng cao
 
 Thêm mã giảm giá cho `Checkout`: `PERCENT10` (giảm 10% subtotal, tối đa 50.000đ), `FLAT20K` (giảm 20.000đ cho đơn từ 200.000đ), `FREESHIP` (miễn phí ship), không mã (không giảm).
-- Tạo `IDiscountStrategy` với mỗi mã một class; `Checkout` nhận cả `IShippingStrategy` và `IDiscountStrategy`.
-- Tạo `DiscountFactory.FromCode(string? code)`; mã sai ném `ArgumentException`.
+- Tạo `DiscountStrategy` với mỗi mã một class; `Checkout` nhận cả `ShippingStrategy` và `DiscountStrategy`.
+- Tạo hàm `discount_from_code(code: str | None)`; mã sai ném `ValueError`.
 - Tổng tiền không bao giờ âm.
 - Viết unit test cho từng strategy, factory và các biên (200.000đ, trần 50.000đ).
 
 <details>
 <summary>Lời giải</summary>
 
-- Code: [`Discounts.cs`](Discounts.cs)
-- Test: [`DiscountTests.cs`](DiscountTests.cs)
+- Code: [`discounts.py`](discounts.py)
+- Test: [`test_discounts.py`](test_discounts.py)
 
-```csharp
-public sealed class DiscountedCheckout(IShippingStrategy shipping, IDiscountStrategy discount)
-{
-    public decimal Total(Order order)
-    {
-        var fee = shipping.CalculateFee(order);
-        var total = order.Subtotal + fee - discount.CalculateDiscount(order.Subtotal, fee);
-        return Math.Max(0m, total);
-    }
-}
+```python
+class DiscountedCheckout:
+    """Kết hợp hai strategy độc lập: cách giao hàng và cách giảm giá."""
+
+    def __init__(self, shipping: ShippingStrategy, discount: DiscountStrategy) -> None:
+        self._shipping = shipping
+        self._discount = discount
+
+    def total(self, order: Order) -> Decimal:
+        fee = self._shipping.calculate_fee(order)
+        discount = self._discount.calculate_discount(order.subtotal, fee)
+        return max(Decimal(0), order.subtotal + fee - discount)
 ```
 
 Điểm cần chú ý:
 - Lời giải dùng class mới `DiscountedCheckout` để giữ nguyên `Checkout` của phần mẫu.
-- `IDiscountStrategy` nhận cả phí ship, nhờ vậy `FREESHIP` cũng chỉ là một strategy, không cần `if` riêng.
+- `DiscountStrategy` nhận cả phí ship, nhờ vậy `FREESHIP` cũng chỉ là một strategy, không cần `if` riêng.
 - Factory dùng dictionary: thêm mã mới là thêm một dòng.
 
 </details>

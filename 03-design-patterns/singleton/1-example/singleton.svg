@@ -22,6 +22,6 @@
   <rect x="50" y="459" width="170" height="46" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="135.0" y="488.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Thread 3</text>
   <path d="M222 482L560 420" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
   <rect x="565" y="375" width="250" height="90" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="690.0" y="415.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">AppConfig</text><text x="690.0" y="437.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">tạo đúng một lần</text>
-  <text x="690" y="350" font-size="15" fill="#334155" text-anchor="middle" font-weight="400" font-family="Consolas, monospace">AppConfig.Instance</text>
+  <text x="690" y="350" font-size="15" fill="#334155" text-anchor="middle" font-weight="400" font-family="Consolas, monospace">AppConfig()</text>
   <text x="480" y="550" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Ai hỏi, lúc nào hỏi, cũng nhận cùng một object.</text>
 </svg>

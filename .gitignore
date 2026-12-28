@@ -5,9 +5,7 @@ Thumbs.db
 .idea/
 *.swp
 
-# .NET
-bin/
-obj/
-.vs/
-*.user
-TestResults/
+# Python
+__pycache__/
+.pytest_cache/
+.venv/

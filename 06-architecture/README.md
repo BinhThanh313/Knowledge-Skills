@@ -11,21 +11,21 @@
 ```mermaid
 flowchart TD
     P["Presentation (Controller, API)"] --> B["Business Logic (Service)"]
-    B --> D["Data Access (Repository, EF Core)"]
+    B --> D["Data Access (Repository, SQLAlchemy)"]
     D --> DB[(Database)]
 ```
 
-- Presentation: nhận request, validate định dạng, trả response (`OrdersController`).
+- Presentation: nhận request, validate định dạng, trả response (`orders_router`).
 - Business Logic (BLL): quy tắc nghiệp vụ, điều phối (`OrderService`).
-- Data Access (DAL): đọc/ghi dữ liệu (`OrderRepository`, `DbContext`).
+- Data Access (DAL): đọc/ghi dữ liệu (`OrderRepository`, `Session`).
 
 Quy tắc: mỗi layer chỉ gọi layer ngay dưới.
 
 ```text
-Shop.sln
-├── Shop.Web/         # Presentation: Controllers, Views
-├── Shop.Business/    # BLL: Services, DTOs
-└── Shop.DataAccess/  # DAL: Repositories, DbContext, Entities
+shop/
+├── web/          # Presentation: routers, templates
+├── business/     # BLL: services, DTOs
+└── data_access/  # DAL: repositories, session, models
 ```
 
 | Ưu | Nhược |
@@ -54,43 +54,70 @@ flowchart LR
         B1[Business] --> D1[DataAccess]
     end
     subgraph "Clean Architecture"
-        A2["Application (IOrderRepository)"]
-        I2["Infrastructure (OrderRepository)"] --> A2
+        A2["Application (OrderRepository)"]
+        I2["Infrastructure (SqlAlchemyOrderRepository)"] --> A2
     end
 ```
 
-Đảo ngược phụ thuộc (DIP): Application định nghĩa `IOrderRepository`, Infrastructure cài đặt nó.
-Ánh xạ sang 4 project .NET: `WebApi → Application, Infrastructure` (`WebApi` chỉ tham chiếu `Infrastructure` để đăng ký DI ở Composition Root), `Infrastructure → Application`, `Application → Domain`, `Domain → (không)`.
+Đảo ngược phụ thuộc (DIP): Application định nghĩa `OrderRepository`, Infrastructure cài đặt nó.
+Ánh xạ sang 4 package Python: `web_api → application, infrastructure` (`web_api` chỉ import `infrastructure` để ghép dependency ở Composition Root), `infrastructure → application`, `application → domain`, `domain → (không)`.
 
 ```text
-Shop.sln
-├── src/
-│   ├── Shop.Domain/           # Entities, Value Objects, Domain Exceptions
-│   ├── Shop.Application/      # Use cases, Interfaces (ports), DTOs
-│   ├── Shop.Infrastructure/   # EF Core, Repositories, Email, Payment (adapters)
-│   └── Shop.WebApi/           # Controllers, Program.cs (DI)
+pyproject.toml
+├── src/shop/
+│   ├── domain/           # Entities, Value Objects, Domain Exceptions
+│   ├── application/      # Use cases, Interfaces (ports), DTOs
+│   ├── infrastructure/   # SQLAlchemy, Repositories, Email, Payment (adapters)
+│   └── web_api/          # Routers, main.py (ghép dependency)
 └── tests/
-    └── Shop.Application.Tests/
+    └── application/
 ```
 
-```csharp
-// Domain
-class Order { public void AddItem(int pid, int qty, decimal p) { if (qty <= 0) throw new Exception(); } }
-// Application
-interface IOrderRepository { Task AddAsync(Order order); }
-class PlaceOrderHandler(IOrderRepository repo) { public Task Handle(Order o) => repo.AddAsync(o); }
-// Infrastructure
-class EfOrderRepository(ShopDbContext db) : IOrderRepository {
-    public Task AddAsync(Order o) { db.Orders.Add(o); return db.SaveChangesAsync(); }
-}
-// Presentation
-app.MapPost("/orders", (Order o, PlaceOrderHandler h) => h.Handle(o));
+```python
+# shop/domain
+class Order:
+    def add_item(self, product_id: int, quantity: int, price: Decimal) -> None:
+        if quantity <= 0:
+            raise ValueError("Số lượng phải lớn hơn 0")
+        ...
+
+
+# shop/application
+class OrderRepository(ABC):
+    @abstractmethod
+    async def add(self, order: Order) -> None: ...
+
+
+class PlaceOrderHandler:
+    def __init__(self, repo: OrderRepository) -> None:
+        self._repo = repo
+
+    async def handle(self, order: Order) -> None:
+        await self._repo.add(order)
+
+
+# shop/infrastructure
+class SqlAlchemyOrderRepository(OrderRepository):
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def add(self, order: Order) -> None:
+        self._session.add(order)
+        await self._session.commit()
+
+
+# shop/web_api
+@app.post("/orders")
+async def place_order(
+    request: PlaceOrderRequest, handler: Annotated[PlaceOrderHandler, Depends(get_handler)]
+) -> None:
+    await handler.handle(request.to_order())
 ```
 
 | Ưu | Nhược |
 | --- | --- |
-| Nghiệp vụ độc lập DB/framework, dễ test không DB | Nhiều project, mapping DTO, thừa cho CRUD đơn giản |
-| Đổi DB/framework ít ảnh hưởng | Chia theo tầng kỹ thuật nên 1 tính năng rải ở 4 project |
+| Nghiệp vụ độc lập DB/framework, dễ test không DB | Nhiều package, mapping DTO, thừa cho CRUD đơn giản |
+| Đổi DB/framework ít ảnh hưởng | Chia theo tầng kỹ thuật nên 1 tính năng rải ở 4 package |
 
 ## Modular Monolith
 **Modular Monolith**: một ứng dụng triển khai duy nhất nhưng bên trong chia thành các module độc lập theo nghiệp vụ, giao tiếp qua public API hoặc event trong bộ nhớ.
@@ -101,8 +128,8 @@ flowchart LR
         X["Code trộn lẫn<br/>gọi chéo tùy ý"]
     end
     subgraph MM["Modular Monolith"]
-        O[Orders] -- ICatalogApi --> C[Catalog]
-        O -- IPaymentsApi --> P[Payments]
+        O[Orders] -- CatalogApi --> C[Catalog]
+        O -- PaymentsApi --> P[Payments]
         P -. OrderPaid .-> O
     end
     subgraph MS["Microservices"]
@@ -122,34 +149,56 @@ flowchart LR
 
 Quy tắc module:
 1. Chia theo nghiệp vụ (`Orders`, `Catalog`, `Payments`), không theo kỹ thuật.
-2. Đóng gói: code bên trong để `internal`, chỉ mở `*.Contracts` (interface, DTO, integration event).
+2. Đóng gói: code bên trong đặt trong module có tên bắt đầu bằng `_`, chỉ mở `contracts.py` (interface, DTO, integration event). Python không cấm import phần nội bộ, nên cần quy tắc 4 để chặn.
 3. Mỗi module sở hữu dữ liệu riêng (schema `orders.*`, `catalog.*`, `payments.*`), không query DB module khác.
-4. Giao tiếp đồng bộ qua interface (`ICatalogApi`, `IPaymentsApi`), bất đồng bộ qua event (`OrderPaidEvent`); dùng test kiến trúc (NetArchTest) để chặn `Orders` tham chiếu `Shop.Catalog`.
+4. Giao tiếp đồng bộ qua interface (`CatalogApi`, `PaymentsApi`), bất đồng bộ qua event (`OrderPaidEvent`); dùng test kiến trúc (import-linter) để chặn `orders` import phần nội bộ của `catalog`.
 
 ```text
-Shop.sln
-├── src/
-│   ├── Shop.Host/
-│   ├── Modules/
-│   │   ├── Orders/    (Shop.Orders.Contracts/, Shop.Orders/)
-│   │   ├── Catalog/   (Shop.Catalog.Contracts/, Shop.Catalog/)
-│   │   └── Payments/  (Shop.Payments.Contracts/, Shop.Payments/)
-│   └── Shared/
+pyproject.toml          # kèm cấu hình import-linter
+├── src/shop/
+│   ├── main.py
+│   ├── orders/    (contracts.py, _api.py, _models.py)
+│   ├── catalog/   (contracts.py, _api.py, _models.py)
+│   ├── payments/  (contracts.py, _api.py, _models.py)
+│   └── shared/
 └── tests/
-    └── Shop.ArchitectureTests/
 ```
 
-```csharp
-// Shop.Catalog.Contracts (public)
-public interface ICatalogApi { Task<decimal?> GetPriceAsync(int productId); }
-// Shop.Payments.Contracts (public)
-public record OrderPaidEvent(int OrderId, decimal Amount);
-// Shop.Catalog (internal)
-internal class CatalogApi(CatalogDbContext db) : ICatalogApi {
-    public async Task<decimal?> GetPriceAsync(int id) => (await db.Products.FindAsync(id))?.Price;
-}
-// NetArchTest: chặn Orders tham chiếu trực tiếp Shop.Catalog
-Types.InAssembly(typeof(PlaceOrderHandler).Assembly).ShouldNot().HaveDependencyOn("Shop.Catalog");
+```python
+# shop/catalog/contracts.py (public)
+class CatalogApi(ABC):
+    @abstractmethod
+    async def get_price(self, product_id: int) -> Decimal | None: ...
+
+
+# shop/payments/contracts.py (public)
+@dataclass(frozen=True)
+class OrderPaidEvent:
+    order_id: int
+    amount: Decimal
+
+
+# shop/catalog/_api.py (nội bộ)
+class SqlCatalogApi(CatalogApi):
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def get_price(self, product_id: int) -> Decimal | None:
+        product = await self._session.get(Product, product_id)
+        return product.price if product else None
+```
+
+Cấu hình import-linter trong `pyproject.toml`, chạy bằng lệnh `lint-imports`:
+
+```toml
+[tool.importlinter]
+root_package = "shop"
+
+[[tool.importlinter.contracts]]
+name = "orders chỉ dùng contracts của catalog"
+type = "forbidden"
+source_modules = ["shop.orders"]
+forbidden_modules = ["shop.catalog._api", "shop.catalog._models"]
 ```
 
 | Ưu | Nhược |

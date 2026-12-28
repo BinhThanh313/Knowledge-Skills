@@ -4,12 +4,13 @@
 
 Tính phí giao hàng bằng `if-else`: thêm cách giao mới phải sửa hàm cũ (vi phạm OCP) và khó test riêng từng cách. Ví dụ đời thực: Google Maps chọn ô tô, xe máy hay đi bộ cho cùng lộ trình.
 
-```csharp
-decimal CalculateFee(Order o, string method) => method switch {
-    "standard" => 15_000 + o.WeightKg * 5_000,
-    "express"  => 40_000 + o.WeightKg * 10_000,
-    _ => throw new ArgumentException(method)
-};
+```python
+def calculate_fee(order: Order, method: str) -> Decimal:
+    if method == "standard":
+        return 15_000 + order.weight_kg * 5_000
+    if method == "express":
+        return 40_000 + order.weight_kg * 10_000
+    raise ValueError(method)
 ```
 
 ![Bản đồ chọn phương tiện và Checkout chọn cách tính phí](strategy.svg)
@@ -17,82 +18,91 @@ decimal CalculateFee(Order o, string method) => method switch {
 | Vai trò | Đời thực | Trong code |
 | --- | --- | --- |
 | Context | Ứng dụng bản đồ | `Checkout` |
-| Strategy | "Cách đi" | `IShippingStrategy` |
+| Strategy | "Cách đi" | `ShippingStrategy` |
 | Concrete Strategy | Ô tô, xe máy, đi bộ | `StandardShipping`, `ExpressShipping`, `FreeShipping` |
 
 ## Sơ đồ
 
 ```mermaid
 classDiagram
-    class IShippingStrategy {
+    class ShippingStrategy {
         <<interface>>
-        +CalculateFee(Order) decimal
+        +calculate_fee(Order) Decimal
     }
     class Checkout {
-        -IShippingStrategy shipping
-        +Total(Order) decimal
+        -ShippingStrategy shipping
+        +total(Order) Decimal
     }
-    IShippingStrategy <|.. StandardShipping
-    IShippingStrategy <|.. ExpressShipping
-    Checkout o--> IShippingStrategy
+    ShippingStrategy <|.. StandardShipping
+    ShippingStrategy <|.. ExpressShipping
+    Checkout o--> ShippingStrategy
 ```
 
 ## Code
 
-```csharp
-public interface IShippingStrategy
-{
-    decimal CalculateFee(Order order);
-}
+```python
+class ShippingStrategy(ABC):
+    @abstractmethod
+    def calculate_fee(self, order: Order) -> Decimal: ...
 
-public sealed class StandardShipping : IShippingStrategy
-{
-    private const decimal BaseFee = 15_000m;
-    private const decimal FeePerKg = 5_000m;
 
-    public decimal CalculateFee(Order order) => BaseFee + order.WeightKg * FeePerKg;
-}
+class StandardShipping(ShippingStrategy):
+    _BASE_FEE = Decimal(15_000)
+    _FEE_PER_KG = Decimal(5_000)
 
-public sealed class FreeShipping(decimal threshold, IShippingStrategy fallback) : IShippingStrategy
-{
-    public decimal CalculateFee(Order order) =>
-        order.Subtotal >= threshold ? 0m : fallback.CalculateFee(order);
-}
+    def calculate_fee(self, order: Order) -> Decimal:
+        return self._BASE_FEE + order.weight_kg * self._FEE_PER_KG
 
-public sealed class Checkout(IShippingStrategy shipping)
-{
-    public decimal Total(Order order) => order.Subtotal + shipping.CalculateFee(order);
-}
+
+class FreeShipping(ShippingStrategy):
+    """Miễn phí cho đơn từ ngưỡng trở lên, dưới ngưỡng thì dùng strategy dự phòng."""
+
+    def __init__(self, threshold: Decimal, fallback: ShippingStrategy) -> None:
+        self._threshold = threshold
+        self._fallback = fallback
+
+    def calculate_fee(self, order: Order) -> Decimal:
+        if order.subtotal >= self._threshold:
+            return Decimal(0)
+        return self._fallback.calculate_fee(order)
+
+
+class Checkout:
+    def __init__(self, shipping: ShippingStrategy) -> None:
+        self._shipping = shipping
+
+    def total(self, order: Order) -> Decimal:
+        return order.subtotal + self._shipping.calculate_fee(order)
 ```
 
-Code chạy được: [`Shipping.cs`](Shipping.cs)
+Code chạy được: [`shipping.py`](shipping.py)
 
 ## Unit test
 
 Test hai phần tách rời: từng strategy với số thật, và `Checkout` với strategy giả để không phụ thuộc công thức phí.
 
-```csharp
-[Theory]
-[InlineData(0, 40_000)]
-[InlineData(2, 60_000)]
-public void CalculateFee_Express_ReturnsBasePlusPerKg(decimal weightKg, decimal expected) =>
-    Assert.Equal(expected, new ExpressShipping().CalculateFee(new Order(100_000, weightKg)));
+```python
+@pytest.mark.parametrize(("weight_kg", "expected"), [(0, 40_000), (2, 60_000)])
+def test_calculate_fee_express_returns_base_plus_per_kg(weight_kg, expected):
+    assert ExpressShipping().calculate_fee(order(weight_kg=weight_kg)) == expected
 
-private sealed class FixedFee(decimal fee) : IShippingStrategy
-{
-    public decimal CalculateFee(Order order) => fee;
-}
 
-[Fact]
-public void Total_AnyStrategy_AddsFeeToSubtotal()
-{
-    var checkout = new Checkout(new FixedFee(10_000));
-    Assert.Equal(110_000, checkout.Total(new Order(100_000, 1)));
-}
+class FixedFee(ShippingStrategy):
+    """Strategy giả: cô lập Checkout khỏi công thức tính phí thật."""
+
+    def __init__(self, fee: int) -> None:
+        self._fee = Decimal(fee)
+
+    def calculate_fee(self, order: Order) -> Decimal:
+        return self._fee
+
+
+def test_total_any_strategy_adds_fee_to_subtotal():
+    assert Checkout(FixedFee(10_000)).total(order(100_000)) == 110_000
 ```
 
-Test đầy đủ: [`ShippingTests.cs`](ShippingTests.cs). Chạy riêng phần này (từ thư mục `03-design-patterns`):
+Test đầy đủ: [`test_shipping.py`](test_shipping.py). Chạy riêng phần này (từ thư mục `03-design-patterns`):
 
 ```bash
-dotnet test --filter "FullyQualifiedName~Tests.Strategy"
+python -m pytest strategy
 ```

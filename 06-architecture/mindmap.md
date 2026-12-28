@@ -13,15 +13,15 @@
 
 ## Clean Architecture
 - Dependency Rule: phụ thuộc chỉ hướng vào trong
-- 4 vòng: Domain, Application, Infrastructure, WebApi
+- 4 vòng: Domain, Application, Infrastructure, Web API
 - Đảo ngược phụ thuộc (DIP): Application định nghĩa interface, Infrastructure cài đặt
-- Dễ test không DB; nhược: nhiều project và mapping DTO
+- Dễ test không DB; nhược: nhiều package và mapping DTO
 
 ## Modular Monolith
 - 1 đơn vị deploy, chia module theo nghiệp vụ: Orders, Catalog, Payments
-- Đóng gói internal, chỉ mở *.Contracts
+- Code nội bộ đặt tên bắt đầu bằng _, chỉ mở contracts.py
 - Mỗi module 1 schema DB riêng, không query chéo
-- Đồng bộ qua interface, bất đồng bộ qua event; chặn rò rỉ bằng NetArchTest
+- Đồng bộ qua interface, bất đồng bộ qua event; chặn rò rỉ bằng import-linter
 
 ## So sánh và chọn
 - N-tier: chia kỹ thuật, hợp CRUD nhỏ

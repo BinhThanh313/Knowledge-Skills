@@ -2,100 +2,109 @@
 
 ## Vấn đề
 
-`new` class cụ thể rải khắp nơi khiến client phụ thuộc trực tiếp vào mọi triển khai (vi phạm DIP), thêm loại mới phải sửa nhiều chỗ. Ví dụ đời thực: gọi phở bò ở nhà hàng, bếp quyết định cách nấu.
+Gọi thẳng class cụ thể rải khắp nơi khiến client phụ thuộc trực tiếp vào mọi triển khai (vi phạm DIP), thêm loại mới phải sửa nhiều chỗ. Ví dụ đời thực: gọi phở bò ở nhà hàng, bếp quyết định cách nấu.
 
-```csharp
-if (channel == "email") new EmailSender().Send(msg); else if (channel == "sms") new SmsSender().Send(msg);
+```python
+if channel == "email":
+    EmailSender().send(message)
+elif channel == "sms":
+    SmsSender().send(message)
 ```
 
-![Khách gọi món, bếp quyết định cách nấu và NotificationService gọi CreateSender](factory-method.svg)
+![Khách gọi món, bếp quyết định cách nấu và NotificationService gọi _create_sender](factory-method.svg)
 
 | Vai trò | Đời thực | Trong code |
 | --- | --- | --- |
-| Product | Món ăn | `INotificationSender` |
+| Product | Món ăn | `NotificationSender` |
 | Creator | Nhà hàng | `NotificationService` |
-| Factory Method | "Nấu món" | `CreateSender()` |
+| Factory Method | "Nấu món" | `_create_sender()` |
 | Concrete Creator | Bếp phở, bếp nướng | `EmailNotificationService`, `SmsNotificationService` |
 
 ## Sơ đồ
 
 ```mermaid
 classDiagram
-    class INotificationSender {
+    class NotificationSender {
         <<interface>>
-        +Send(string message)
+        +send(str message)
     }
     class NotificationService {
         <<abstract>>
-        #CreateSender()* INotificationSender
-        +Notify(string message)
+        #_create_sender()* NotificationSender
+        +notify(str message)
     }
-    INotificationSender <|.. EmailSender
-    INotificationSender <|.. SmsSender
+    NotificationSender <|.. EmailSender
+    NotificationSender <|.. SmsSender
     NotificationService <|-- EmailNotificationService
     NotificationService <|-- SmsNotificationService
-    NotificationService ..> INotificationSender : tạo
+    NotificationService ..> NotificationSender : tạo
 ```
 
 ## Code
 
-```csharp
-public abstract class NotificationService
-{
-    public void Notify(string message) => CreateSender().Send(message);
+```python
+class NotificationService(ABC):
+    """Creator: biết khi nào cần sender, không biết sender cụ thể là gì."""
 
-    /// <summary>Factory method: lớp con quyết định tạo class nào.</summary>
-    protected abstract INotificationSender CreateSender();
-}
+    def notify(self, message: str) -> None:
+        self._create_sender().send(message)
 
-public sealed class EmailNotificationService(TextWriter output) : NotificationService
-{
-    protected override INotificationSender CreateSender() => new EmailSender(output);
-}
+    @abstractmethod
+    def _create_sender(self) -> NotificationSender:
+        """Factory method: lớp con quyết định tạo class nào."""
 
-// Simple Factory (không thuộc GoF)
-public static class SenderFactory
-{
-    public static INotificationSender Create(string channel, TextWriter output) => channel switch
-    {
-        "email" => new EmailSender(output),
-        "sms" => new SmsSender(output),
-        _ => throw new ArgumentException($"Kênh '{channel}' không được hỗ trợ.", nameof(channel)),
-    };
-}
+
+class EmailNotificationService(NotificationService):
+    def __init__(self, output: TextIO) -> None:
+        self._output = output
+
+    def _create_sender(self) -> NotificationSender:
+        return EmailSender(self._output)
+
+
+def create_sender(channel: str, output: TextIO) -> NotificationSender:
+    """Simple Factory (không thuộc GoF): một hàm chọn class theo tham số."""
+    match channel:
+        case "email":
+            return EmailSender(output)
+        case "sms":
+            return SmsSender(output)
+        case _:
+            raise ValueError(f"Kênh '{channel}' không được hỗ trợ.")
 ```
 
-Dễ nhầm: Simple Factory là hàm `switch` tạo object; Factory Method (GoF) dùng kế thừa; Abstract Factory tạo một họ object liên quan (vd. `Button` + `Checkbox` cùng theme).
+Dễ nhầm: Simple Factory là một hàm `match` (hoặc `if`) tạo object; Factory Method (GoF) dùng kế thừa; Abstract Factory tạo một họ object liên quan (vd. `Button` + `Checkbox` cùng theme).
 
-Code chạy được: [`Notifications.cs`](Notifications.cs)
+Code chạy được: [`notifications.py`](notifications.py)
 
 ## Unit test
 
-Factory method cũng là chỗ để test chen object giả vào: lớp con dùng cho test trả về spy.
+Factory method cũng là chỗ để test chen object giả vào: lớp con dùng cho test trả về spy. Đặt tên là `Fake...` thay vì `Test...` để pytest không nhầm nó là class chứa test.
 
-```csharp
-private sealed class TestNotificationService(INotificationSender sender) : NotificationService
-{
-    protected override INotificationSender CreateSender() => sender;
-}
+```python
+class FakeNotificationService(NotificationService):
+    """Override factory method để đưa sender giả vào."""
 
-[Fact]
-public void Notify_AnySender_SendsMessageThroughCreatedSender()
-{
-    var spy = new SpySender();
-    new TestNotificationService(spy).Notify("Xin chào");
-    Assert.Equal(["Xin chào"], spy.Sent);
-}
+    def __init__(self, sender: NotificationSender) -> None:
+        self._sender = sender
 
-[Theory]
-[InlineData("email", typeof(EmailSender))]
-[InlineData("sms", typeof(SmsSender))]
-public void Create_KnownChannel_ReturnsMatchingSender(string channel, Type expected) =>
-    Assert.IsType(expected, SenderFactory.Create(channel, TextWriter.Null));
+    def _create_sender(self) -> NotificationSender:
+        return self._sender
+
+
+def test_notify_any_sender_sends_message_through_created_sender():
+    spy = SpySender()
+    FakeNotificationService(spy).notify("Xin chào")
+    assert spy.sent == ["Xin chào"]
+
+
+@pytest.mark.parametrize(("channel", "expected"), [("email", EmailSender), ("sms", SmsSender)])
+def test_create_sender_known_channel_returns_matching_sender(channel, expected):
+    assert type(create_sender(channel, io.StringIO())) is expected
 ```
 
-Test đầy đủ: [`NotificationTests.cs`](NotificationTests.cs). Chạy riêng phần này (từ thư mục `03-design-patterns`):
+Test đầy đủ: [`test_notifications.py`](test_notifications.py). Chạy riêng phần này (từ thư mục `03-design-patterns`):
 
 ```bash
-dotnet test --filter "FullyQualifiedName~Tests.FactoryMethod"
+python -m pytest factory-method
 ```
