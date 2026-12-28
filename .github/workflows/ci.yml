@@ -10,10 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-python@v5
         with:
-          dotnet-version: 8.0.x
-      - run: dotnet test 03-design-patterns
+          python-version: "3.12"
+      - run: python -m pip install -r 03-design-patterns/requirements.txt
+      - run: python -m pytest 03-design-patterns
 
   links:
     runs-on: ubuntu-latest

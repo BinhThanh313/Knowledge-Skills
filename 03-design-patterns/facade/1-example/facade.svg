@@ -22,18 +22,18 @@
   <rect x="560" y="174" width="250" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="685.0" y="201.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Bật loa</text>
   <path d="M205 130L555 252" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
   <rect x="560" y="231" width="250" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="685.0" y="258.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">Tắt đèn</text>
-  <rect x="30" y="455" width="200" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="130.0" y="487.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">CheckoutController</text><text x="130.0" y="509.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">PlaceOrder(cart)</text>
+  <rect x="30" y="455" width="200" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="130.0" y="487.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">CheckoutController</text><text x="130.0" y="509.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">place_order(cart)</text>
   <path d="M232 492L316 492" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
   <rect x="320" y="445" width="200" height="94" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="420.0" y="487.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">OrderFacade</text><text x="420.0" y="509.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">biết thứ tự gọi</text>
   <path d="M522 492L636 376" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-  <rect x="640" y="355" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="382.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IInventoryService</text>
+  <rect x="640" y="355" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="382.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">InventoryService</text>
   <path d="M522 492L636 432" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-  <rect x="640" y="411" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="438.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IPricingService</text>
+  <rect x="640" y="411" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="438.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">PricingService</text>
   <path d="M522 492L636 488" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-  <rect x="640" y="467" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="494.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IPaymentService</text>
+  <rect x="640" y="467" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="494.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">PaymentService</text>
   <path d="M522 492L636 544" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-  <rect x="640" y="523" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="550.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IShippingService</text>
+  <rect x="640" y="523" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="550.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">ShippingService</text>
   <path d="M522 492L636 600" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-  <rect x="640" y="579" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="606.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">IEmailService</text>
+  <rect x="640" y="579" width="260" height="42" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><text x="770.0" y="606.0" font-size="16" fill="#0f172a" text-anchor="middle" font-weight="600">EmailService</text>
   <text x="480" y="660" font-size="16" fill="#475569" text-anchor="middle" font-weight="400">Client chỉ gọi một chỗ, phần phức tạp nằm sau cửa.</text>
 </svg>

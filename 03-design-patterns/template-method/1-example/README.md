@@ -9,7 +9,7 @@ Xuất CSV và HTML đều làm: lọc dữ liệu → header → body → foote
 | Vai trò | Đời thực | Trong code |
 | --- | --- | --- |
 | Abstract Class | Quy trình pha đồ uống | `ReportExporter` |
-| Template Method | Thứ tự các bước | `Export` |
+| Template Method | Thứ tự các bước | `export` |
 | Concrete Class | Trà, cà phê | `CsvExporter`, `HtmlExporter` |
 
 ## Sơ đồ
@@ -18,74 +18,85 @@ Xuất CSV và HTML đều làm: lọc dữ liệu → header → body → foote
 classDiagram
     class ReportExporter {
         <<abstract>>
-        +Export(data) string
-        #FormatBody(rows)* string
-        #FormatHeader() string
+        +export(sales) str
+        #_format_body(rows)* str
+        #_format_header() str
     }
     ReportExporter <|-- CsvExporter
     ReportExporter <|-- HtmlExporter
 ```
 
-Template method (`Export`) không `virtual`; bước abstract bắt buộc override; hook (`FormatHeader`) có mặc định, tùy chọn override.
+Template method (`export`) gắn `@final`: Python không cấm override lúc chạy, nhưng mypy/pyright sẽ báo lỗi. Bước có `@abstractmethod` bắt buộc override; hook (`_format_header`) có mặc định, tùy chọn override. Dấu `_` ở đầu tên nghĩa là chỉ dùng trong lớp cha và lớp con.
 
 ## Code
 
-```csharp
-public abstract class ReportExporter
-{
-    /// <summary>Template method: không virtual nên lớp con không đổi được thứ tự các bước.</summary>
-    public string Export(IEnumerable<Sale> sales)
-    {
-        var rows = sales.Where(sale => sale.Amount > 0).ToList();
-        return FormatHeader() + FormatBody(rows) + FormatFooter();
-    }
+```python
+class ReportExporter(ABC):
+    @final
+    def export(self, sales: Iterable[Sale]) -> str:
+        """Template method: @final nhắc lớp con không override, để thứ tự các bước cố định."""
+        rows = [sale for sale in sales if sale.amount > 0]
+        return self._format_header() + self._format_body(rows) + self._format_footer()
 
-    protected abstract string FormatBody(IReadOnlyList<Sale> rows);
+    @abstractmethod
+    def _format_body(self, rows: Sequence[Sale]) -> str: ...
 
-    protected virtual string FormatHeader() => "";
+    def _format_header(self) -> str:
+        return ""
 
-    protected virtual string FormatFooter() => "";
+    def _format_footer(self) -> str:
+        return ""
 
-    // Cố định culture: máy tiếng Việt viết 10,5 sẽ làm hỏng cột CSV.
-    protected static string FormatAmount(decimal amount) => amount.ToString(CultureInfo.InvariantCulture);
-}
+    @staticmethod
+    def _format_amount(amount: Decimal) -> str:
+        # Không dùng str(): Decimal("1E+3") sẽ ra "1E+3" thay vì "1000" và làm hỏng cột CSV.
+        return f"{amount:f}"
 
-public sealed class CsvExporter : ReportExporter
-{
-    protected override string FormatHeader() => "Product,Amount\n";
 
-    protected override string FormatBody(IReadOnlyList<Sale> rows) =>
-        string.Join("\n", rows.Select(row => $"{Quote(row.Product)},{FormatAmount(row.Amount)}"));
+class CsvExporter(ReportExporter):
+    def _format_header(self) -> str:
+        return "Product,Amount\n"
 
-    private static string Quote(string value) => $"\"{value.Replace("\"", "\"\"")}\"";
-}
+    def _format_body(self, rows: Sequence[Sale]) -> str:
+        return "\n".join(
+            f"{self._quote(row.product)},{self._format_amount(row.amount)}" for row in rows
+        )
+
+    @staticmethod
+    def _quote(value: str) -> str:
+        return '"' + value.replace('"', '""') + '"'
 ```
 
-Code chạy được: [`Reports.cs`](Reports.cs)
+Code chạy được: [`reports.py`](reports.py)
 
 ## Unit test
 
 Test khung bằng một lớp con tối giản, rồi test riêng phần định dạng của từng lớp con.
 
-```csharp
-private sealed class MinimalExporter : ReportExporter
-{
-    protected override string FormatHeader() => "[";
-    protected override string FormatBody(IReadOnlyList<Sale> rows) => string.Join(",", rows.Select(row => row.Product));
-    protected override string FormatFooter() => "]";
-}
+```python
+class MinimalExporter(ReportExporter):
+    """Lớp con tối giản: test khung export mà không dính tới CSV hay HTML."""
 
-[Fact]
-public void Export_AnyExporter_FiltersThenWritesHeaderBodyFooter() =>
-    Assert.Equal("[Pen]", new MinimalExporter().Export(Sales));
+    def _format_header(self) -> str:
+        return "["
 
-[Fact]
-public void Export_Csv_WritesHeaderAndRows() =>
-    Assert.Equal("Product,Amount\n\"Pen\",10.5", new CsvExporter().Export(Sales));
+    def _format_body(self, rows: Sequence[Sale]) -> str:
+        return ",".join(row.product for row in rows)
+
+    def _format_footer(self) -> str:
+        return "]"
+
+
+def test_export_any_exporter_filters_then_writes_header_body_footer():
+    assert MinimalExporter().export(SALES) == "[Pen]"
+
+
+def test_export_csv_writes_header_and_rows():
+    assert CsvExporter().export(SALES) == 'Product,Amount\n"Pen",10.5'
 ```
 
-Test đầy đủ: [`ReportTests.cs`](ReportTests.cs). Chạy riêng phần này (từ thư mục `03-design-patterns`):
+Test đầy đủ: [`test_reports.py`](test_reports.py). Chạy riêng phần này (từ thư mục `03-design-patterns`):
 
 ```bash
-dotnet test --filter "FullyQualifiedName~Tests.TemplateMethod"
+python -m pytest template-method
 ```

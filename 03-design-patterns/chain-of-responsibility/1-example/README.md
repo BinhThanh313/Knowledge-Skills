@@ -4,16 +4,22 @@
 
 Duyệt chi tiêu theo hạn mức bằng `if-else` dồn mọi quy tắc vào một hàm, thêm cấp hoặc đổi thứ tự phải sửa hàm cũ. Ví dụ đời thực: tổng đài chuyển từ nhân viên lên trưởng nhóm rồi quản lý.
 
-```csharp
-string Approve(decimal amount) => amount <= 1_000_000 ? "Trưởng nhóm"
-    : amount <= 10_000_000 ? "Trưởng phòng" : amount <= 50_000_000 ? "Giám đốc" : "Từ chối";
+```python
+def approve(amount: int) -> str:
+    if amount <= 1_000_000:
+        return "Trưởng nhóm"
+    if amount <= 10_000_000:
+        return "Trưởng phòng"
+    if amount <= 50_000_000:
+        return "Giám đốc"
+    return "Từ chối"
 ```
 
 ![Tổng đài chuyển cấp và chuỗi duyệt chi tiêu](chain-of-responsibility.svg)
 
 | Vai trò | Đời thực | Trong code |
 | --- | --- | --- |
-| Client | Khách gọi tới | Nơi gọi `chain.Handle(amount)` |
+| Client | Khách gọi tới | Nơi gọi `chain.handle(amount)` |
 | Handler | "Người nghe máy" | `Approver` |
 | Concrete Handler | Nhân viên, trưởng nhóm, quản lý | `TeamLead`, `Manager`, `Director` |
 
@@ -24,8 +30,8 @@ classDiagram
     class Approver {
         <<abstract>>
         -Approver next
-        +SetNext(Approver) Approver
-        +Handle(decimal) string
+        +set_next(Approver) Approver
+        +handle(int) str
     }
     Approver <|-- TeamLead
     Approver <|-- Manager
@@ -35,61 +41,79 @@ classDiagram
 
 ## Code
 
-```csharp
-public abstract class Approver(string title, decimal limit)
-{
-    public const string Rejected = "Từ chối";
+```python
+REJECTED = "Từ chối"
 
-    private Approver? _next;
 
-    /// <summary>Trả về <paramref name="next"/> để nối tiếp: a.SetNext(b).SetNext(c).</summary>
-    public Approver SetNext(Approver next)
-    {
-        _next = next;
-        return next;
-    }
+class Approver(ABC):
+    """Handler: duyệt nếu trong hạn mức, nếu không thì chuyển cho người kế tiếp."""
 
-    public string Handle(decimal amount)
-    {
-        if (amount <= limit) return title;
-        return _next?.Handle(amount) ?? Rejected;
-    }
-}
+    title: str
+    limit: int
 
-public sealed class TeamLead() : Approver("Trưởng nhóm", 1_000_000m);
-public sealed class Manager() : Approver("Trưởng phòng", 10_000_000m);
-public sealed class Director() : Approver("Giám đốc", 50_000_000m);
+    def __init__(self) -> None:
+        self._next: Approver | None = None
 
-var chain = new TeamLead();
-chain.SetNext(new Manager()).SetNext(new Director());
+    def set_next(self, approver: "Approver") -> "Approver":
+        """Trả về approver vừa nhận để nối tiếp: a.set_next(b).set_next(c)."""
+        self._next = approver
+        return approver
+
+    def handle(self, amount: int) -> str:
+        if amount <= self.limit:
+            return self.title
+        if self._next is None:
+            return REJECTED
+        return self._next.handle(amount)
+
+
+class TeamLead(Approver):
+    title = "Trưởng nhóm"
+    limit = 1_000_000
+
+
+class Manager(Approver):
+    title = "Trưởng phòng"
+    limit = 10_000_000
+
+
+class Director(Approver):
+    title = "Giám đốc"
+    limit = 50_000_000
+
+
+chain = TeamLead()
+chain.set_next(Manager()).set_next(Director())
 ```
 
-Biến thể pipeline (middleware): mỗi handler xử lý xong vẫn gọi tiếp `next()`.
+Biến thể pipeline (middleware): mỗi handler xử lý xong vẫn gọi tiếp handler kế tiếp.
 
-Code chạy được: [`Approvals.cs`](Approvals.cs)
+Code chạy được: [`approvals.py`](approvals.py)
 
 ## Unit test
 
 Test các giá trị ngay tại ranh giới hạn mức, và trường hợp không ai xử lý được.
 
-```csharp
-[Theory]
-[InlineData(1_000_000, "Trưởng nhóm")]
-[InlineData(1_000_001, "Trưởng phòng")]
-[InlineData(10_000_000, "Trưởng phòng")]
-[InlineData(50_000_000, "Giám đốc")]
-[InlineData(50_000_001, "Từ chối")]
-public void Handle_FullChain_RoutesToFirstApproverWithinLimit(decimal amount, string expected)
-{
-    var chain = new TeamLead();
-    chain.SetNext(new Manager()).SetNext(new Director());
+```python
+@pytest.mark.parametrize(
+    ("amount", "expected"),
+    [
+        (1_000_000, "Trưởng nhóm"),
+        (1_000_001, "Trưởng phòng"),
+        (10_000_000, "Trưởng phòng"),
+        (50_000_000, "Giám đốc"),
+        (50_000_001, "Từ chối"),
+    ],
+)
+def test_handle_full_chain_routes_to_first_approver_within_limit(amount, expected):
+    chain = TeamLead()
+    chain.set_next(Manager()).set_next(Director())
 
-    Assert.Equal(expected, chain.Handle(amount));
-}
+    assert chain.handle(amount) == expected
 ```
 
-Test đầy đủ: [`ApprovalTests.cs`](ApprovalTests.cs). Chạy riêng phần này (từ thư mục `03-design-patterns`):
+Test đầy đủ: [`test_approvals.py`](test_approvals.py). Chạy riêng phần này (từ thư mục `03-design-patterns`):
 
 ```bash
-dotnet test --filter "FullyQualifiedName~Tests.ChainOfResponsibility"
+python -m pytest chain-of-responsibility
 ```

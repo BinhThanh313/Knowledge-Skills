@@ -5,7 +5,7 @@ Nhóm: Creational. Ý định: định nghĩa phương thức tạo object nhưn
 | Output | Nội dung |
 | --- | --- |
 | [1-example](1-example/) | Ví dụ thực tế bằng hình ảnh, code sample, cách dùng unit test |
-| [2-dotnet](2-dotnet/) | Ví dụ thực tế trong .NET |
+| [2-python](2-python/) | Ví dụ thực tế trong Python |
 | [3-exercise](3-exercise/) | Bài tập nâng cao: đề bài, lời giải, unit test |
 
 ## Ưu / nhược

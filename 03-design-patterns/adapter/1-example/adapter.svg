@@ -61,10 +61,10 @@
     <path d="M592 425H686"/>
   </g>
   <g text-anchor="middle" font-size="15" font-family="Consolas, monospace" fill="#334155">
-    <text x="325" y="365">Send("0901234567", "Hi")</text>
-    <text x="640" y="365">SendMessage({ To: "84901234567" })</text>
-    <text x="325" y="500">true</text>
-    <text x="640" y="500">Status: "success"</text>
+    <text x="325" y="365">send("0901234567", "Hi")</text>
+    <text x="640" y="365">send_message(to="84901234567")</text>
+    <text x="325" y="500">True</text>
+    <text x="640" y="500">status="success"</text>
   </g>
   <text x="480" y="540" text-anchor="middle" font-size="16" fill="#475569">Hai đầu giữ nguyên, chỉ phần ở giữa biết cả hai kiểu.</text>
 </svg>

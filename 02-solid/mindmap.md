@@ -15,8 +15,8 @@
 - Mở rộng, không sửa code cũ
   - Open/Closed Principle
   - Thêm hành vi bằng class mới
-- Thay switch bằng interface
-  - Thêm Momo: thêm class `IPaymentMethod`, không sửa `PaymentProcessor`
+- Thay if/match bằng interface
+  - Thêm Momo: thêm class kế thừa `PaymentMethod`, không sửa `PaymentProcessor`
 - Strategy, Decorator
   - Strategy: đổi thuật toán qua interface
   - Decorator: bọc object để thêm hành vi
@@ -26,28 +26,28 @@
   - Liskov Substitution Principle
   - Thay cha bằng con, chương trình vẫn đúng
 - Square kế thừa Rectangle là sai
-  - Đặt Width=5, Height=4: Area ra 16 thay vì 20
-  - Sửa: dùng chung interface `IShape`
-- Không ném NotImplementedException
+  - Đặt width=5, height=4: area ra 16 thay vì 20
+  - Sửa: dùng chung interface `Shape`
+- Không ném NotImplementedError
   - Con không làm được việc của cha → kế thừa sai
 
 ## ISP
 - Interface nhỏ, chuyên biệt
   - Interface Segregation Principle
   - Không ép class implement hàm nó không dùng
-- Robot không cần Eat
-  - Tách `IWorker` thành `IWorkable` và `IFeedable`
-- IEnumerable, ICollection, IList
-  - IEnumerable: chỉ duyệt
-  - ICollection: thêm Count, Add, Remove
-  - IList: thêm truy cập theo index
+- Robot không cần eat
+  - Tách `Worker` thành `Workable` và `Feedable`
+- Iterable, Sequence, MutableSequence
+  - Iterable: chỉ duyệt
+  - Sequence: thêm len, truy cập theo index
+  - MutableSequence: thêm append, insert, remove
 
 ## DIP
 - Phụ thuộc abstraction
   - Dependency Inversion Principle
-  - `OrderService` dùng `IOrderRepository`, không dùng `SqlOrderRepository`
-- Inject qua constructor
-  - Truyền dependency từ ngoài vào, không tự `new`
+  - `OrderService` dùng `OrderRepository`, không dùng `SqlOrderRepository`
+- Inject qua `__init__`
+  - Truyền dependency từ ngoài vào, không tự tạo bên trong
   - Dễ test: truyền `FakeOrderRepository`
 - DIP, DI, IoC Container
   - DIP: nguyên lý

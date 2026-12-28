@@ -8,7 +8,7 @@ Muốn thêm cache, log, retry cho `ProductRepository`. Sửa class gốc vi ph�
 
 | Vai trò | Đời thực | Trong code |
 | --- | --- | --- |
-| Component | "Đồ uống" | `IProductRepository` |
+| Component | "Đồ uống" | `ProductRepository` |
 | Concrete Component | Cà phê đen | `InMemoryProductRepository` |
 | Decorator | Sữa, kem | `CachedProductRepository`, `LoggingProductRepository` |
 
@@ -16,87 +16,84 @@ Muốn thêm cache, log, retry cho `ProductRepository`. Sửa class gốc vi ph�
 
 ```mermaid
 classDiagram
-    class IProductRepository {
+    class ProductRepository {
         <<interface>>
-        +GetById(int id) Product
+        +get_by_id(int product_id) Product
     }
-    IProductRepository <|.. InMemoryProductRepository
-    IProductRepository <|.. CachedProductRepository
-    IProductRepository <|.. LoggingProductRepository
-    CachedProductRepository o--> IProductRepository : bọc
-    LoggingProductRepository o--> IProductRepository : bọc
+    ProductRepository <|.. InMemoryProductRepository
+    ProductRepository <|.. CachedProductRepository
+    ProductRepository <|.. LoggingProductRepository
+    CachedProductRepository o--> ProductRepository : bọc
+    LoggingProductRepository o--> ProductRepository : bọc
 ```
 
 Decorator vừa implement interface vừa giữ tham chiếu tới interface đó.
 
 ## Code
 
-```csharp
-public sealed class CachedProductRepository(IProductRepository inner) : IProductRepository
-{
-    private readonly Dictionary<int, Product> _cache = [];
+```python
+class CachedProductRepository(ProductRepository):
+    def __init__(self, inner: ProductRepository) -> None:
+        self._inner = inner
+        self._cache: dict[int, Product] = {}
 
-    public Product? GetById(int id)
-    {
-        if (_cache.TryGetValue(id, out var cached)) return cached;
+    def get_by_id(self, product_id: int) -> Product | None:
+        if product_id in self._cache:
+            return self._cache[product_id]
 
-        var product = inner.GetById(id);
-        // Không cache kết quả null, để sản phẩm thêm sau này vẫn tìm thấy.
-        if (product is not null) _cache[id] = product;
-        return product;
-    }
-}
+        product = self._inner.get_by_id(product_id)
+        # Không cache kết quả None, để sản phẩm thêm sau này vẫn tìm thấy.
+        if product is not None:
+            self._cache[product_id] = product
+        return product
 
-public sealed class LoggingProductRepository(IProductRepository inner, Action<string> log) : IProductRepository
-{
-    public Product? GetById(int id)
-    {
-        var stopwatch = Stopwatch.StartNew();
-        var product = inner.GetById(id);
-        log($"GetById({id}) {stopwatch.ElapsedMilliseconds}ms");
-        return product;
-    }
-}
 
-IProductRepository repository =
-    new LoggingProductRepository(new CachedProductRepository(new InMemoryProductRepository(products)), log);
+class LoggingProductRepository(ProductRepository):
+    def __init__(self, inner: ProductRepository, log: Callable[[str], object]) -> None:
+        self._inner = inner
+        self._log = log
+
+    def get_by_id(self, product_id: int) -> Product | None:
+        started = time.perf_counter()
+        product = self._inner.get_by_id(product_id)
+        self._log(f"get_by_id({product_id}) {(time.perf_counter() - started) * 1000:.0f}ms")
+        return product
+
+
+repository = LoggingProductRepository(CachedProductRepository(InMemoryProductRepository(products)), log)
 ```
 
-Code chạy được: [`ProductRepositories.cs`](ProductRepositories.cs)
+Code chạy được: [`product_repositories.py`](product_repositories.py)
 
 ## Unit test
 
 Test từng decorator với object gốc giả, và test thứ tự bọc vì nó đổi kết quả.
 
-```csharp
-[Fact]
-public void GetById_CachedSameIdTwice_CallsInnerOnce()
-{
-    var inner = new CountingRepository(Pen);
-    var repository = new CachedProductRepository(inner);
+```python
+def test_get_by_id_cached_same_id_twice_calls_inner_once():
+    inner = CountingRepository(PEN)
+    repository = CachedProductRepository(inner)
 
-    Assert.Same(Pen, repository.GetById(1));
-    Assert.Same(Pen, repository.GetById(1));
+    assert repository.get_by_id(1) is PEN
+    assert repository.get_by_id(1) is PEN
 
-    Assert.Equal(1, inner.Calls);
-}
+    assert inner.calls == 1
 
-[Fact]
-public void GetById_LoggingInsideCache_LogsOnlyCacheMisses()
-{
-    var logs = new List<string>();
-    var repository = new CachedProductRepository(
-        new LoggingProductRepository(new InMemoryProductRepository([Pen]), logs.Add));
 
-    repository.GetById(1);
-    repository.GetById(1);
+def test_get_by_id_logging_inside_cache_logs_only_cache_misses():
+    logs = []
+    repository = CachedProductRepository(
+        LoggingProductRepository(InMemoryProductRepository([PEN]), logs.append)
+    )
 
-    Assert.Single(logs);
-}
+    repository.get_by_id(1)
+    repository.get_by_id(1)
+
+    assert len(logs) == 1
 ```
 
-Test đầy đủ: [`ProductRepositoryTests.cs`](ProductRepositoryTests.cs). Chạy riêng phần này (từ thư mục `03-design-patterns`):
+Test đầy đủ: [`test_product_repositories.py`](test_product_repositories.py). Chạy riêng phần này (từ thư mục `03-design-patterns`):
 
 ```bash
-dotnet test --filter "FullyQualifiedName~Tests.Decorator"
+python -m pytest decorator
 ```

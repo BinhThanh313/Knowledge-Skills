@@ -2,71 +2,77 @@
 
 ## Vấn đề
 
-Hệ thống gọi `ISmsSender` ở 50 chỗ, nhưng thư viện SMS mới (`SpeedSmsClient`) có API khác và không sửa được. Ví dụ đời thực: cục chuyển đổi ổ cắm khi đi nước ngoài.
+Hệ thống gọi `SmsSender` ở 50 chỗ, nhưng thư viện SMS mới (`SpeedSmsClient`) có API khác và không sửa được. Ví dụ đời thực: cục chuyển đổi ổ cắm khi đi nước ngoài.
 
 ![Cục chuyển đổi ổ cắm và SpeedSmsAdapter](adapter.svg)
 
 | Vai trò | Đời thực | Trong code |
 | --- | --- | --- |
 | Client | Thiết bị có phích 2 chấu dẹt | `NotificationService` |
-| Target | Kiểu ổ mà phích đó cắm vừa | `ISmsSender` |
+| Target | Kiểu ổ mà phích đó cắm vừa | `SmsSender` |
 | Adapter | Cục chuyển đổi | `SpeedSmsAdapter` |
 | Adaptee | Ổ cắm Anh 3 chấu | `SpeedSmsClient` |
 
-```csharp
-public interface ISmsSender { bool Send(string phone, string message); }              // hệ thống đang dùng
-public interface ISpeedSmsClient { SpeedSmsResponse SendMessage(SpeedSmsRequest request); } // thư viện mới
+```python
+class SmsSender(ABC):  # hệ thống đang dùng
+    @abstractmethod
+    def send(self, phone: str, message: str) -> bool: ...
+
+
+class SpeedSmsApi(ABC):  # thư viện mới
+    @abstractmethod
+    def send_message(self, request: SpeedSmsRequest) -> SpeedSmsResponse: ...
 ```
 
 ## Sơ đồ
 
 ```mermaid
 classDiagram
-    class ISmsSender {
+    class SmsSender {
         <<interface>>
-        +Send(phone, message) bool
+        +send(phone, message) bool
     }
     class SpeedSmsAdapter {
-        -ISpeedSmsClient client
-        +Send(phone, message) bool
+        -SpeedSmsApi client
+        +send(phone, message) bool
     }
-    class ISpeedSmsClient {
+    class SpeedSmsApi {
         <<interface>>
-        +SendMessage(SpeedSmsRequest) SpeedSmsResponse
+        +send_message(SpeedSmsRequest) SpeedSmsResponse
     }
-    NotificationService --> ISmsSender
-    ISmsSender <|.. SpeedSmsAdapter
-    SpeedSmsAdapter --> ISpeedSmsClient
-    ISpeedSmsClient <|.. SpeedSmsClient
+    NotificationService --> SmsSender
+    SmsSender <|.. SpeedSmsAdapter
+    SpeedSmsAdapter --> SpeedSmsApi
+    SpeedSmsApi <|.. SpeedSmsClient
 ```
 
 ## Code
 
-```csharp
-public sealed class SpeedSmsAdapter(ISpeedSmsClient client) : ISmsSender
-{
-    private const string SuccessStatus = "success";
-    private const string VietnamCountryCode = "84";
+```python
+class SpeedSmsAdapter(SmsSender):
+    """Adapter: đổi lời gọi SmsSender thành lời gọi SpeedSmsApi."""
 
-    public bool Send(string phone, string message)
-    {
-        var response = client.SendMessage(new SpeedSmsRequest(ToInternational(phone), message));
-        return response.Status == SuccessStatus;
-    }
+    _SUCCESS_STATUS = "success"
+    _VIETNAM_COUNTRY_CODE = "84"
 
-    // "0901234567" và "+84901234567" đều thành "84901234567"
-    private static string ToInternational(string phone) => phone switch
-    {
-        ['0', .. var rest] => VietnamCountryCode + rest,
-        ['+', .. var rest] => rest,
-        _ => phone,
-    };
-}
+    def __init__(self, client: SpeedSmsApi) -> None:
+        self._client = client
+
+    def send(self, phone: str, message: str) -> bool:
+        request = SpeedSmsRequest(self._to_international(phone), message)
+        return self._client.send_message(request).status == self._SUCCESS_STATUS
+
+    @classmethod
+    def _to_international(cls, phone: str) -> str:
+        """Đổi "0901234567" và "+84901234567" thành "84901234567"."""
+        if phone.startswith("0"):
+            return cls._VIETNAM_COUNTRY_CODE + phone[1:]
+        return phone.removeprefix("+")
 ```
 
-Code chạy được: [`Sms.cs`](Sms.cs)
+Code chạy được: [`sms.py`](sms.py)
 
-Ưu tiên Object Adapter (dùng composition) hơn Class Adapter (kế thừa Adaptee; C# không hỗ trợ đa kế thừa class).
+Ưu tiên Object Adapter (dùng composition) hơn Class Adapter (kế thừa cả Target lẫn Adaptee). Python cho đa kế thừa nên viết được Class Adapter, nhưng khi đó adapter dính chặt vào một Adaptee và lộ luôn các hàm của nó.
 
 ## Unit test
 
@@ -75,36 +81,39 @@ Adapter chỉ làm việc chuyển đổi, nên test đúng hai chiều chuyển
 1. **Chiều đi**: tham số của Target thành đúng request của Adaptee (fake ghi lại request cuối).
 2. **Chiều về**: kết quả của Adaptee thành đúng kết quả của Target (fake trả status định trước).
 
-```csharp
-private sealed class FakeSpeedSmsClient(string status = "success") : ISpeedSmsClient
-{
-    public SpeedSmsRequest? Last { get; private set; }
-    public SpeedSmsResponse SendMessage(SpeedSmsRequest request) { Last = request; return new(status); }
-}
+```python
+class FakeSpeedSmsClient(SpeedSmsApi):
+    """Adaptee giả: ghi lại request và trả status định trước, không gửi SMS thật."""
 
-[Theory]
-[InlineData("0901234567")]
-[InlineData("+84901234567")]
-[InlineData("84901234567")]
-public void Send_AnyPhoneFormat_SendsInternationalPhoneAndMessage(string phone)
-{
-    var fake = new FakeSpeedSmsClient();            // Arrange
-    var adapter = new SpeedSmsAdapter(fake);
+    def __init__(self, status: str = "success") -> None:
+        self._status = status
+        self.last: SpeedSmsRequest | None = None
 
-    adapter.Send(phone, "Hi");                      // Act
+    def send_message(self, request: SpeedSmsRequest) -> SpeedSmsResponse:
+        self.last = request
+        return SpeedSmsResponse(self._status)
 
-    Assert.Equal(new SpeedSmsRequest("84901234567", "Hi"), fake.Last); // Assert
-}
 
-[Theory]
-[InlineData("success", true)]
-[InlineData("error", false)]
-public void Send_ClientReturnsStatus_ReturnsMatchingBool(string status, bool expected) =>
-    Assert.Equal(expected, new SpeedSmsAdapter(new FakeSpeedSmsClient(status)).Send("0901234567", "Hi"));
+@pytest.mark.parametrize("phone", ["0901234567", "+84901234567", "84901234567"])
+def test_send_any_phone_format_sends_international_phone_and_message(phone):
+    # Arrange
+    fake = FakeSpeedSmsClient()
+    adapter = SpeedSmsAdapter(fake)
+
+    # Act
+    adapter.send(phone, "Hi")
+
+    # Assert
+    assert fake.last == SpeedSmsRequest("84901234567", "Hi")
+
+
+@pytest.mark.parametrize(("status", "expected"), [("success", True), ("error", False)])
+def test_send_client_returns_status_returns_matching_bool(status, expected):
+    assert SpeedSmsAdapter(FakeSpeedSmsClient(status)).send("0901234567", "Hi") is expected
 ```
 
-Test đầy đủ: [`SmsTests.cs`](SmsTests.cs). Chạy riêng phần Adapter (từ thư mục `03-design-patterns`):
+Test đầy đủ: [`test_sms.py`](test_sms.py). Chạy riêng phần Adapter (từ thư mục `03-design-patterns`):
 
 ```bash
-dotnet test --filter "FullyQualifiedName~Tests.Adapter"
+python -m pytest adapter
 ```

@@ -18,32 +18,38 @@ Bản dễ hiểu của [README](README.md): dịch từ trước, code ngắn �
 
 ## Từ phải nhớ
 
-**Từ của C#.** Khi thi phải viết đúng, không đổi được:
+**Từ của Python.** Khi thi phải viết đúng, không đổi được:
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `interface` | bản yêu cầu: chỉ ghi phải làm được gì |
-| `class A : B` | A làm theo B, hoặc A là con của B |
-| `abstract` | để trống, class con phải viết |
-| `override` | class con viết phần để trống đó |
-| `new` | tạo đối tượng |
-| `return this` | trả về chính nó |
-| `=>` | viết tắt của `{ return ...; }` |
-| `public` | bên ngoài dùng được |
-| `private` | chỉ dùng bên trong class |
-| `protected` | class cha và class con dùng được |
-| `static` | dùng chung, không cần `new` |
-| `sealed` | không cho class khác kế thừa |
-| `event` | sự kiện, cho người khác đăng ký nghe |
-| `Action` | một hàm được cất trong biến |
-| `bool` | đúng (`true`) hoặc sai (`false`) |
+| `class A(B)` | A làm theo B, hoặc A là con của B |
+| `ABC` | đánh dấu class này là bản yêu cầu (interface) hoặc còn phần để trống |
+| `@abstractmethod` | để trống, class con phải viết |
+| `...` hoặc `pass` | chưa có nội dung |
+| `def` | khai báo một hàm |
+| `__init__` | hàm tạo, chạy lúc tạo đối tượng |
+| `self` | chính đối tượng đang chạy |
+| `self.x = 1` | cất giá trị vào trong đối tượng |
+| `Coffee()` | tạo đối tượng, không cần chữ `new` |
+| `return self` | trả về chính nó |
+| `super()` | gọi sang class cha |
+| `cls` | chính class đó, không phải đối tượng |
+| `__new__` | bước tạo ra đối tượng, chạy trước `__init__` |
+| `_ten` | dấu `_` ở đầu: chỉ dùng bên trong, bên ngoài đừng đụng vào |
+| `None` | không có gì |
+| `is` | là cùng một đối tượng |
+| `True`, `False` | đúng, sai |
+
+> Trước mọi đoạn code có `ABC` cần một dòng: `from abc import ABC, abstractmethod`. Viết một lần ở đầu bài.
+
+> `interface` không phải từ khóa của Python. Muốn có interface thì viết class kế thừa `ABC`, bên trong toàn `@abstractmethod`.
 
 **Từ trong phần lý thuyết:**
 
 | Từ | Nghĩa |
 | --- | --- |
-| `object, instance` | đối tượng cụ thể, tạo ra bằng `new` |
-| `constructor` | hàm tạo, chạy lúc `new` |
+| `object, instance` | đối tượng cụ thể, tạo ra từ class |
+| `constructor` | hàm tạo, trong Python là `__init__` |
 | `implement` | làm theo một interface |
 | `implementation` | class làm theo interface đó |
 | `subsystem` | các bộ phận nhỏ bên trong |
@@ -54,10 +60,10 @@ Bản dễ hiểu của [README](README.md): dịch từ trước, code ngắn �
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `Assert.Equal(a, b)` | a phải bằng b |
-| `Assert.True(x)` | x phải đúng |
-| `Assert.Same(a, b)` | a và b là cùng một đối tượng |
-| `Assert.IsType<A>(x)` | x phải thuộc loại A |
+| `assert a == b` | a phải bằng b |
+| `assert x` | x phải đúng |
+| `assert a is b` | a và b là cùng một đối tượng |
+| `assert type(x) is A` | x phải thuộc loại A |
 
 > Các tên còn lại như `Product`, `Milk`, `Handler` là do người viết tự đặt. Đổi sang tiếng Việt thì code vẫn đúng. Riêng tên 10 pattern phải nhớ bằng tiếng Anh.
 
@@ -69,27 +75,29 @@ Bản dễ hiểu của [README](README.md): dịch từ trước, code ngắn �
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `IProduct` | bản yêu cầu cho sản phẩm |
+| `Product` | bản yêu cầu cho sản phẩm |
 | `ProductA` | sản phẩm loại A |
 | `Factory` | nhà máy |
 | `FactoryA` | nhà máy làm ra loại A |
-| `Create` | tạo |
+| `create` | tạo |
 
-```csharp
-interface IProduct { }
+```python
+class Product(ABC):
+    pass
 
-class ProductA : IProduct { }
 
-abstract class Factory
-{
-    public abstract IProduct Create();
-}
+class ProductA(Product):
+    pass
 
-class FactoryA : Factory
-{
-    public override IProduct Create()
-        => new ProductA();
-}
+
+class Factory(ABC):
+    @abstractmethod
+    def create(self): ...
+
+
+class FactoryA(Factory):
+    def create(self):
+        return ProductA()
 ```
 
 **Đọc thành lời:**
@@ -100,31 +108,32 @@ class FactoryA : Factory
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-Assert.IsType<ProductA>(new FactoryA().Create());
+```python
+assert type(FactoryA().create()) is ProductA
 ```
 
 Đọc là: nhà máy A tạo ra thì phải là sản phẩm A.
 
-**Công thức nhớ:** `abstract` + `override Create()`
+**Công thức nhớ:** `@abstractmethod` + class con viết `create()`
 
-**Trong .NET:** `DbProviderFactory.CreateConnection()`, tạo kết nối tới cơ sở dữ liệu.
+**Trong Python:** `__iter__`, mỗi loại danh sách tự tạo bộ duyệt của mình cho `for`.
 
 **Bài tập:** Thêm sản phẩm B và nhà máy B. Kiểm tra nhà máy B tạo đúng loại B.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-class ProductB : IProduct { }
+```python
+class ProductB(Product):
+    pass
 
-class FactoryB : Factory
-{
-    public override IProduct Create()
-        => new ProductB();
-}
 
-// Kiểm tra
-Assert.IsType<ProductB>(new FactoryB().Create());
+class FactoryB(Factory):
+    def create(self):
+        return ProductB()
+
+
+# Kiểm tra
+assert type(FactoryB().create()) is ProductB
 ```
 
 </details>
@@ -139,29 +148,26 @@ Assert.IsType<ProductB>(new FactoryB().Create());
 | --- | --- |
 | `Pizza` | bánh pizza |
 | `PizzaBuilder` | thợ làm pizza |
-| `Cheese` | phô mai |
-| `AddCheese` | thêm phô mai |
-| `Build` | hoàn thành, tạo ra bánh |
+| `cheese` | phô mai |
+| `add_cheese` | thêm phô mai |
+| `build` | hoàn thành, tạo ra bánh |
 
-```csharp
-class Pizza
-{
-    public bool Cheese;
-}
+```python
+class Pizza:
+    def __init__(self, cheese):
+        self.cheese = cheese
 
-class PizzaBuilder
-{
-    private bool cheese;
 
-    public PizzaBuilder AddCheese()
-    {
-        cheese = true;
-        return this;
-    }
+class PizzaBuilder:
+    def __init__(self):
+        self.cheese = False
 
-    public Pizza Build()
-        => new Pizza { Cheese = cheese };
-}
+    def add_cheese(self):
+        self.cheese = True
+        return self
+
+    def build(self):
+        return Pizza(self.cheese)
 ```
 
 **Đọc thành lời:**
@@ -172,53 +178,49 @@ class PizzaBuilder
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-var pizza = new PizzaBuilder().AddCheese().Build();
-Assert.True(pizza.Cheese);
+```python
+pizza = PizzaBuilder().add_cheese().build()
+assert pizza.cheese
 ```
 
 Đọc là: đã gọi thêm phô mai thì bánh phải có phô mai.
 
-**Công thức nhớ:** `return this` + `Build()`
+**Công thức nhớ:** `return self` + `build()`
 
-**Trong .NET:** `StringBuilder` ghép chữ từng phần, `WebApplicationBuilder` dựng ứng dụng web.
+**Trong Python:** `ArgumentParser` thêm từng tham số dòng lệnh, `EmailMessage` thêm từng phần của email.
 
-**Bài tập:** Thêm hàm `AddMeat()` (thêm thịt). Kiểm tra bánh có cả thịt và phô mai.
+**Bài tập:** Thêm hàm `add_meat()` (thêm thịt). Kiểm tra bánh có cả thịt và phô mai.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-class Pizza
-{
-    public bool Cheese;
-    public bool Meat;
-}
+```python
+class Pizza:
+    def __init__(self, cheese, meat):
+        self.cheese = cheese
+        self.meat = meat
 
-class PizzaBuilder
-{
-    private bool cheese;
-    private bool meat;
 
-    public PizzaBuilder AddCheese()
-    {
-        cheese = true;
-        return this;
-    }
+class PizzaBuilder:
+    def __init__(self):
+        self.cheese = False
+        self.meat = False
 
-    public PizzaBuilder AddMeat()
-    {
-        meat = true;
-        return this;
-    }
+    def add_cheese(self):
+        self.cheese = True
+        return self
 
-    public Pizza Build()
-        => new Pizza { Cheese = cheese, Meat = meat };
-}
+    def add_meat(self):
+        self.meat = True
+        return self
 
-// Kiểm tra
-var pizza = new PizzaBuilder().AddCheese().AddMeat().Build();
-Assert.True(pizza.Cheese);
-Assert.True(pizza.Meat);
+    def build(self):
+        return Pizza(self.cheese, self.meat)
+
+
+# Kiểm tra
+pizza = PizzaBuilder().add_cheese().add_meat().build()
+assert pizza.cheese
+assert pizza.meat
 ```
 
 </details>
@@ -232,45 +234,48 @@ Assert.True(pizza.Meat);
 | Trong code | Nghĩa |
 | --- | --- |
 | `Singleton` | class chỉ có một đối tượng |
-| `Instance` | đối tượng duy nhất đó |
+| `_instance` | đối tượng duy nhất đó |
+| `cls._instance` | biến của class, mọi nơi dùng chung |
 
-```csharp
-sealed class Singleton
-{
-    private Singleton() { }
+```python
+class Singleton:
+    _instance = None
 
-    public static Singleton Instance { get; }
-        = new Singleton();
-}
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
 ```
 
 **Đọc thành lời:**
 
-1. Hàm tạo là `private`, nên bên ngoài không `new` được.
-2. Class tự tạo sẵn một cái và cất vào `Instance`.
-3. Ai cần thì lấy `Singleton.Instance`. `{ get; }` nghĩa là chỉ lấy ra, không thay được.
+1. Lúc đầu `_instance` là `None`, tức là chưa có cái nào.
+2. Ai gọi `Singleton()` thì `__new__` chạy. Chưa có thì tạo một cái và cất vào `_instance`.
+3. Có rồi thì trả lại đúng cái đó, không tạo thêm.
+
+Bản ngắn này đủ để viết ra giấy. Khi nhiều luồng chạy cùng lúc thì cần thêm `threading.Lock`, xem [ví dụ đầy đủ](singleton/1-example/README.md).
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-Assert.Same(Singleton.Instance, Singleton.Instance);
+```python
+assert Singleton() is Singleton()
 ```
 
 Đọc là: lấy hai lần phải ra cùng một cái.
 
-**Công thức nhớ:** `private` hàm tạo + `static Instance`
+**Công thức nhớ:** `_instance` + `__new__`
 
-**Trong .NET:** `AddSingleton<T>()`, nhờ .NET giữ một cái dùng chung.
+**Trong Python:** module. `import` ở đâu cũng ra cùng một cái.
 
 **Bài tập:** Lấy đối tượng ở hai nơi khác nhau. Kiểm tra đó là cùng một cái.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-var first = Singleton.Instance;
-var second = Singleton.Instance;
+```python
+first = Singleton()
+second = Singleton()
 
-Assert.Same(first, second);
+assert first is second
 ```
 
 </details>
@@ -283,70 +288,69 @@ Assert.Same(first, second);
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `ITarget` | cách gọi mà ta cần |
-| `Request` | yêu cầu, gọi |
+| `Target` | cách gọi mà ta cần |
+| `request` | yêu cầu, gọi |
 | `OldClass` | class cũ |
-| `OldRequest` | cách gọi cũ |
+| `old_request` | cách gọi cũ |
 | `Adapter` | bộ chuyển đổi |
 
-```csharp
-interface ITarget
-{
-    string Request();
-}
+```python
+class Target(ABC):
+    @abstractmethod
+    def request(self): ...
 
-class OldClass
-{
-    public string OldRequest() => "OK";
-}
 
-class Adapter : ITarget
-{
-    private OldClass old = new OldClass();
+class OldClass:
+    def old_request(self):
+        return "OK"
 
-    public string Request()
-        => old.OldRequest();
-}
+
+class Adapter(Target):
+    def __init__(self):
+        self.old = OldClass()
+
+    def request(self):
+        return self.old.old_request()
 ```
 
 **Đọc thành lời:**
 
-1. Ta cần hàm tên `Request`.
-2. Class cũ làm được việc, nhưng hàm lại tên `OldRequest`.
-3. Bộ chuyển có hàm `Request` như ta cần, bên trong gọi sang `OldRequest`.
+1. Ta cần hàm tên `request`.
+2. Class cũ làm được việc, nhưng hàm lại tên `old_request`.
+3. Bộ chuyển có hàm `request` như ta cần, bên trong gọi sang `old_request`.
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-Assert.Equal("OK", new Adapter().Request());
+```python
+assert Adapter().request() == "OK"
 ```
 
 Đọc là: gọi theo cách mới vẫn nhận được kết quả của class cũ.
 
 **Công thức nhớ:** Interface mới + đối tượng cũ bên trong
 
-**Trong .NET:** `StreamReader`, chuyển dữ liệu byte thành chữ.
+**Trong Python:** `io.TextIOWrapper`, chuyển dữ liệu byte thành chữ.
 
-**Bài tập:** Có thêm một máy in cũ `OldPrinter`. Viết bộ chuyển để gọi được bằng `Request()`.
+**Bài tập:** Có thêm một máy in cũ `OldPrinter`. Viết bộ chuyển để gọi được bằng `request()`.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-class OldPrinter
-{
-    public string Print() => "Print";
-}
+```python
+class OldPrinter:
+    def print_text(self):
+        return "Print"
 
-class PrinterAdapter : ITarget
-{
-    private OldPrinter printer = new OldPrinter();
 
-    public string Request()
-        => printer.Print();
-}
+class PrinterAdapter(Target):
+    def __init__(self):
+        self.printer = OldPrinter()
 
-// Kiểm tra
-Assert.Equal("Print", new PrinterAdapter().Request());
+    def request(self):
+        return self.printer.print_text()
+
+
+# Kiểm tra
+assert PrinterAdapter().request() == "Print"
 ```
 
 </details>
@@ -359,66 +363,63 @@ Assert.Equal("Print", new PrinterAdapter().Request());
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `ICoffee` | bản yêu cầu: đồ uống phải có giá |
+| `Drink` | bản yêu cầu: đồ uống phải có giá |
 | `Coffee` | cà phê |
 | `Milk` | lớp bọc thêm sữa |
-| `Cost` | giá |
+| `cost` | giá |
 
-```csharp
-interface ICoffee
-{
-    int Cost();
-}
+```python
+class Drink(ABC):
+    @abstractmethod
+    def cost(self): ...
 
-class Coffee : ICoffee
-{
-    public int Cost() => 10;
-}
 
-class Milk : ICoffee
-{
-    private ICoffee coffee;
+class Coffee(Drink):
+    def cost(self):
+        return 10
 
-    public Milk(ICoffee c) { coffee = c; }
 
-    public int Cost() => coffee.Cost() + 5;
-}
+class Milk(Drink):
+    def __init__(self, drink):
+        self.drink = drink
+
+    def cost(self):
+        return self.drink.cost() + 5
 ```
 
 **Đọc thành lời:**
 
 1. Cà phê giá 10.
-2. Ly thêm sữa **cũng là** cà phê, và **chứa** một ly cà phê bên trong.
+2. Ly thêm sữa **cũng là** đồ uống, và **chứa** một ly đồ uống bên trong.
 3. Giá của nó = giá ly bên trong + 5.
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-Assert.Equal(15, new Milk(new Coffee()).Cost());
+```python
+assert Milk(Coffee()).cost() == 15
 ```
 
-Đọc là: cà phê 10 thêm sữa 5 thì phải bằng 15. Đọc `new Milk(new Coffee())` từ trong ra ngoài.
+Đọc là: cà phê 10 thêm sữa 5 thì phải bằng 15. Đọc `Milk(Coffee())` từ trong ra ngoài.
 
 **Công thức nhớ:** Cùng interface + bọc đối tượng bên trong
 
-**Trong .NET:** `GZipStream` bọc thêm việc nén, `BufferedStream` bọc thêm việc gom dữ liệu.
+**Trong Python:** `GzipFile` bọc thêm việc nén, `BufferedWriter` bọc thêm việc gom dữ liệu.
 
 **Bài tập:** Thêm lớp đường `Sugar` giá 2. Cà phê sữa đường phải có giá 17.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-class Sugar : ICoffee
-{
-    private ICoffee coffee;
+```python
+class Sugar(Drink):
+    def __init__(self, drink):
+        self.drink = drink
 
-    public Sugar(ICoffee c) { coffee = c; }
+    def cost(self):
+        return self.drink.cost() + 2
 
-    public int Cost() => coffee.Cost() + 2;
-}
 
-// Kiểm tra: 10 + 5 + 2 = 17
-Assert.Equal(17, new Sugar(new Milk(new Coffee())).Cost());
+# Kiểm tra: 10 + 5 + 2 = 17
+assert Sugar(Milk(Coffee())).cost() == 17
 ```
 
 </details>
@@ -433,29 +434,28 @@ Assert.Equal(17, new Sugar(new Milk(new Coffee())).Cost());
 | --- | --- |
 | `TV` | tivi |
 | `Speaker` | loa |
-| `On` | bật |
+| `on` | bật |
 | `Facade` | bộ điều khiển chung |
-| `Watch` | xem phim |
+| `watch` | xem phim |
 
-```csharp
-class TV
-{
-    public string On() => "TV";
-}
+```python
+class TV:
+    def on(self):
+        return "TV"
 
-class Speaker
-{
-    public string On() => "Speaker";
-}
 
-class Facade
-{
-    private TV tv = new TV();
-    private Speaker speaker = new Speaker();
+class Speaker:
+    def on(self):
+        return "Speaker"
 
-    public string Watch()
-        => tv.On() + speaker.On();
-}
+
+class Facade:
+    def __init__(self):
+        self.tv = TV()
+        self.speaker = Speaker()
+
+    def watch(self):
+        return self.tv.on() + self.speaker.on()
 ```
 
 **Đọc thành lời:**
@@ -466,38 +466,38 @@ class Facade
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-Assert.Equal("TVSpeaker", new Facade().Watch());
+```python
+assert Facade().watch() == "TVSpeaker"
 ```
 
 Đọc là: gọi một hàm, cả hai cái đều phải được bật. Hai chữ dính liền vì dấu `+` nối chúng lại.
 
 **Công thức nhớ:** Nhiều đối tượng + một hàm điều khiển
 
-**Trong .NET:** `File.ReadAllText()`, một dòng lo hết việc mở, đọc và đóng file.
+**Trong Python:** `Path.read_text()`, một dòng lo hết việc mở, đọc và đóng file.
 
 **Bài tập:** Thêm máy chiếu `Projector`. Một lệnh phải bật cả ba.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-class Projector
-{
-    public string On() => "Projector";
-}
+```python
+class Projector:
+    def on(self):
+        return "Projector"
 
-class Facade
-{
-    private TV tv = new TV();
-    private Speaker speaker = new Speaker();
-    private Projector projector = new Projector();
 
-    public string Watch()
-        => tv.On() + speaker.On() + projector.On();
-}
+class Facade:
+    def __init__(self):
+        self.tv = TV()
+        self.speaker = Speaker()
+        self.projector = Projector()
 
-// Kiểm tra
-Assert.Equal("TVSpeakerProjector", new Facade().Watch());
+    def watch(self):
+        return self.tv.on() + self.speaker.on() + self.projector.on()
+
+
+# Kiểm tra
+assert Facade().watch() == "TVSpeakerProjector"
 ```
 
 </details>
@@ -510,35 +510,35 @@ Assert.Equal("TVSpeakerProjector", new Facade().Watch());
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `IStrategy` | bản yêu cầu cho mọi cách đi |
-| `Execute` | thực hiện |
+| `Strategy` | bản yêu cầu cho mọi cách đi |
+| `execute` | thực hiện |
 | `Car` | ô tô |
 | `Bike` | xe máy |
 | `Context` | nơi sử dụng, ở đây là bản đồ |
-| `Run` | chạy |
+| `run` | chạy |
 
-```csharp
-interface IStrategy
-{
-    string Execute();
-}
+```python
+class Strategy(ABC):
+    @abstractmethod
+    def execute(self): ...
 
-class Car : IStrategy
-{
-    public string Execute() => "Car";
-}
 
-class Bike : IStrategy
-{
-    public string Execute() => "Bike";
-}
+class Car(Strategy):
+    def execute(self):
+        return "Car"
 
-class Context
-{
-    public IStrategy Strategy;
 
-    public string Run() => Strategy.Execute();
-}
+class Bike(Strategy):
+    def execute(self):
+        return "Bike"
+
+
+class Context:
+    def __init__(self, strategy):
+        self.strategy = strategy
+
+    def run(self):
+        return self.strategy.execute()
 ```
 
 **Đọc thành lời:**
@@ -549,34 +549,34 @@ class Context
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-var ctx = new Context { Strategy = new Car() };
-Assert.Equal("Car", ctx.Run());
+```python
+ctx = Context(Car())
+assert ctx.run() == "Car"
 
-ctx.Strategy = new Bike();
-Assert.Equal("Bike", ctx.Run());
+ctx.strategy = Bike()
+assert ctx.run() == "Bike"
 ```
 
 Đọc là: chọn ô tô thì ra ô tô, đổi sang xe máy thì ra xe máy.
 
 **Công thức nhớ:** Interface + `Context` (nơi sử dụng)
 
-**Trong .NET:** `IComparer<T>`, đưa cách so sánh vào hàm sắp xếp.
+**Trong Python:** `sorted(ds, key=...)`, đưa cách sắp xếp vào hàm `sorted`.
 
 **Bài tập:** Thêm cách đi xe buýt `Bus`. Kiểm tra đổi sang được.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-class Bus : IStrategy
-{
-    public string Execute() => "Bus";
-}
+```python
+class Bus(Strategy):
+    def execute(self):
+        return "Bus"
 
-// Kiểm tra
-var ctx = new Context { Strategy = new Car() };
-ctx.Strategy = new Bus();
-Assert.Equal("Bus", ctx.Run());
+
+# Kiểm tra
+ctx = Context(Car())
+ctx.strategy = Bus()
+assert ctx.run() == "Bus"
 ```
 
 </details>
@@ -590,68 +590,81 @@ Assert.Equal("Bus", ctx.Run());
 | Trong code | Nghĩa |
 | --- | --- |
 | `Subject` | nơi phát tin |
-| `Changed` | có thay đổi, có tin mới |
-| `Notify` | báo tin |
-| `Invoke` | gọi tất cả hàm đã đăng ký |
-| `notified` | đã nhận được tin |
-| `+=` | đăng ký nghe |
-| `-=` | hủy đăng ký |
+| `listeners` | danh sách người đang nghe |
+| `subscribe` | đăng ký nghe |
+| `unsubscribe` | hủy đăng ký |
+| `notify` | báo tin |
+| `listener()` | gọi người nghe, tức là chạy hàm họ đã đăng ký |
+| `received` | những tin đã nhận |
 
-```csharp
-class Subject
-{
-    public event Action Changed = delegate { };
+```python
+class Subject:
+    def __init__(self):
+        self.listeners = []
 
-    public void Notify()
-    {
-        Changed.Invoke();
-    }
-}
+    def subscribe(self, listener):
+        self.listeners.append(listener)
+
+    def unsubscribe(self, listener):
+        self.listeners.remove(listener)
+
+    def notify(self):
+        for listener in self.listeners:
+            listener()
 ```
 
 **Đọc thành lời:**
 
-1. Kênh có một chỗ để đăng ký, tên là `Changed`.
-2. `= delegate { }` là đặt sẵn một hàm rỗng, để chưa ai đăng ký thì báo tin cũng không bị lỗi.
-3. Gọi `Notify` thì mọi người đã đăng ký đều được báo.
+1. Kênh giữ một danh sách người nghe, lúc đầu trống.
+2. Đăng ký là thêm vào danh sách, hủy là bỏ ra khỏi danh sách.
+3. Gọi `notify` thì đi qua từng người trong danh sách và báo cho họ. Danh sách trống thì không báo ai, cũng không bị lỗi.
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-var subject = new Subject();
-bool notified = false;
+```python
+subject = Subject()
+received = []
 
-subject.Changed += () => notified = true;
-subject.Notify();
 
-Assert.True(notified);
+def listener():
+    received.append("tin mới")
+
+
+subject.subscribe(listener)
+subject.notify()
+
+assert received == ["tin mới"]
 ```
 
-Đọc là: lúc đầu chưa nhận tin. Đăng ký "có tin thì đánh dấu đã nhận". Kênh báo tin, thì phải được đánh dấu.
+Đọc là: lúc đầu chưa nhận tin nào. Đăng ký "có tin thì ghi lại". Kênh báo tin, thì phải ghi được một tin. Chú ý viết `subscribe(listener)`, không viết `listener()`: ta đưa hàm cho kênh, chưa chạy nó.
 
-**Công thức nhớ:** Đăng ký `+=` + báo tin `Notify()`
+**Công thức nhớ:** Danh sách người nghe + `notify()` gọi từng người
 
-**Trong .NET:** `event`, `IObservable<T>`.
+**Trong Python:** `Logger.addHandler()`, có dòng log mới thì mọi handler đều được báo.
 
 **Bài tập:** Đăng ký rồi hủy đăng ký. Người đã hủy không được nhận tin nữa.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-var subject = new Subject();
-int count = 0;
-Action listener = () => count++;
+```python
+subject = Subject()
+received = []
 
-subject.Changed += listener;
-subject.Notify();              // nhận được, count = 1
 
-subject.Changed -= listener;
-subject.Notify();              // đã hủy, count vẫn là 1
+def listener():
+    received.append("tin mới")
 
-Assert.Equal(1, count);
+
+subject.subscribe(listener)
+subject.notify()  # nhận được, có 1 tin
+
+subject.unsubscribe(listener)
+subject.notify()  # đã hủy, vẫn chỉ có 1 tin
+
+assert len(received) == 1
 ```
 
-Phải cất hàm vào biến `listener` để lúc hủy còn biết là hủy cái nào.
+Phải đặt tên cho hàm (`listener`) để lúc hủy còn biết là hủy cái nào.
 
 </details>
 
@@ -664,32 +677,34 @@ Phải cất hàm vào biến `listener` để lúc hủy còn biết là hủy 
 | Trong code | Nghĩa |
 | --- | --- |
 | `Handler` | người xử lý |
-| `Next` | người kế tiếp |
-| `Handle` | xử lý |
+| `next` | người kế tiếp |
+| `handle` | xử lý |
 | `Staff` | nhân viên |
 | `Manager` | quản lý |
 | `Reject` | từ chối |
-| `Handler?` | có thể có người, có thể không có ai |
+| `next=None` | không đưa vào thì coi như không có ai kế tiếp |
 
-```csharp
-abstract class Handler
-{
-    public Handler? Next;
-    public abstract string Handle(int n);
-}
+```python
+class Handler(ABC):
+    def __init__(self, next=None):
+        self.next = next
 
-class Staff : Handler
-{
-    public override string Handle(int n)
-        => n <= 100 ? "Staff"
-            : Next?.Handle(n) ?? "Reject";
-}
+    @abstractmethod
+    def handle(self, n): ...
 
-class Manager : Handler
-{
-    public override string Handle(int n)
-        => "Manager";
-}
+
+class Staff(Handler):
+    def handle(self, n):
+        if n <= 100:
+            return "Staff"
+        if self.next is None:
+            return "Reject"
+        return self.next.handle(n)
+
+
+class Manager(Handler):
+    def handle(self, n):
+        return "Manager"
 ```
 
 **Đọc thành lời:**
@@ -699,52 +714,52 @@ class Manager : Handler
 3. Lớn hơn 100 thì chuyển người kế tiếp. Không có ai kế tiếp thì từ chối.
 4. Quản lý: việc nào cũng nhận.
 
-Dòng khó nhất, tách ra từng phần:
+Phần khó nhất là hàm `handle` của nhân viên, đọc từng dòng:
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `n <= 100 ? "Staff" : ...` | nếu n từ 100 trở xuống thì trả "Staff", không thì làm phần sau dấu `:` |
-| `Next?.Handle(n)` | có người kế tiếp thì nhờ họ xử lý |
-| `?? "Reject"` | không có ai thì trả "Reject" |
+| `if n <= 100: return "Staff"` | n từ 100 trở xuống thì tự làm, xong luôn |
+| `if self.next is None: return "Reject"` | không có ai kế tiếp thì từ chối |
+| `return self.next.handle(n)` | còn lại thì nhờ người kế tiếp xử lý |
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-var staff = new Staff { Next = new Manager() };
+```python
+staff = Staff(Manager())
 
-Assert.Equal("Staff", staff.Handle(50));
-Assert.Equal("Manager", staff.Handle(200));
+assert staff.handle(50) == "Staff"
+assert staff.handle(200) == "Manager"
 ```
 
 Đọc là: số 50 thì nhân viên làm. Số 200 quá sức nên quản lý làm.
 
-**Công thức nhớ:** `Next` + `Handle()`
+**Công thức nhớ:** `next` + `handle()`
 
-**Trong .NET:** Middleware của ASP.NET Core, yêu cầu đi qua từng trạm.
+**Trong Python:** Middleware của Django và FastAPI, yêu cầu đi qua từng trạm.
 
 **Bài tập:** Thêm cấp giám đốc `Director`. Quản lý chỉ làm tới 1000, hơn nữa thì chuyển giám đốc.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-class Manager : Handler
-{
-    public override string Handle(int n)
-        => n <= 1000 ? "Manager"
-            : Next?.Handle(n) ?? "Reject";
-}
+```python
+class Manager(Handler):
+    def handle(self, n):
+        if n <= 1000:
+            return "Manager"
+        if self.next is None:
+            return "Reject"
+        return self.next.handle(n)
 
-class Director : Handler
-{
-    public override string Handle(int n)
-        => "Director";
-}
 
-// Kiểm tra
-var manager = new Manager { Next = new Director() };
-var staff = new Staff { Next = manager };
+class Director(Handler):
+    def handle(self, n):
+        return "Director"
 
-Assert.Equal("Director", staff.Handle(5000));
+
+# Kiểm tra
+staff = Staff(Manager(Director()))
+
+assert staff.handle(5000) == "Director"
 ```
 
 Phải sửa cả quản lý, vì trước đó quản lý nhận hết mọi việc nên không bao giờ chuyển tiếp.
@@ -760,32 +775,29 @@ Phải sửa cả quản lý, vì trước đó quản lý nhận hết mọi vi
 | Trong code | Nghĩa |
 | --- | --- |
 | `Drink` | đồ uống |
-| `Make` | làm |
+| `make` | làm |
 | `Boil` | đun nước |
-| `Brew` | pha |
+| `brew` | pha |
 | `Tea` | trà |
 | `Coffee` | cà phê |
 
-```csharp
-abstract class Drink
-{
-    public string Make()
-        => "Boil -> " + Brew();
+```python
+class Drink(ABC):
+    def make(self):
+        return "Boil -> " + self.brew()
 
-    protected abstract string Brew();
-}
+    @abstractmethod
+    def brew(self): ...
 
-class Tea : Drink
-{
-    protected override string Brew()
-        => "Tea";
-}
 
-class Coffee : Drink
-{
-    protected override string Brew()
-        => "Coffee";
-}
+class Tea(Drink):
+    def brew(self):
+        return "Tea"
+
+
+class Coffee(Drink):
+    def brew(self):
+        return "Coffee"
 ```
 
 **Đọc thành lời:**
@@ -796,30 +808,29 @@ class Coffee : Drink
 
 **Bài kiểm tra (unit test):**
 
-```csharp
-Assert.Equal("Boil -> Tea", new Tea().Make());
-Assert.Equal("Boil -> Coffee", new Coffee().Make());
+```python
+assert Tea().make() == "Boil -> Tea"
+assert Coffee().make() == "Boil -> Coffee"
 ```
 
 Đọc là: loại nào cũng đun nước trước, chỉ phần sau là khác.
 
-**Công thức nhớ:** Hàm khung + hàm `abstract` để trống
+**Công thức nhớ:** Hàm khung + hàm `@abstractmethod` để trống
 
-**Trong .NET:** `BackgroundService.ExecuteAsync()`, .NET lo khung, ta viết phần việc cần làm.
+**Trong Python:** `Thread.run()`, Python lo khung, ta viết phần việc cần làm.
 
 **Bài tập:** Thêm sô-cô-la `Chocolate`. Giữ nguyên quy trình, chỉ đổi bước pha.
 
 <details><summary>Xem lời giải</summary>
 
-```csharp
-class Chocolate : Drink
-{
-    protected override string Brew()
-        => "Chocolate";
-}
+```python
+class Chocolate(Drink):
+    def brew(self):
+        return "Chocolate"
 
-// Kiểm tra
-Assert.Equal("Boil -> Chocolate", new Chocolate().Make());
+
+# Kiểm tra
+assert Chocolate().make() == "Boil -> Chocolate"
 ```
 
 </details>
@@ -838,16 +849,16 @@ Assert.Equal("Boil -> Chocolate", new Chocolate().Make());
 
 | Nhóm | Pattern | Công thức |
 | --- | --- | --- |
-| Khởi tạo | Factory Method | `abstract` + `override Create()` |
-| Khởi tạo | Builder | `return this` + `Build()` |
-| Khởi tạo | Singleton | `private` hàm tạo + `static Instance` |
+| Khởi tạo | Factory Method | `@abstractmethod` + class con viết `create()` |
+| Khởi tạo | Builder | `return self` + `build()` |
+| Khởi tạo | Singleton | `_instance` + `__new__` |
 | Cấu trúc | Adapter | Interface mới + đối tượng cũ |
 | Cấu trúc | Decorator | Cùng interface + bọc đối tượng |
 | Cấu trúc | Facade | Nhiều đối tượng + một hàm |
 | Hành vi | Strategy | Interface + `Context` |
-| Hành vi | Observer | Đăng ký + `Notify()` |
-| Hành vi | Chain of Responsibility | `Next` + `Handle()` |
-| Hành vi | Template Method | Hàm khung + hàm `abstract` |
+| Hành vi | Observer | Danh sách người nghe + `notify()` |
+| Hành vi | Chain of Responsibility | `next` + `handle()` |
+| Hành vi | Template Method | Hàm khung + hàm `@abstractmethod` |
 
 ## Tự kiểm tra
 

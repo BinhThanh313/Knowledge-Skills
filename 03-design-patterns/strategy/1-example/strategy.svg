@@ -29,7 +29,7 @@
   <text x="840" y="190" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="400">đích không đổi</text>
   <rect x="50" y="420" width="170" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><text x="135.0" y="461.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">Checkout</text>
   <path d="M222 455L296 455" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
-  <rect x="300" y="420" width="220" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/><text x="410.0" y="450.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">IShippingStrategy</text><text x="410.0" y="472.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">CalculateFee(order)</text>
+  <rect x="300" y="420" width="220" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/><text x="410.0" y="450.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">ShippingStrategy</text><text x="410.0" y="472.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">calculate_fee(order)</text>
   <path d="M522 455L636 385" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
   <rect x="640" y="357" width="260" height="56" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/><text x="770.0" y="380.0" font-size="17" fill="#0f172a" text-anchor="middle" font-weight="600">StandardShipping</text><text x="770.0" y="402.0" font-size="14" fill="#334155" text-anchor="middle" font-weight="400">15.000 + 5.000/kg</text>
   <path d="M522 455L636 455" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)"/>

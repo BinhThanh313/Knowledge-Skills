@@ -14,6 +14,8 @@ Bản dễ hiểu của [README](README.md): dịch từ trước, code ngắn, 
 | I - Interface Segregation | Tách interface | Không bắt làm việc **không cần** |
 | D - Dependency Inversion | Đảo ngược phụ thuộc | Dựa vào **interface**, không dựa vào class cụ thể |
 
+Trong Python, interface là class kế thừa `ABC` và chỉ có các hàm `@abstractmethod`. Trước mọi đoạn code có `ABC` cần một dòng: `from abc import ABC, abstractmethod`. Các từ khóa khác xem [bảng từ của Python](../03-design-patterns/on-thi.md#từ-phải-nhớ).
+
 ## S - Mỗi class một việc
 
 **Đời thường:** trong quán ăn, đầu bếp nấu, thu ngân tính tiền. Đổi cách tính tiền thì đầu bếp không phải học lại.
@@ -21,30 +23,30 @@ Bản dễ hiểu của [README](README.md): dịch từ trước, code ngắn, 
 | Trong code | Nghĩa |
 | --- | --- |
 | `Employee` | nhân viên |
-| `CalculatePay` | tính lương |
+| `calculate_pay` | tính lương |
 | `EmployeeRepo` | nơi lưu nhân viên |
-| `Save` | lưu |
+| `save` | lưu |
 
-```csharp
-// Sai: một class vừa tính lương, vừa lưu
-class Employee
-{
-    public int CalculatePay() => 100;
-    public void Save() { }
-}
+```python
+# Sai: một class vừa tính lương, vừa lưu
+class Employee:
+    def calculate_pay(self):
+        return 100
+
+    def save(self):
+        print("Đã lưu")
 ```
 
-```csharp
-// Đúng: tách ra, mỗi class một việc
-class Employee
-{
-    public int CalculatePay() => 100;
-}
+```python
+# Đúng: tách ra, mỗi class một việc
+class Employee:
+    def calculate_pay(self):
+        return 100
 
-class EmployeeRepo
-{
-    public void Save(Employee e) { }
-}
+
+class EmployeeRepo:
+    def save(self, employee):
+        print("Đã lưu")
 ```
 
 **Đọc thành lời:** nhân viên chỉ biết tính lương. Muốn lưu thì nhờ `EmployeeRepo`.
@@ -57,50 +59,47 @@ class EmployeeRepo
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `IPayment` | bản yêu cầu cho mọi cách trả tiền |
-| `Pay` | trả tiền |
+| `Payment` | bản yêu cầu cho mọi cách trả tiền |
+| `pay` | trả tiền |
 | `Cash` | tiền mặt |
 | `Shop` | cửa hàng |
 
-```csharp
-// Sai: thêm cách trả tiền mới là phải sửa hàm này
-class Shop
-{
-    public string Pay(string type)
-    {
-        if (type == "cash") return "Cash";
-        if (type == "momo") return "Momo";
-        return "Error";
-    }
-}
+```python
+# Sai: thêm cách trả tiền mới là phải sửa hàm này
+class Shop:
+    def pay(self, kind):
+        if kind == "cash":
+            return "Cash"
+        if kind == "momo":
+            return "Momo"
+        return "Error"
 ```
 
-```csharp
-// Đúng: thêm cách mới thì chỉ viết thêm class
-interface IPayment
-{
-    string Pay();
-}
+```python
+# Đúng: thêm cách mới thì chỉ viết thêm class
+class Payment(ABC):
+    @abstractmethod
+    def pay(self): ...
 
-class Cash : IPayment
-{
-    public string Pay() => "Cash";
-}
 
-class Momo : IPayment
-{
-    public string Pay() => "Momo";
-}
+class Cash(Payment):
+    def pay(self):
+        return "Cash"
 
-class Shop
-{
-    public string Pay(IPayment p) => p.Pay();
-}
+
+class Momo(Payment):
+    def pay(self):
+        return "Momo"
+
+
+class Shop:
+    def pay(self, payment):
+        return payment.pay()
 ```
 
 **Đọc thành lời:** cửa hàng nhận bất kỳ cách trả tiền nào, miễn là trả được. Có thêm cách mới thì cửa hàng không đổi.
 
-**Dấu hiệu sai:** `if` hoặc `switch` theo loại, cứ thêm loại là phải sửa.
+**Dấu hiệu sai:** `if` hoặc `match` theo loại, cứ thêm loại là phải sửa.
 
 ## L - Con thay được cha
 
@@ -110,58 +109,62 @@ class Shop
 | --- | --- |
 | `Rectangle` | hình chữ nhật |
 | `Square` | hình vuông |
-| `Width`, `Height` | chiều rộng, chiều cao |
-| `Area` | diện tích |
-| `virtual` | cho phép class con viết lại |
+| `width`, `height` | chiều rộng, chiều cao |
+| `area` | diện tích |
+| `set_width` | đặt chiều rộng |
 
-```csharp
-// Sai: hình vuông kế thừa hình chữ nhật
-class Rectangle
-{
-    public virtual int Width { get; set; }
-    public virtual int Height { get; set; }
-    public int Area() => Width * Height;
-}
+```python
+# Sai: hình vuông kế thừa hình chữ nhật
+class Rectangle:
+    def set_width(self, value):
+        self.width = value
 
-class Square : Rectangle
-{
-    public override int Width
-    {
-        set { base.Width = value; base.Height = value; }
-    }
-    public override int Height
-    {
-        set { base.Width = value; base.Height = value; }
-    }
-}
+    def set_height(self, value):
+        self.height = value
+
+    def area(self):
+        return self.width * self.height
+
+
+class Square(Rectangle):
+    def set_width(self, value):
+        self.width = value
+        self.height = value
+
+    def set_height(self, value):
+        self.width = value
+        self.height = value
 ```
 
 **Đọc thành lời:** hình vuông đặt cạnh này thì cạnh kia đổi theo. Đặt rộng 5, cao 4, ta chờ 5 x 4 = **20**. Nhưng hình vuông thành 4 x 4 = **16**. Con thay cha mà ra kết quả sai.
 
-```csharp
-// Đúng: hai hình ngang hàng, cùng biết tính diện tích
-interface IShape
-{
-    int Area();
-}
+```python
+# Đúng: hai hình ngang hàng, cùng biết tính diện tích
+class Shape(ABC):
+    @abstractmethod
+    def area(self): ...
 
-class Rectangle : IShape
-{
-    public int Width;
-    public int Height;
-    public int Area() => Width * Height;
-}
 
-class Square : IShape
-{
-    public int Side;
-    public int Area() => Side * Side;
-}
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
 ```
 
-`IShape` là "hình", `Side` là "cạnh".
+`Shape` là "hình", `side` là "cạnh".
 
-**Dấu hiệu sai:** class con ném lỗi `NotImplementedException` vì không làm được việc của cha.
+**Dấu hiệu sai:** class con ném lỗi `NotImplementedError` vì không làm được việc của cha.
 
 ## I - Không bắt làm việc không cần
 
@@ -169,41 +172,43 @@ class Square : IShape
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `IWorkable` | làm việc được |
-| `IFeedable` | ăn được |
+| `Workable` | làm việc được |
+| `Feedable` | ăn được |
 | `Human` | con người |
 
-```csharp
-// Sai: robot bị bắt phải có hàm Eat
-interface IWorker
-{
-    void Work();
-    void Eat();
-}
+```python
+# Sai: robot bị bắt phải có hàm eat
+class Worker(ABC):
+    @abstractmethod
+    def work(self): ...
+
+    @abstractmethod
+    def eat(self): ...
 ```
 
-```csharp
-// Đúng: tách nhỏ, ai cần gì thì nhận cái đó
-interface IWorkable
-{
-    void Work();
-}
+```python
+# Đúng: tách nhỏ, ai cần gì thì nhận cái đó
+class Workable(ABC):
+    @abstractmethod
+    def work(self): ...
 
-interface IFeedable
-{
-    void Eat();
-}
 
-class Human : IWorkable, IFeedable
-{
-    public void Work() { }
-    public void Eat() { }
-}
+class Feedable(ABC):
+    @abstractmethod
+    def eat(self): ...
 
-class Robot : IWorkable
-{
-    public void Work() { }
-}
+
+class Human(Workable, Feedable):
+    def work(self):
+        print("Làm việc")
+
+    def eat(self):
+        print("Ăn")
+
+
+class Robot(Workable):
+    def work(self):
+        print("Làm việc")
 ```
 
 **Đọc thành lời:** người vừa làm vừa ăn nên nhận cả hai. Robot chỉ làm nên chỉ nhận một.
@@ -216,52 +221,48 @@ class Robot : IWorkable
 
 | Trong code | Nghĩa |
 | --- | --- |
-| `IOrderRepo` | bản yêu cầu cho nơi lưu đơn hàng |
+| `OrderRepo` | bản yêu cầu cho nơi lưu đơn hàng |
 | `SqlOrderRepo` | nơi lưu thật, trong cơ sở dữ liệu |
 | `FakeOrderRepo` | nơi lưu giả, dùng để kiểm tra |
 | `OrderService` | nơi xử lý đơn hàng |
-| `Place` | đặt hàng |
+| `place` | đặt hàng |
 
-```csharp
-// Sai: tự new, dính chặt vào SQL
-class OrderService
-{
-    private SqlOrderRepo repo = new SqlOrderRepo();
-}
+```python
+# Sai: tự tạo bên trong, dính chặt vào SQL
+class OrderService:
+    def __init__(self):
+        self.repo = SqlOrderRepo()
 ```
 
-```csharp
-// Đúng: nhận từ bên ngoài, qua interface
-interface IOrderRepo
-{
-    void Save(string order);
-}
+```python
+# Đúng: nhận từ bên ngoài, qua interface
+class OrderRepo(ABC):
+    @abstractmethod
+    def save(self, order): ...
 
-class OrderService
-{
-    private IOrderRepo repo;
 
-    public OrderService(IOrderRepo r) { repo = r; }
+class OrderService:
+    def __init__(self, repo):
+        self.repo = repo
 
-    public void Place(string order) => repo.Save(order);
-}
+    def place(self, order):
+        self.repo.save(order)
 ```
 
 **Đọc thành lời:** nơi xử lý đơn hàng chỉ cần một chỗ lưu được. Chỗ đó là thật hay giả thì người bên ngoài đưa vào.
 
 Nhờ vậy mà kiểm tra được, không cần cơ sở dữ liệu thật:
 
-```csharp
-class FakeOrderRepo : IOrderRepo
-{
-    public string Saved;
-    public void Save(string order) { Saved = order; }
-}
+```python
+class FakeOrderRepo(OrderRepo):
+    def save(self, order):
+        self.saved = order
 
-// Kiểm tra
-var fake = new FakeOrderRepo();
-new OrderService(fake).Place("A1");
-Assert.Equal("A1", fake.Saved);
+
+# Kiểm tra
+fake = FakeOrderRepo()
+OrderService(fake).place("A1")
+assert fake.saved == "A1"
 ```
 
 **Ba từ dễ nhầm:**
@@ -278,13 +279,13 @@ Assert.Equal("A1", fake.Saved);
 
 1. Class `User` vừa kiểm tra mật khẩu, vừa gửi email, vừa ghi file.
    <details><summary>Đáp án</summary>S: một class ôm ba việc.</details>
-2. Chim cánh cụt kế thừa `Bird`, gọi `Fly()` thì báo lỗi.
+2. Chim cánh cụt kế thừa `Bird`, gọi `fly()` thì báo lỗi.
    <details><summary>Đáp án</summary>L: con không thay được cha.</details>
 3. Thêm loại giảm giá mới là phải thêm một `if` vào hàm tính tiền.
    <details><summary>Đáp án</summary>O: phải sửa code cũ. Dùng Strategy để sửa.</details>
-4. Máy in thường phải viết hàm `Scan()` và `Fax()` để trống.
+4. Máy in thường phải viết hàm `scan()` và `fax()` để trống.
    <details><summary>Đáp án</summary>I: interface quá lớn.</details>
-5. Trong `ReportService` có dòng `new SqlConnection(...)`, nên không kiểm tra được nếu thiếu cơ sở dữ liệu.
+5. Trong `ReportService` có dòng `sqlite3.connect(...)`, nên không kiểm tra được nếu thiếu cơ sở dữ liệu.
    <details><summary>Đáp án</summary>D: dính chặt vào class cụ thể.</details>
 
 Học tiếp: [Ôn thi 10 design pattern](../03-design-patterns/on-thi.md).

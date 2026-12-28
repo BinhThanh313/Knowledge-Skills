@@ -2,13 +2,13 @@
 
 ## Đặt tên
 - Thể hiện ý định
-  - `elapsedDays`, không phải `d`
+  - `elapsed_days`, không phải `d`
 - Class danh từ, hàm động từ
-  - `OrderProcessor`, `CalculateTotal()`
+  - `OrderProcessor`, `calculate_total()`
 - Bool dạng câu hỏi
-  - `isActive`, `hasPermission`
+  - `is_active`, `has_permission`
 - Không magic number
-  - `OrderStatus.Shipped`, không phải `3`
+  - `OrderStatus.SHIPPED`, không phải `3`
 
 ## Hàm
 - Nhỏ, làm một việc
@@ -26,17 +26,17 @@
 - Giải thích tại sao
   - Code đã nói cái gì và thế nào
 - Không lặp lại code
-  - Tránh `i++; // tăng i`
+  - Tránh `i += 1  # tăng i`
 - Không để code comment-out
   - Xóa đi, Git đã lưu lịch sử
 
 ## Xử lý lỗi
 - Exception thay mã lỗi
-  - `throw`, không `return -1`
-- Không trả null
+  - `raise`, không `return -1`
+- Không trả None
   - Trả danh sách rỗng hoặc Null Object
 - Không nuốt lỗi
-  - Tránh `catch {}` rỗng
+  - Tránh `except: pass`
 - Guard clause
   - Kiểm tra sai đầu hàm, thoát sớm, đỡ lồng `if`
 
@@ -58,7 +58,7 @@
 - Magic Number
   - Số không rõ nghĩa → Named Constant
 - Switch theo loại
-  - `switch (type)` lặp nhiều nơi → Polymorphism
+  - `if`/`match` theo loại lặp nhiều nơi → Polymorphism
 - Feature Envy
   - Hàm dùng dữ liệu class khác là chính → Move Method
 
@@ -74,4 +74,4 @@
   - Self-validating: tự báo pass/fail
   - Timely: viết cùng hoặc trước code chính
 - Tên test mô tả tình huống
-  - `Hàm_TìnhHuống_KếtQuả`
+  - `test_hàm_tình_huống_kết_quả`
