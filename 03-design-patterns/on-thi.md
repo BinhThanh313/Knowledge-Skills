@@ -253,7 +253,7 @@ class Singleton:
 2. Ai gọi `Singleton()` thì `__new__` chạy. Chưa có thì tạo một cái và cất vào `_instance`.
 3. Có rồi thì trả lại đúng cái đó, không tạo thêm.
 
-Bản ngắn này đủ để viết ra giấy. Khi nhiều luồng chạy cùng lúc thì cần thêm `threading.Lock`, xem [ví dụ đầy đủ](singleton/1-example/README.md).
+Bản ngắn này đủ để viết ra giấy. Khi nhiều luồng chạy cùng lúc thì cần thêm `threading.Lock`, xem [ví dụ đầy đủ](design_patterns/singleton/example/README.md).
 
 **Bài kiểm tra (unit test):**
 

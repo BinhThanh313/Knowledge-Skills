@@ -7,5 +7,6 @@ Thumbs.db
 
 # Python
 __pycache__/
+*.egg-info/
 .pytest_cache/
 .venv/

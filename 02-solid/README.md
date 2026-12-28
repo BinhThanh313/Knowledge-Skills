@@ -134,13 +134,13 @@ Dễ nhầm: DIP là nguyên lý, DI là kỹ thuật, IoC Container là công c
 
 | Nguyên lý | Pattern | Vì sao |
 | --- | --- | --- |
-| SRP | [Decorator](../03-design-patterns/decorator/) | Mỗi lớp bọc chỉ thêm một việc |
-| OCP | [Strategy](../03-design-patterns/strategy/), [Factory Method](../03-design-patterns/factory-method/) | Thêm class mới, không sửa code đang chạy |
-| LSP | [Template Method](../03-design-patterns/template-method/) | Lớp con nào cũng phải chạy đúng trong khung của lớp cha |
-| ISP | [Adapter](../03-design-patterns/adapter/) | Client chỉ thấy interface nhỏ mà nó cần |
-| DIP | [Strategy](../03-design-patterns/strategy/), [Observer](../03-design-patterns/observer/) | Bên dùng chỉ biết interface hoặc event, không biết class cụ thể |
+| SRP | [Decorator](../03-design-patterns/design_patterns/decorator/) | Mỗi lớp bọc chỉ thêm một việc |
+| OCP | [Strategy](../03-design-patterns/design_patterns/strategy/), [Factory Method](../03-design-patterns/design_patterns/factory_method/) | Thêm class mới, không sửa code đang chạy |
+| LSP | [Template Method](../03-design-patterns/design_patterns/template_method/) | Lớp con nào cũng phải chạy đúng trong khung của lớp cha |
+| ISP | [Adapter](../03-design-patterns/design_patterns/adapter/) | Client chỉ thấy interface nhỏ mà nó cần |
+| DIP | [Strategy](../03-design-patterns/design_patterns/strategy/), [Observer](../03-design-patterns/design_patterns/observer/) | Bên dùng chỉ biết interface hoặc event, không biết class cụ thể |
 
-Ngược lại, [Singleton](../03-design-patterns/singleton/) tự viết dễ vi phạm DIP: code gọi thẳng `AppConfig()` nên khó thay bằng bản giả khi test.
+Ngược lại, [Singleton](../03-design-patterns/design_patterns/singleton/) tự viết dễ vi phạm DIP: code gọi thẳng `AppConfig()` nên khó thay bằng bản giả khi test.
 
 ## Câu hỏi hay ra
 1. Trình bày 5 nguyên lý SOLID kèm ví dụ.
