@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 220" width="940" height="220" role="img" aria-label="Lật thẻ ôn tập theo thứ tự">
+<title>Lật thẻ ôn tập theo thứ tự</title>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#547588"/></marker></defs>
+<rect width="940" height="220" rx="16" fill="#f4f7fb"/>
+<g font-family="Arial, sans-serif" text-anchor="middle">
+<rect x="25.0" y="60.0" width="258" height="100" rx="13" fill="#143952"/>
+<text x="154" y="106" font-weight="bold" font-size="20" fill="#ffffff">Thứ tự thêm</text>
+<text x="154" y="131" font-size="16" fill="#d3e7f5">A, B, C</text>
+<rect x="341.0" y="60.0" width="258" height="100" rx="13" fill="#e2eefc"/>
+<text x="470" y="106" font-weight="bold" font-size="20" fill="#143952">NewestFirst()</text>
+<text x="470" y="131" font-size="16" fill="#2d5881">Duyệt từ cuối về đầu</text>
+<rect x="657.0" y="60.0" width="258" height="100" rx="13" fill="#cff3e8"/>
+<text x="786" y="106" font-weight="bold" font-size="20" fill="#075445">Thứ tự ôn</text>
+<text x="786" y="131" font-size="16" fill="#216455">C, B, A</text>
+<path d="M283 110H331" stroke="#547588" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+<path d="M599 110H647" stroke="#547588" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+</g>
+</svg>

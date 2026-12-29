@@ -1,54 +1,58 @@
-# Design Patterns
+# Học 10 Design Pattern bằng C#
 
-**Design pattern**: giải pháp đã kiểm chứng cho vấn đề thiết kế lặp lại (không phải code copy). Nhóm Gang of Four (1994) chia 23 pattern thành 3 loại: Creational (khởi tạo), Structural (cấu trúc), Behavioral (hành vi).
+**Bắt đầu với [bài 01 · Strategy](DesignPatterns/01-Strategy/README.md).** Một đơn hàng nặng 2 kg. Cùng một nơi thanh toán, giao thường hết 20.000 đ, giao nhanh hết 30.000 đ. Bạn sẽ thay đổi quy tắc tính phí mà vẫn giữ nguyên lớp thanh toán.
 
-```text
-03-design-patterns/
-├── design_patterns/       # package Python, mỗi pattern một thư mục
-│   └── strategy/
-│       ├── example/       # ví dụ thực tế bằng hình ảnh, code sample, cách dùng unit test
-│       ├── stdlib/        # ví dụ có sẵn trong Python
-│       └── exercise/      # bài tập nâng cao: đề bài, lời giải, unit test
-├── frameworks/            # thử pattern với framework thật (FastAPI...)
-├── tests/                 # unit test, chia thư mục giống design_patterns
-└── pyproject.toml         # phiên bản Python, thư viện cần cài, cấu hình pytest
+![Hai cách tính phí giao hàng](DesignPatterns/01-Strategy/diagram.svg)
+
+## Chạy bài đầu tiên
+
+1. Cài [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). Giải nén toàn bộ thư mục. Lần chạy test đầu tiên cần mạng để tải xUnit và các gói kiểm thử từ NuGet.
+2. Mở thư mục chứa `DesignPatterns.sln` trong trình soạn thảo. Nếu dùng Visual Studio hỗ trợ .NET 10, mở trực tiếp solution và đặt `DesignPatterns` làm Startup Project. Chọn Run rồi nhập số bài. Để chạy test, mở Test Explorer.
+3. Mở cửa sổ lệnh trong thư mục chứa `DesignPatterns.sln`. Chạy hai lệnh sau.
+
+```sh
+dotnet run --project DesignPatterns -- 1
+dotnet test --filter "FullyQualifiedName~.Strategy."
 ```
 
-Học xong pattern thì thử đưa vào framework: [frameworks/](frameworks/).
+Dòng đầu chạy **ví dụ thực tế** và **ví dụ .NET**. Dòng thứ hai kiểm tra ví dụ và bài tập của Strategy. Chạy `dotnet run --project DesignPatterns` để mở menu hoặc `dotnet test` để kiểm tra cả 10 bài.
 
-Sơ đồ tư duy ở [mindmap/](mindmap/) ([bản chữ](mindmap/mindmap.md), [ảnh](<mindmap/design patterns.png>)).
+## Chọn bài
 
-Mới học hoặc cần ôn nhanh: [on-thi.md](on-thi.md) (dịch từng từ, code ngắn, bài tập có lời giải).
+| Bài | Hướng dẫn và hình | Tình huống | Unit test |
+| --- | --- | --- | --- |
+| 01 | [Strategy](DesignPatterns/01-Strategy/README.md) | Tính phí giao hàng | [Ví dụ](DesignPatterns.Tests/01-Strategy/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/01-Strategy/ExerciseTests.cs) |
+| 02 | [Adapter](DesignPatterns/02-Adapter/README.md) | Đọc nhiệt độ từ cảm biến cũ | [Ví dụ](DesignPatterns.Tests/02-Adapter/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/02-Adapter/ExerciseTests.cs) |
+| 03 | [Decorator](DesignPatterns/03-Decorator/README.md) | Thêm tùy chọn cho cà phê | [Ví dụ](DesignPatterns.Tests/03-Decorator/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/03-Decorator/ExerciseTests.cs) |
+| 04 | [Builder](DesignPatterns/04-Builder/README.md) | Soạn một đề kiểm tra | [Ví dụ](DesignPatterns.Tests/04-Builder/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/04-Builder/ExerciseTests.cs) |
+| 05 | [Factory Method](DesignPatterns/05-FactoryMethod/README.md) | Chọn kênh gửi thông báo | [Ví dụ](DesignPatterns.Tests/05-FactoryMethod/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/05-FactoryMethod/ExerciseTests.cs) |
+| 06 | [Observer](DesignPatterns/06-Observer/README.md) | Báo khi có bài học mới | [Ví dụ](DesignPatterns.Tests/06-Observer/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/06-Observer/ExerciseTests.cs) |
+| 07 | [Command](DesignPatterns/07-Command/README.md) | Đổi tên và hoàn tác | [Ví dụ](DesignPatterns.Tests/07-Command/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/07-Command/ExerciseTests.cs) |
+| 08 | [Composite](DesignPatterns/08-Composite/README.md) | Tính thời lượng khóa học | [Ví dụ](DesignPatterns.Tests/08-Composite/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/08-Composite/ExerciseTests.cs) |
+| 09 | [Iterator](DesignPatterns/09-Iterator/README.md) | Lật thẻ ôn tập theo thứ tự | [Ví dụ](DesignPatterns.Tests/09-Iterator/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/09-Iterator/ExerciseTests.cs) |
+| 10 | [Template Method](DesignPatterns/10-TemplateMethod/README.md) | Chấm bài theo quy trình chung | [Ví dụ](DesignPatterns.Tests/10-TemplateMethod/ExampleTests.cs) · [Bài tập](DesignPatterns.Tests/10-TemplateMethod/ExerciseTests.cs) |
 
-Cần Python 3.12 trở lên. Từ thư mục này, cài đặt: `python -m pip install -e ".[dev]"`. Chạy toàn bộ test: `python -m pytest`. Chạy riêng một pattern: `python -m pytest tests/strategy`.
+## Đọc một bài theo thứ tự nào?
 
-Import từ bất kỳ đâu trong dự án: `from design_patterns.strategy.example.shipping import Checkout`.
+| Bước | Tệp cần mở | Việc cần làm |
+| --- | --- | --- |
+| 1 | `README.md` và `diagram.svg` | Đọc tình huống, nhìn sơ đồ, đoán kết quả trước khi chạy. |
+| 2 | `Example.cs` và `ExampleTests.cs` | Bắt đầu từ `Example.Run()`. Theo lời gọi hàm đến chỗ quyết định kết quả. |
+| 3 | `InDotNet.cs` | Đối chiếu với một API .NET. Các ví dụ chỉ ra điểm tương đồng về thiết kế. |
+| 4 | `ExerciseTests.cs` | Đọc đầu vào và kết quả mong đợi. Tự viết lời giải trước khi xem mẫu. |
+| 5 | `Exercise.cs` | Đối chiếu với lời giải, chạy lại test rồi tự thêm một trường hợp. |
 
-Quy ước trong code: interface viết bằng `ABC` + `@abstractmethod`, object chỉ chứa dữ liệu viết bằng `@dataclass(frozen=True)`, tên bắt đầu bằng `_` là phần nội bộ.
+**Cách đọc test.** `[Fact]` đánh dấu một ca kiểm thử. Với `[Theory]`, mỗi dòng `[InlineData(...)]` là một bộ dữ liệu. Đọc theo ba bước **Arrange** (chuẩn bị), **Act** (gọi hàm), **Assert** (kiểm tra). Trong `Assert.Equal(20_000, fee)`, số đầu là kết quả mong đợi và `fee` là giá trị thực tế.
 
-## Danh sách pattern
+**Thử một lần để hiểu test.** Mở [Example.cs của Strategy](DesignPatterns/01-Strategy/Example.cs), đổi giá giao thường từ `10_000` thành `9_000`. Chạy lại test Strategy. Bạn sẽ thấy đơn 2 kg còn 18.000 đ, trong khi test yêu cầu 20.000 đ. Hoàn tác thay đổi rồi chạy lại.
 
-| Nhóm | Pattern | Ý định | Đời thực | Trong Python |
-| --- | --- | --- | --- | --- |
-| Behavioral | [Strategy](design_patterns/strategy/) | Đóng gói thuật toán để đổi lúc chạy | Google Maps chọn ô tô/xe máy | `sorted(key=...)`, `json.dumps(default=...)` |
-| Behavioral | [Observer](design_patterns/observer/) | Đổi trạng thái tự báo cho nhiều object | Đăng ký kênh YouTube | `logging.Handler`, `Future.add_done_callback` |
-| Behavioral | [Chain of Responsibility](design_patterns/chain_of_responsibility/) | Chuyển request qua chuỗi handler | Tổng đài chuyển cấp | Middleware của Django, FastAPI |
-| Behavioral | [Template Method](design_patterns/template_method/) | Lớp cha giữ khung, lớp con điền bước | Công thức pha đồ uống | `threading.Thread`, `json.JSONEncoder` |
-| Creational | [Factory Method](design_patterns/factory_method/) | Giao việc tạo object cho lớp con/hàm riêng | Gọi món theo tên | `__iter__`, `Logger.makeRecord` |
-| Creational | [Builder](design_patterns/builder/) | Tạo object phức tạp từng bước | Gọi bánh mì chọn từng lớp | `ArgumentParser`, `EmailMessage` |
-| Creational | [Singleton](design_patterns/singleton/) | Đảm bảo một class chỉ có một instance | Một quốc gia một chính phủ | Module, `functools.cache` |
-| Structural | [Adapter](design_patterns/adapter/) | Đổi interface này sang interface client cần | Cục chuyển ổ cắm | `io.TextIOWrapper`, `cmp_to_key` |
-| Structural | [Decorator](design_patterns/decorator/) | Bọc object để thêm hành vi | Cà phê thêm sữa, kem | `GzipFile`, `BufferedWriter` |
-| Structural | [Facade](design_patterns/facade/) | Interface đơn giản cho hệ thống con | Nút "Xem phim" trên remote | `requests.get`, `Path.read_text` |
+**Tự làm bài tập.** Bản mẫu đã có lời giải và các test đều chạy được. Muốn tự luyện từ đầu, hãy làm trên một bản sao. Đọc đề và test, giữ khai báo hàm rồi tạm thay phần thân hàm cần luyện bằng `throw new NotImplementedException();`. Chạy test để thấy phần còn thiếu, sau đó tự hoàn thành hàm.
 
-## Cặp dễ nhầm
+## Cách tổ chức để dễ tìm
 
-| Cặp | Khác nhau |
-| --- | --- |
-| Strategy vs Template Method | Strategy dùng composition (đổi lúc chạy); Template Method dùng kế thừa (cố định khi viết class) |
-| Decorator vs Adapter | Decorator giữ nguyên interface, thêm hành vi; Adapter đổi interface |
-| Adapter vs Facade | Adapter làm khớp một class; Facade đơn giản hóa cả hệ thống con |
-| Decorator vs Chain of Responsibility | Decorator chạy hết các lớp bọc; Chain có thể dừng chuỗi |
-| Factory Method vs Builder | Factory tạo một bước (chọn loại); Builder tạo một object nhiều bước |
+Solution là nơi mở chung hai project. Project `DesignPatterns` chứa các bài học và chương trình chạy thử. Project `DesignPatterns.Tests` tham chiếu đến `DesignPatterns` để kiểm tra hành vi. Code của bài học không cần biết về xUnit.
 
-Trình bày một pattern: tên + nhóm, vấn đề, ví dụ đời thực, sơ đồ class, code khung, unit test AAA, ví dụ Python, ưu/nhược và khi nào không dùng.
+- Tìm bài bằng cùng tên thư mục ở cả hai project, chẳng hạn `01-Strategy`. Số chỉ thứ tự học. Trong code, tên namespace chỉ dùng tên pattern.
+- `Program.cs` nhận số bài rồi gọi hai hàm `Run()`. Logic từng bài nằm trong thư mục của bài đó.
+- Ví dụ ngắn có thể giữ các lớp liên quan trong một tệp để đọc liền mạch. Khi một lớp dài hoặc được dùng ở nhiều nơi, tách nó thành tệp riêng ngay trong bài đó.
+- Muốn thêm bài 11, sao chép hai thư mục của một bài, đổi tên thư mục và namespace, viết lại ví dụ cùng test, bổ sung một lựa chọn trong `Program.cs` rồi cập nhật bảng mục lục.

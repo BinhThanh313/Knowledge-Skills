@@ -10,11 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-dotnet@v4
         with:
-          python-version: "3.12"
-      - run: python -m pip install -e "./03-design-patterns[dev,fastapi]"
-      - run: python -m pytest 03-design-patterns
+          dotnet-version: "10.0.x"
+      - run: dotnet test ./03-design-patterns/DesignPatterns.sln
 
   links:
     runs-on: ubuntu-latest

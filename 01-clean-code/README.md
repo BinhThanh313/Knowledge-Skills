@@ -1,8 +1,6 @@
 # Clean Code
 
-**Clean Code**: code dễ đọc, dễ hiểu, dễ sửa. Code được đọc nhiều hơn viết (khoảng 10:1), code bẩn tạo nợ kỹ thuật (technical debt) và dễ sinh bug.
-
-Boy Scout Rule: sửa chỗ nào thì để nó sạch hơn lúc đầu.
+**Clean Code**: code dễ đọc, dễ hiểu, dễ sửa. Code được đọc nhiều hơn viết, code bẩn tạo nợ kỹ thuật và dễ sinh bug.
 
 ## Đặt tên
 - Thể hiện ý định (`elapsed_days`, không phải `d`), tránh viết tắt (`customer_address`, không phải `cust_addr`), không dùng magic number (`OrderStatus.SHIPPED`, không phải `3`).
@@ -13,7 +11,6 @@ Boy Scout Rule: sửa chỗ nào thì để nó sạch hơn lúc đầu.
 # Trước
 def get(l):
     return [x for x in l if x[0] == 4]
-
 
 # Sau
 def get_flagged_cells(board: list[Cell]) -> list[Cell]:
@@ -59,7 +56,6 @@ try:
     return self._repo.find(order_id)
 except Exception:
     return None
-
 # Sau
 if order_id <= 0:
     raise ValueError("order_id phải lớn hơn 0")
@@ -102,17 +98,3 @@ def test_calculate_salary_part_time_returns_hours_times_rate():
     salary = employee.calculate_salary()                              # Act
     assert salary == 500_000                                          # Assert
 ```
-
-## Câu hỏi hay ra
-1. Clean code là gì, vì sao cần?
-   - Dễ đọc, dễ hiểu, dễ sửa; đọc nhiều hơn viết (10:1), giảm technical debt, dễ làm việc nhóm.
-   - Nêu Boy Scout Rule.
-2. Các nguyên tắc viết hàm?
-   - Nhỏ, một việc, ít tham số, không side effect, không flag argument, Command–Query Separation.
-   - Kèm ví dụ tách `process_order`.
-3. Khi nào nên và không nên viết comment?
-   - Nên giải thích tại sao, cảnh báo, TODO, docstring; tránh lặp code, lỗi thời, comment-out, nhật ký.
-4. Phân biệt DRY, KISS, YAGNI?
-   - Kẻ bảng định nghĩa và ví dụ vi phạm; thêm ý DRY không gộp hai logic khác lý do đổi.
-5. Code smell là gì? Nêu cách refactor.
-   - Phân biệt smell và refactoring; nêu 4–5 smell trong bảng (Long Method, God Class, Magic Number, Switch, Feature Envy).

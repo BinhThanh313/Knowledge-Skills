@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 220" width="940" height="220" role="img" aria-label="Tính phí giao hàng">
+<title>Tính phí giao hàng</title>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#547588"/></marker></defs>
+<rect width="940" height="220" rx="16" fill="#f4f7fb"/>
+<g font-family="Arial, sans-serif" text-anchor="middle">
+<rect x="23.0" y="63.0" width="246" height="94" rx="13" fill="#143952"/>
+<text x="146" y="106" font-weight="bold" font-size="20" fill="#ffffff">Đơn hàng</text>
+<text x="146" y="131" font-size="16" fill="#d3e7f5">Khối lượng 2 kg</text>
+<rect x="339.0" y="63.0" width="246" height="94" rx="13" fill="#e2eefc"/>
+<text x="462" y="106" font-weight="bold" font-size="20" fill="#143952">Checkout</text>
+<text x="462" y="131" font-size="16" fill="#2d5881">Gọi IShipping.Fee(2)</text>
+<rect x="659.0" y="18.0" width="258" height="82" rx="13" fill="#cff3e8"/>
+<text x="788" y="55" font-weight="bold" font-size="20" fill="#075445">Giao thường</text>
+<text x="788" y="80" font-size="16" fill="#216455">2 × 10.000 = 20.000 đ</text>
+<rect x="659.0" y="120.0" width="258" height="82" rx="13" fill="#cff3e8"/>
+<text x="788" y="157" font-weight="bold" font-size="20" fill="#075445">Giao nhanh</text>
+<text x="788" y="182" font-size="16" fill="#216455">2 × 15.000 = 30.000 đ</text>
+<path d="M269 110H330" stroke="#547588" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+<path d="M585 110H620V59H649" stroke="#547588" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+<path d="M585 110H620V161H649" stroke="#547588" stroke-width="2.5" stroke-linejoin="round" fill="none" marker-end="url(#tip)"/>
+</g>
+</svg>
