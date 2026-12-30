@@ -22,7 +22,41 @@ public class PushNotice : SchoolNotice
 
 #region Ngày 1 – Cơ bản
 // Đề bài: Hai quầy bán vé dùng chung quy trình phát hành và in mã vé: một quầy tạo vé xem phim, một quầy tạo vé ca nhạc.
+public interface ITicket
+{
+    string Print(string code);
+}
 
+public class CinemaTicket : ITicket
+{
+    public string Print(string code) => $"Cinema / '{code}'"; 
+}
+
+public class ConcertTicket : ITicket 
+{
+    public string Print(string code) => $"Concert / '{code}'";
+}
+
+public abstract class TicketCounter
+{
+    protected abstract ITicket CreateTicket();
+
+    public string Issue(string code) 
+    {
+        var ticket = CreateTicket();
+        return $"Sale / {ticket.Print(code)}";
+    }
+}
+
+public class CinemaCounter : TicketCounter
+{
+    protected override ITicket CreateTicket() => new CinemaTicket();
+}
+
+public class ConcertCounter : TicketCounter
+{
+    protected override ITicket CreateTicket() => new ConcertTicket();
+}
 #endregion
 
 #region Ngày 2 – Trung bình
