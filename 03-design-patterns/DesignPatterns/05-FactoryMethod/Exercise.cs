@@ -59,6 +59,36 @@ public class ConcertCounter : TicketCounter
 }
 #endregion
 
+#region Ngày 1 – Cơ bản (Bài thêm)
+// Đề bài: Hai chuồng thú dùng chung quy trình gọi tên thú cưng: một chuồng nuôi chó, một chuồng nuôi mèo.
+public interface IPet
+{
+    string Speak(string name);
+}
+public class Dog: IPet
+{
+    public string Speak(string name) => $"Dog: {name}";
+}
+public class Cat: IPet
+{
+    public string Speak(string name) => $"Cat: {name}";
+}
+public abstract class PetHouse
+{
+    protected abstract IPet CreatePet();
+
+    public string Call(string name) => CreatePet().Speak(name);
+}
+public class DogHouse : PetHouse
+{
+    protected override IPet CreatePet() => new Dog();
+}
+public class CatHouse : PetHouse
+{
+    protected override IPet CreatePet() => new Cat();
+}
+#endregion
+
 #region Ngày 2 – Trung bình
 // Đề bài: Hệ thống xuất hóa đơn hỗ trợ PDF, Excel và HTML; mỗi trình xuất tự tạo đối tượng định dạng riêng nhưng dùng chung quy trình gắn tiêu đề và tổng kết.
 

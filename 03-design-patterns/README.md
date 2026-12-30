@@ -2,6 +2,8 @@
 
 **Bắt đầu với [bài 01 · Strategy](DesignPatterns/01-Strategy/README.md).** Một đơn hàng nặng 2 kg. Cùng một nơi thanh toán, giao thường hết 20.000 đ, giao nhanh hết 30.000 đ. Bạn sẽ thay đổi quy tắc tính phí mà vẫn giữ nguyên lớp thanh toán.
 
+> Chưa vững OOP/C#? Đọc [Nền tảng OOP & C#](00-NenTang/README.md) trước.
+
 ![Hai cách tính phí giao hàng](DesignPatterns/01-Strategy/diagram.svg)
 
 ## Chạy bài đầu tiên
