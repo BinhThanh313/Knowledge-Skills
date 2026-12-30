@@ -1,6 +1,6 @@
 namespace DesignPatterns.Iterator;
 
-public class Deck
+public class CardList
 {
     private readonly List<string> cards = new();
 
@@ -17,11 +17,11 @@ public static class Example
 {
     public static string Run()
     {
-        var deck = new Deck();
-        deck.Add("A");
-        deck.Add("B");
-        deck.Add("C");
+        var cards = new CardList();
+        cards.Add("A");
+        cards.Add("B");
+        cards.Add("C");
 
-        return string.Join(" → ", deck.NewestFirst());
+        return string.Join(" → ", cards.NewestFirst());
     }
 }

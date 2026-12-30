@@ -25,8 +25,8 @@ public static class InDotNet
 {
     public static string Run()
     {
-        var command = new PrintCommand();
-        command.Execute("bài 7");
-        return command.Output;
+        var print = new PrintCommand();
+        print.Execute("bài 7");
+        return print.Output;
     }
 }

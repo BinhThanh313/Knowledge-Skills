@@ -7,16 +7,16 @@ public class ExampleTests
     [Fact]
     public void Milk_Adds5000()
     {
-        var latte = new WithMilk(new Coffee());
+        var coffeeWithMilk = new WithMilk(new Coffee());
 
-        Assert.Equal(25_000, latte.Price());
+        Assert.Equal(25_000, coffeeWithMilk.Price());
     }
 
     [Fact]
-    public void DoubleMilk_ChargesTwice()
+    public void TwoMilkServings_Add10000()
     {
-        var drink = new WithMilk(new WithMilk(new Coffee()));
+        var doubleMilk = new WithMilk(new WithMilk(new Coffee()));
 
-        Assert.Equal(30_000, drink.Price());
+        Assert.Equal(30_000, doubleMilk.Price());
     }
 }

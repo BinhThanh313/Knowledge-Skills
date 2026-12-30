@@ -13,13 +13,13 @@ public class ExampleTests
     }
 
     [Fact]
-    public void Build_SnapshotsQuestions()
+    public void Build_KeepsOldQuizUnchanged()
     {
         var builder = new QuizBuilder("Toán").AddQuestion("1+1?");
-        Quiz first = builder.Build();
+        Quiz firstQuiz = builder.Build();
 
         builder.AddQuestion("2+2?");
 
-        Assert.Single(first.Questions);
+        Assert.Single(firstQuiz.Questions);
     }
 }

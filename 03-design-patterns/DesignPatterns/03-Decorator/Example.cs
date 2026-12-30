@@ -27,7 +27,7 @@ public static class Example
     public static string Run()
     {
         var coffee = new Coffee();
-        var latte = new WithMilk(coffee);
-        return $"Cà phê {coffee.Price()} đ | Thêm sữa {latte.Price()} đ";
+        var coffeeWithMilk = new WithMilk(coffee);
+        return $"Cà phê {coffee.Price()} đ | Thêm sữa {coffeeWithMilk.Price()} đ";
     }
 }

@@ -1,10 +1,29 @@
 namespace DesignPatterns.Strategy;
 
-public class CappedShipping : IShipping
+#region Lời giải tham khảo
+
+public class DeliveryWithPriceLimit : IDelivery
 {
-    public int Fee(int kilograms)
+    public int GetPrice(int kg)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(kilograms);
-        return (int)Math.Min(kilograms * 12_000L, 40_000);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(kg);
+        return (int)Math.Min(kg * 12_000L, 40_000);
     }
 }
+
+#endregion
+
+#region Ngày 1 – Cơ bản
+// Đề bài: Tính cước taxi theo quãng đường áp dụng đơn giá ban ngày hoặc ban đêm.
+
+#endregion
+
+#region Ngày 2 – Trung bình
+// Đề bài: Hệ thống thanh toán cho phép chọn ví điện tử, thẻ ngân hàng hoặc chuyển khoản; mỗi phương thức có mức phí giao dịch và hạn mức tối thiểu riêng.
+
+#endregion
+
+#region Ngày 3 – Nâng cao
+// Đề bài: Hệ thống xếp hạng kết quả tìm kiếm sản phẩm cho phép đổi linh hoạt tiêu chí: giá thấp nhất, bán chạy nhất, hoặc điểm đánh giá có trọng số (kết hợp số sao và số lượt mua).
+
+#endregion

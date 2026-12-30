@@ -1,6 +1,6 @@
 namespace DesignPatterns.Adapter;
 
-public interface IThermometer
+public interface ITemperatureReader
 {
     double ReadCelsius();
 }
@@ -17,11 +17,11 @@ public class OldSensor
     public double ReadFahrenheit() => fahrenheit;
 }
 
-public class SensorAdapter : IThermometer
+public class FahrenheitToCelsius : ITemperatureReader
 {
     private readonly OldSensor sensor;
 
-    public SensorAdapter(OldSensor sensor)
+    public FahrenheitToCelsius(OldSensor sensor)
     {
         this.sensor = sensor;
     }
@@ -36,7 +36,7 @@ public static class Example
 {
     public static string Run()
     {
-        IThermometer thermometer = new SensorAdapter(new OldSensor(77));
-        return $"77 °F → {thermometer.ReadCelsius()} °C";
+        ITemperatureReader reader = new FahrenheitToCelsius(new OldSensor(77));
+        return $"77 °F → {reader.ReadCelsius()} °C";
     }
 }

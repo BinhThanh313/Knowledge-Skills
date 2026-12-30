@@ -5,7 +5,7 @@ namespace DesignPatterns.Tests.Command;
 public class ExerciseTests
 {
     [Fact]
-    public void Undo_UsesReverseOrder()
+    public void Undo_LastChangeFirst()
     {
         var lesson = new Lesson("A");
         var history = new CommandHistory();
@@ -21,7 +21,7 @@ public class ExerciseTests
     }
 
     [Fact]
-    public void EmptyHistory_HasNothingToUndo()
+    public void NoChanges_NothingToUndo()
     {
         var history = new CommandHistory();
 

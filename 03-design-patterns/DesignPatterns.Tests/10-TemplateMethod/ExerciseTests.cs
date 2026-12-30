@@ -10,10 +10,10 @@ public class ExerciseTests
     [InlineData("12", "13", 0)]
     [InlineData("abc", "abc", 0)]
     [InlineData("", "0", 0)]
-    public void NumberGrader_OnlyAcceptsEqualIntegers(string answer, string expected, int score)
+    public void Numbers_MustBeWholeAndEqual(string answer, string rightAnswer, int expectedScore)
     {
-        Grader grader = new NumberGrader();
+        AnswerChecker checker = new NumberChecker();
 
-        Assert.Equal(score, grader.Grade(answer, expected));
+        Assert.Equal(expectedScore, checker.GetScore(answer, rightAnswer));
     }
 }

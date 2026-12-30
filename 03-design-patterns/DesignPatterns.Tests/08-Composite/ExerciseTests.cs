@@ -5,7 +5,7 @@ namespace DesignPatterns.Tests.Composite;
 public class ExerciseTests
 {
     [Fact]
-    public void Practice_ContributesAllRounds()
+    public void Practice_AddsTimeForAllRounds()
     {
         var chapter = new Section();
         chapter.Add(new Video(5));
@@ -18,8 +18,8 @@ public class ExerciseTests
     [InlineData(0, 5)]
     [InlineData(2, 0)]
     [InlineData(-1, 4)]
-    public void Practice_RejectsInvalidInputs(int rounds, int minutes)
+    public void Practice_NeedsPositiveRoundsAndMinutes(int rounds, int minutesPerRound)
     {
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Practice(rounds, minutes));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Practice(rounds, minutesPerRound));
     }
 }

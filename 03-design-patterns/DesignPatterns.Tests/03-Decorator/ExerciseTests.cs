@@ -5,22 +5,22 @@ namespace DesignPatterns.Tests.Decorator;
 public class ExerciseTests
 {
     [Fact]
-    public void IceCream_DoesNotChangeOriginal()
+    public void IceCream_KeepsBasePrice()
     {
         var coffee = new Coffee();
-        var special = new WithIceCream(coffee);
+        var coffeeWithIceCream = new WithIceCream(coffee);
 
-        Assert.Equal(28_000, special.Price());
+        Assert.Equal(28_000, coffeeWithIceCream.Price());
         Assert.Equal(20_000, coffee.Price());
     }
 
     [Fact]
-    public void Toppings_CanBeAddedInEitherOrder()
+    public void MilkAndIceCream_OrderDoesNotChangePrice()
     {
-        var first = new WithMilk(new WithIceCream(new Coffee()));
-        var second = new WithIceCream(new WithMilk(new Coffee()));
+        var milkFirst = new WithMilk(new WithIceCream(new Coffee()));
+        var iceCreamFirst = new WithIceCream(new WithMilk(new Coffee()));
 
-        Assert.Equal(33_000, first.Price());
-        Assert.Equal(first.Price(), second.Price());
+        Assert.Equal(33_000, milkFirst.Price());
+        Assert.Equal(milkFirst.Price(), iceCreamFirst.Price());
     }
 }

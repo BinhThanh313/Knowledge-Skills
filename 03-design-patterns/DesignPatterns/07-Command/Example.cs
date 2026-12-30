@@ -20,7 +20,7 @@ public class RenameCommand : IEdit
 {
     private readonly Lesson lesson;
     private readonly string newTitle;
-    private string? previousTitle;
+    private string? oldTitle;
 
     public RenameCommand(Lesson lesson, string newTitle)
     {
@@ -30,17 +30,17 @@ public class RenameCommand : IEdit
 
     public void Execute()
     {
-        previousTitle = lesson.Title;
+        oldTitle = lesson.Title;
         lesson.Title = newTitle;
     }
 
     public void Undo()
     {
-        if (previousTitle is null)
+        if (oldTitle is null)
             throw new InvalidOperationException("Chưa đổi tên.");
 
-        lesson.Title = previousTitle;
-        previousTitle = null;
+        lesson.Title = oldTitle;
+        oldTitle = null;
     }
 }
 
@@ -49,10 +49,10 @@ public static class Example
     public static string Run()
     {
         var lesson = new Lesson("A");
-        var command = new RenameCommand(lesson, "B");
-        command.Execute();
-        string afterRename = lesson.Title;
-        command.Undo();
-        return $"Sau đổi tên {afterRename} | Sau hoàn tác {lesson.Title}";
+        var edit = new RenameCommand(lesson, "B");
+        edit.Execute();
+        string titleAfterChange = lesson.Title;
+        edit.Undo();
+        return $"Sau đổi tên {titleAfterChange} | Sau hoàn tác {lesson.Title}";
     }
 }

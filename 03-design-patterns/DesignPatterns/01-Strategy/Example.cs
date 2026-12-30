@@ -1,34 +1,34 @@
 namespace DesignPatterns.Strategy;
 
-public interface IShipping
+public interface IDelivery
 {
-    int Fee(int kilograms);
+    int GetPrice(int kg);
 }
 
-public class StandardShipping : IShipping
+public class NormalDelivery : IDelivery
 {
-    public int Fee(int kilograms)
+    public int GetPrice(int kg)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(kilograms);
-        return kilograms * 10_000;
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(kg);
+        return kg * 10_000;
     }
 }
 
-public class ExpressShipping : IShipping
+public class FastDelivery : IDelivery
 {
-    public int Fee(int kilograms)
+    public int GetPrice(int kg)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(kilograms);
-        return kilograms * 15_000;
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(kg);
+        return kg * 15_000;
     }
 }
 
-public class Checkout
+public class Order
 {
-    // Người gọi chọn cách giao. Checkout chỉ dùng quy tắc đã chọn.
-    public int ShippingFee(int kilograms, IShipping shipping)
+    // Đơn hàng dùng cách giao mà khách đã chọn.
+    public int GetDeliveryPrice(int kg, IDelivery delivery)
     {
-        return shipping.Fee(kilograms);
+        return delivery.GetPrice(kg);
     }
 }
 
@@ -36,9 +36,9 @@ public static class Example
 {
     public static string Run()
     {
-        var checkout = new Checkout();
-        int standard = checkout.ShippingFee(2, new StandardShipping());
-        int express = checkout.ShippingFee(2, new ExpressShipping());
-        return $"Đơn 2 kg • Thường {standard} đ | Nhanh {express} đ";
+        var order = new Order();
+        int normalPrice = order.GetDeliveryPrice(2, new NormalDelivery());
+        int fastPrice = order.GetDeliveryPrice(2, new FastDelivery());
+        return $"Đơn 2 kg • Thường {normalPrice} đ | Nhanh {fastPrice} đ";
     }
 }

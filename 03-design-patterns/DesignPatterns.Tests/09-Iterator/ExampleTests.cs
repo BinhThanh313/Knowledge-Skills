@@ -5,19 +5,19 @@ namespace DesignPatterns.Tests.Iterator;
 public class ExampleTests
 {
     [Fact]
-    public void NewestFirst_YieldsLastAddedCardFirst()
+    public void LastCardAdded_ComesFirst()
     {
-        var deck = new Deck();
-        deck.Add("A");
-        deck.Add("B");
-        deck.Add("C");
+        var cards = new CardList();
+        cards.Add("A");
+        cards.Add("B");
+        cards.Add("C");
 
-        Assert.Equal(new[] { "C", "B", "A" }, deck.NewestFirst());
+        Assert.Equal(new[] { "C", "B", "A" }, cards.NewestFirst());
     }
 
     [Fact]
-    public void EmptyDeck_YieldsNothing()
+    public void EmptyList_NoCards()
     {
-        Assert.Empty(new Deck().NewestFirst());
+        Assert.Empty(new CardList().NewestFirst());
     }
 }

@@ -1,11 +1,11 @@
 namespace DesignPatterns.Composite;
 
-public interface IContent
+public interface ICourseItem
 {
     int Minutes();
 }
 
-public class Video : IContent
+public class Video : ICourseItem
 {
     private readonly int minutes;
 
@@ -18,19 +18,19 @@ public class Video : IContent
     public int Minutes() => minutes;
 }
 
-public class Section : IContent
+public class Section : ICourseItem
 {
-    private readonly List<IContent> items = new();
+    private readonly List<ICourseItem> items = new();
 
-    public void Add(IContent item) => items.Add(item);
+    public void Add(ICourseItem item) => items.Add(item);
 
     public int Minutes()
     {
-        int total = 0;
-        foreach (IContent item in items)
-            total += item.Minutes();
+        int totalMinutes = 0;
+        foreach (ICourseItem item in items)
+            totalMinutes += item.Minutes();
 
-        return total;
+        return totalMinutes;
     }
 }
 

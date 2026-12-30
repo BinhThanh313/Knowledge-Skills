@@ -26,10 +26,10 @@ public static class InDotNet
     public static string Run()
     {
         var progress = new LessonProgress();
-        int notifications = 0;
-        progress.PropertyChanged += (sender, args) => notifications++;
+        int updateCount = 0;
+        progress.PropertyChanged += (sender, args) => updateCount++;
         progress.Percent = 80;
         progress.Percent = 80;
-        return $"Tiến độ {progress.Percent}% | Số lần báo thay đổi {notifications}";
+        return $"Tiến độ {progress.Percent}% | Số lần báo thay đổi {updateCount}";
     }
 }

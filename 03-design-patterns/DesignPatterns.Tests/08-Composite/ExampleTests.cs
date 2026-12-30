@@ -11,7 +11,7 @@ public class ExampleTests
     }
 
     [Fact]
-    public void Course_IncludesNestedSections()
+    public void Course_AddsTimeFromChapters()
     {
         var chapter = new Section();
         chapter.Add(new Video(10));

@@ -28,10 +28,10 @@ public static class Example
 {
     public static string Run()
     {
-        Quiz quiz = new QuizBuilder("Địa lý")
+        Quiz geographyQuiz = new QuizBuilder("Địa lý")
             .AddQuestion("Thủ đô của Việt Nam là gì?")
             .AddQuestion("Việt Nam thuộc châu lục nào?")
             .Build();
-        return $"{quiz.Title} • {quiz.Questions.Count} câu hỏi";
+        return $"{geographyQuiz.Title} • {geographyQuiz.Questions.Count} câu hỏi";
     }
 }

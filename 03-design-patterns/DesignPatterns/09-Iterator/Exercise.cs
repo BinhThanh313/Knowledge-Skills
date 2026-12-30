@@ -1,21 +1,40 @@
 namespace DesignPatterns.Iterator;
 
+#region Lời giải tham khảo
+
 public static class Review
 {
-    public static IEnumerable<string> UniqueNewestFirst(Deck deck, int limit)
+    public static IEnumerable<string> GetCardsWithoutRepeats(CardList cards, int limit)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(limit);
         if (limit == 0)
             yield break;
 
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (string card in deck.NewestFirst())
+        var seenCards = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (string card in cards.NewestFirst())
         {
-            if (seen.Add(card))
+            if (seenCards.Add(card))
                 yield return card;
 
-            if (seen.Count == limit)
+            if (seenCards.Count == limit)
                 yield break;
         }
     }
 }
+
+#endregion
+
+#region Ngày 1 – Cơ bản
+// Đề bài: Xây dựng hàng đợi số thứ tự tại phòng khám cho phép duyệt lần lượt từng bệnh nhân theo thứ tự đến.
+
+#endregion
+
+#region Ngày 2 – Trung bình
+// Đề bài: Xây dựng lịch sử giao dịch cho phép duyệt chỉ các giao dịch có số tiền lớn hơn ngưỡng cho trước theo thứ tự mới nhất trước.
+
+#endregion
+
+#region Ngày 3 – Nâng cao
+// Đề bài: Xây dựng bộ duyệt danh sách sản phẩm theo từng trang (N phần tử mỗi lần duyệt) và tự động bỏ qua các sản phẩm đã ngừng kinh doanh.
+
+#endregion

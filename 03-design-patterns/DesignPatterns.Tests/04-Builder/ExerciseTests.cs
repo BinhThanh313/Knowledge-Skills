@@ -5,11 +5,11 @@ namespace DesignPatterns.Tests.Builder;
 public class ExerciseTests
 {
     [Fact]
-    public void Exam_RemovesBlankQuestionsAndTrimsText()
+    public void Exam_SkipsBlankQuestionsAndTrimsSpaces()
     {
         Quiz quiz = new QuizBuilder(" Toán ")
             .AddQuestion(" A ").AddQuestion(" ").AddQuestion("B")
-            .BuildForExam();
+            .BuildExam();
 
         Assert.Equal("Toán", quiz.Title);
         Assert.Equal(new[] { "A", "B" }, quiz.Questions);
@@ -18,10 +18,10 @@ public class ExerciseTests
     [Theory]
     [InlineData(" ", "A", "B")]
     [InlineData("Toán", "A", " ")]
-    public void Exam_RejectsIncompleteDraft(string title, string first, string second)
+    public void Exam_NeedsTitleAndTwoQuestions(string title, string question1, string question2)
     {
-        var draft = new QuizBuilder(title).AddQuestion(first).AddQuestion(second);
+        var builder = new QuizBuilder(title).AddQuestion(question1).AddQuestion(question2);
 
-        Assert.Throws<InvalidOperationException>(() => draft.BuildForExam());
+        Assert.Throws<InvalidOperationException>(() => builder.BuildExam());
     }
 }

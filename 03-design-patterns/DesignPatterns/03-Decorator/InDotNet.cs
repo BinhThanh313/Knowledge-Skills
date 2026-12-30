@@ -7,8 +7,8 @@ public static class InDotNet
         using var storage = new MemoryStream();
         using Stream buffered = new BufferedStream(storage);
         buffered.WriteByte(65);
-        long before = storage.Length;
+        long bytesBefore = storage.Length;
         buffered.Flush();
-        return $"Số byte trong luồng gốc trước và sau Flush() • {before} → {storage.Length}";
+        return $"Số byte trong luồng gốc trước và sau Flush() • {bytesBefore} → {storage.Length}";
     }
 }

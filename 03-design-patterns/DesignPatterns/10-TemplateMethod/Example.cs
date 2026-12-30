@@ -1,23 +1,23 @@
 namespace DesignPatterns.TemplateMethod;
 
-public abstract class Grader
+public abstract class AnswerChecker
 {
-    public int Grade(string answer, string expected)
+    public int GetScore(string answer, string rightAnswer)
     {
         string cleanAnswer = answer.Trim();
-        string cleanExpected = expected.Trim();
-        bool correct = Matches(cleanAnswer, cleanExpected);
+        string cleanRightAnswer = rightAnswer.Trim();
+        bool correct = IsCorrect(cleanAnswer, cleanRightAnswer);
         return correct ? 10 : 0;
     }
 
-    protected abstract bool Matches(string answer, string expected);
+    protected abstract bool IsCorrect(string answer, string rightAnswer);
 }
 
-public class ChoiceGrader : Grader
+public class ChoiceChecker : AnswerChecker
 {
-    protected override bool Matches(string answer, string expected)
+    protected override bool IsCorrect(string answer, string rightAnswer)
     {
-        return answer.Length > 0 && answer.Equals(expected, StringComparison.OrdinalIgnoreCase);
+        return answer.Length > 0 && answer.Equals(rightAnswer, StringComparison.OrdinalIgnoreCase);
     }
 }
 
@@ -25,8 +25,8 @@ public static class Example
 {
     public static string Run()
     {
-        var grader = new ChoiceGrader();
-        int points = grader.Grade("  b  ", "B");
-        return $"Điểm trắc nghiệm {points}/10";
+        var checker = new ChoiceChecker();
+        int score = checker.GetScore("  b  ", "B");
+        return $"Điểm trắc nghiệm {score}/10";
     }
 }

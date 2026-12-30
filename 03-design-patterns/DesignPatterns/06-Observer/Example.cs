@@ -2,11 +2,11 @@ namespace DesignPatterns.Observer;
 
 public class Course
 {
-    public event Action<string>? LessonPublished;
+    public event Action<string>? NewLesson;
 
-    public void Publish(string title)
+    public void PostLesson(string title)
     {
-        LessonPublished?.Invoke(title);
+        NewLesson?.Invoke(title);
     }
 }
 
@@ -16,10 +16,10 @@ public static class Example
     {
         var course = new Course();
         var messages = new List<string>();
-        course.LessonPublished += title => messages.Add($"An nhận {title}");
-        course.LessonPublished += title => messages.Add($"Bình nhận {title}");
+        course.NewLesson += title => messages.Add($"An nhận {title}");
+        course.NewLesson += title => messages.Add($"Bình nhận {title}");
 
-        course.Publish("Strategy");
+        course.PostLesson("Strategy");
         return string.Join(" | ", messages);
     }
 }

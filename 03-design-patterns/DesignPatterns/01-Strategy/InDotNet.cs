@@ -6,10 +6,10 @@ public static class InDotNet
     {
         var prices = new List<int> { 20, 10, 30 };
         prices.Sort((a, b) => a.CompareTo(b));
-        string ascending = string.Join(", ", prices);
+        string lowToHigh = string.Join(", ", prices);
 
         prices.Sort((a, b) => b.CompareTo(a));
-        string descending = string.Join(", ", prices);
-        return $"Tăng dần [{ascending}] | Giảm dần [{descending}]";
+        string highToLow = string.Join(", ", prices);
+        return $"Tăng dần [{lowToHigh}] | Giảm dần [{highToLow}]";
     }
 }

@@ -8,22 +8,22 @@ public class ExampleTests
     public void Execute_ChangesTitle()
     {
         var lesson = new Lesson("A");
-        var command = new RenameCommand(lesson, "B");
+        var edit = new RenameCommand(lesson, "B");
 
-        command.Execute();
+        edit.Execute();
 
         Assert.Equal("B", lesson.Title);
     }
 
     [Fact]
-    public void Undo_RestoresTitleAtExecutionTime()
+    public void Undo_BringsBackLastTitle()
     {
         var lesson = new Lesson("A");
-        var command = new RenameCommand(lesson, "B");
+        var edit = new RenameCommand(lesson, "B");
         lesson.Title = "Bản nháp";
 
-        command.Execute();
-        command.Undo();
+        edit.Execute();
+        edit.Undo();
 
         Assert.Equal("Bản nháp", lesson.Title);
     }

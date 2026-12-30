@@ -8,10 +8,10 @@ public class ExampleTests
     [InlineData("  b  ", "B", 10)]
     [InlineData("A", "B", 0)]
     [InlineData(" ", " ", 0)]
-    public void ChoiceGrader_ChecksAnswers(string answer, string expected, int score)
+    public void Choice_CheckScore(string answer, string rightAnswer, int expectedScore)
     {
-        var grader = new ChoiceGrader();
+        var checker = new ChoiceChecker();
 
-        Assert.Equal(score, grader.Grade(answer, expected));
+        Assert.Equal(expectedScore, checker.GetScore(answer, rightAnswer));
     }
 }

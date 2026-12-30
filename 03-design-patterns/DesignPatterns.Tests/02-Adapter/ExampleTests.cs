@@ -8,12 +8,12 @@ public class ExampleTests
     [InlineData(32, 0)]
     [InlineData(77, 25)]
     [InlineData(33, 0.555556)]
-    public void Adapter_ConvertsFahrenheit(double fahrenheit, double expected)
+    public void Fahrenheit_ToCelsius(double fahrenheit, double expectedCelsius)
     {
-        IThermometer thermometer = new SensorAdapter(new OldSensor(fahrenheit));
+        ITemperatureReader reader = new FahrenheitToCelsius(new OldSensor(fahrenheit));
 
-        double value = thermometer.ReadCelsius();
+        double celsius = reader.ReadCelsius();
 
-        Assert.Equal(expected, value, precision: 6);
+        Assert.Equal(expectedCelsius, celsius, precision: 6);
     }
 }

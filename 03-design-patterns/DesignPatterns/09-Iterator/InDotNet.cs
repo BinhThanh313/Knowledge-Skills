@@ -6,10 +6,10 @@ public static class InDotNet
     {
         IEnumerable<string> cards = new List<string> { "A", "B", "C" };
         using var iterator = cards.GetEnumerator();
-        var seen = new List<string>();
+        var seenCards = new List<string>();
         while (iterator.MoveNext())
-            seen.Add(iterator.Current);
+            seenCards.Add(iterator.Current);
 
-        return string.Join(" → ", seen);
+        return string.Join(" → ", seenCards);
     }
 }

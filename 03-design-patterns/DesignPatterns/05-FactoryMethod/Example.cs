@@ -1,46 +1,46 @@
 namespace DesignPatterns.FactoryMethod;
 
-public interface IChannel
+public interface IMessageSender
 {
     string Send(string message);
 }
 
-public class EmailChannel : IChannel
+public class EmailSender : IMessageSender
 {
     public string Send(string message) => $"Email | {message}";
 }
 
-public class SmsChannel : IChannel
+public class SmsSender : IMessageSender
 {
     public string Send(string message) => $"SMS | {message}";
 }
 
-public abstract class Announcer
+public abstract class SchoolNotice
 {
-    protected abstract IChannel CreateChannel();
+    protected abstract IMessageSender CreateSender();
 
-    public string Announce(string message)
+    public string Send(string message)
     {
-        IChannel channel = CreateChannel();
-        return channel.Send("[Trường A] " + message);
+        IMessageSender sender = CreateSender();
+        return sender.Send("[Trường A] " + message);
     }
 }
 
-public class EmailAnnouncer : Announcer
+public class EmailNotice : SchoolNotice
 {
-    protected override IChannel CreateChannel() => new EmailChannel();
+    protected override IMessageSender CreateSender() => new EmailSender();
 }
 
-public class SmsAnnouncer : Announcer
+public class SmsNotice : SchoolNotice
 {
-    protected override IChannel CreateChannel() => new SmsChannel();
+    protected override IMessageSender CreateSender() => new SmsSender();
 }
 
 public static class Example
 {
     public static string Run()
     {
-        Announcer announcer = new EmailAnnouncer();
-        return announcer.Announce("Có lịch học mới");
+        SchoolNotice notice = new EmailNotice();
+        return notice.Send("Có lịch học mới");
     }
 }

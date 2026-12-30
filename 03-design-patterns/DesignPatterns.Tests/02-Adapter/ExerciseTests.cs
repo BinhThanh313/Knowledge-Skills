@@ -7,18 +7,18 @@ public class ExerciseTests
     [Theory]
     [InlineData(273.15, 0)]
     [InlineData(298.15, 25)]
-    public void Adapter_ConvertsKelvin(double kelvin, double expected)
+    public void Kelvin_ToCelsius(double kelvin, double expectedCelsius)
     {
-        IThermometer thermometer = new KelvinAdapter(new KelvinSensor(kelvin));
+        ITemperatureReader reader = new KelvinToCelsius(new KelvinSensor(kelvin));
 
-        Assert.Equal(expected, thermometer.ReadCelsius(), precision: 6);
+        Assert.Equal(expectedCelsius, reader.ReadCelsius(), precision: 6);
     }
 
     [Fact]
-    public void Adapter_RejectsNegativeKelvin()
+    public void Kelvin_BelowZero_ThrowsError()
     {
-        var thermometer = new KelvinAdapter(new KelvinSensor(-1));
+        var reader = new KelvinToCelsius(new KelvinSensor(-1));
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => thermometer.ReadCelsius());
+        Assert.Throws<ArgumentOutOfRangeException>(() => reader.ReadCelsius());
     }
 }

@@ -9,22 +9,22 @@ public class ExerciseTests
     [InlineData(3, 36_000)]
     [InlineData(4, 40_000)]
     [InlineData(100, 40_000)]
-    public void CappedShipping_RespectsPriceLimit(int kilograms, int expected)
+    public void Delivery_PriceStopsAt40000(int kg, int expectedPrice)
     {
-        var checkout = new Checkout();
+        var order = new Order();
 
-        int fee = checkout.ShippingFee(kilograms, new CappedShipping());
+        int fee = order.GetDeliveryPrice(kg, new DeliveryWithPriceLimit());
 
-        Assert.Equal(expected, fee);
+        Assert.Equal(expectedPrice, fee);
     }
 
     [Theory]
     [InlineData(0)]
     [InlineData(-1)]
-    public void CappedShipping_RejectsInvalidWeight(int kilograms)
+    public void Delivery_WeightMustBePositive(int kg)
     {
-        var shipping = new CappedShipping();
+        var delivery = new DeliveryWithPriceLimit();
 
-        Assert.Throws<ArgumentOutOfRangeException>(() => shipping.Fee(kilograms));
+        Assert.Throws<ArgumentOutOfRangeException>(() => delivery.GetPrice(kg));
     }
 }

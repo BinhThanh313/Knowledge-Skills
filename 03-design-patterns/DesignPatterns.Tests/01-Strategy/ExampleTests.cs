@@ -5,25 +5,25 @@ namespace DesignPatterns.Tests.Strategy;
 public class ExampleTests
 {
     [Fact]
-    public void StandardShipping_TwoKilograms_Costs20000()
+    public void NormalDelivery_2kg_Costs20000()
     {
         // Arrange • Chuẩn bị
-        var checkout = new Checkout();
-        var shipping = new StandardShipping();
+        var order = new Order();
+        var delivery = new NormalDelivery();
 
         // Act • Thực hiện
-        int fee = checkout.ShippingFee(2, shipping);
+        int fee = order.GetDeliveryPrice(2, delivery);
 
         // Assert • Kiểm tra
         Assert.Equal(20_000, fee);
     }
 
     [Fact]
-    public void ExpressShipping_TwoKilograms_Costs30000()
+    public void FastDelivery_2kg_Costs30000()
     {
-        var checkout = new Checkout();
+        var order = new Order();
 
-        int fee = checkout.ShippingFee(2, new ExpressShipping());
+        int fee = order.GetDeliveryPrice(2, new FastDelivery());
 
         Assert.Equal(30_000, fee);
     }

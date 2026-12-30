@@ -7,16 +7,16 @@ public class ExampleTests
     [Fact]
     public void Email_KeepsSchoolName()
     {
-        var announcer = new EmailAnnouncer();
+        var notice = new EmailNotice();
 
-        Assert.Equal("Email | [Trường A] Lịch học", announcer.Announce("Lịch học"));
+        Assert.Equal("Email | [Trường A] Lịch học", notice.Send("Lịch học"));
     }
 
     [Fact]
     public void Sms_KeepsSchoolName()
     {
-        var announcer = new SmsAnnouncer();
+        var notice = new SmsNotice();
 
-        Assert.Equal("SMS | [Trường A] Lịch học", announcer.Announce("Lịch học"));
+        Assert.Equal("SMS | [Trường A] Lịch học", notice.Send("Lịch học"));
     }
 }
