@@ -33,6 +33,40 @@ public class KelvinToCelsius : ITemperatureReader
 #region Ngày 1 – Cơ bản
 // Đề bài: Chuyển đổi dữ liệu cân điện tử cũ trả về đơn vị pound (lb) sang kilôgam (kg) cho ứng dụng quản lý kho.
 
+public interface IWeightReader
+{
+    double ReadKilograms();
+}
+
+public class OldScale
+{
+    private readonly double pounds;
+
+    public OldScale(double pounds)
+    {
+        this.pounds = pounds;
+    }
+
+    public double ReadPounds() => pounds;
+}
+
+public class PoundToKilogram : IWeightReader
+{
+    private readonly OldScale scale;
+
+    public PoundToKilogram(OldScale scale)
+    {
+        this.scale = scale;
+    }
+
+    public double ReadKilograms()
+    {
+        double pounds = scale.ReadPounds();
+        ArgumentOutOfRangeException.ThrowIfNegative(pounds);
+        return pounds * 0.45359237;
+    }
+}
+
 #endregion
 
 #region Ngày 2 – Trung bình

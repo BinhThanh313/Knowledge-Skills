@@ -28,6 +28,57 @@ public class CommandHistory
 #region Ngày 1 – Cơ bản
 // Đề bài: Xây dựng bộ điều khiển quạt điện có hai lệnh tăng tốc độ và giảm tốc độ (giới hạn từ mức 0 đến 3).
 
+public class Fan
+{
+    public int Speed { get; private set; }
+
+    public void Increase()
+    {
+        if (Speed < 3)
+            Speed++;
+    }
+
+    public void Decrease()
+    {
+        if (Speed > 0)
+            Speed--;
+    }
+}
+
+public interface IFanCommand
+{
+    void Execute();
+}
+
+public class SpeedUpCommand : IFanCommand
+{
+    private readonly Fan fan;
+
+    public SpeedUpCommand(Fan fan)
+    {
+        this.fan = fan;
+    }
+
+    public void Execute() => fan.Increase();
+}
+
+public class SpeedDownCommand : IFanCommand
+{
+    private readonly Fan fan;
+
+    public SpeedDownCommand(Fan fan)
+    {
+        this.fan = fan;
+    }
+
+    public void Execute() => fan.Decrease();
+}
+
+public class FanRemote
+{
+    public void Press(IFanCommand command) => command.Execute();
+}
+
 #endregion
 
 #region Ngày 2 – Trung bình

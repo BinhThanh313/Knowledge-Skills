@@ -25,6 +25,42 @@ public partial class QuizBuilder
 #region Ngày 1 – Cơ bản
 // Đề bài: Tạo hồ sơ người dùng với các trường tùy chọn: tên hiển thị, tuổi, số điện thoại và địa chỉ.
 
+public record UserProfile(string? DisplayName, int? Age, string? Phone, string? Address);
+
+public class UserProfileBuilder
+{
+    private string? displayName;
+    private int? age;
+    private string? phone;
+    private string? address;
+
+    public UserProfileBuilder WithDisplayName(string displayName)
+    {
+        this.displayName = displayName;
+        return this;
+    }
+
+    public UserProfileBuilder WithAge(int age)
+    {
+        this.age = age;
+        return this;
+    }
+
+    public UserProfileBuilder WithPhone(string phone)
+    {
+        this.phone = phone;
+        return this;
+    }
+
+    public UserProfileBuilder WithAddress(string address)
+    {
+        this.address = address;
+        return this;
+    }
+
+    public UserProfile Build() => new(displayName, age, phone, address);
+}
+
 #endregion
 
 #region Ngày 2 – Trung bình

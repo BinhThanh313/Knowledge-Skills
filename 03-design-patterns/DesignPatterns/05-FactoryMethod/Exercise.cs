@@ -89,6 +89,34 @@ public class CatHouse : PetHouse
 }
 #endregion
 
+#region Ngày 1 – Cơ bản (Bài thêm 2)
+// Đề bài: Hai gara dùng chung quy trình xuất xe theo biển số: một gara tạo xe máy, một gara tạo ô tô.
+public interface IVihicle
+{
+    string Plate(string code);
+}
+public class Bike: IVihicle {
+    public string Plate(string code) => $"Bike: {code}";
+}
+public class Car: IVihicle {
+    public string Plate(string code) => $"Car: {code}";
+}
+public abstract class Gara 
+{
+    protected abstract IVihicle CreateVehicle();
+
+    public string Call(string code) => CreateVehicle().Plate(code);
+}
+public class BikeGara: Gara
+{
+    protected override IVihicle CreateVehicle() => new Bike();
+}
+public class CarGara: Gara
+{
+    protected override IVihicle CreateVehicle() => new Car();
+}
+#endregion
+
 #region Ngày 2 – Trung bình
 // Đề bài: Hệ thống xuất hóa đơn hỗ trợ PDF, Excel và HTML; mỗi trình xuất tự tạo đối tượng định dạng riêng nhưng dùng chung quy trình gắn tiêu đề và tổng kết.
 

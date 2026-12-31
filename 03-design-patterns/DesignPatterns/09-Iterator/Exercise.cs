@@ -27,6 +27,19 @@ public static class Review
 #region Ngày 1 – Cơ bản
 // Đề bài: Xây dựng hàng đợi số thứ tự tại phòng khám cho phép duyệt lần lượt từng bệnh nhân theo thứ tự đến.
 
+public class ClinicQueue
+{
+    private readonly List<string> patients = new();
+
+    public void Enqueue(string patientName) => patients.Add(patientName);
+
+    public IEnumerable<string> NextInOrder()
+    {
+        foreach (string patient in patients)
+            yield return patient;
+    }
+}
+
 #endregion
 
 #region Ngày 2 – Trung bình

@@ -19,6 +19,40 @@ public class WithIceCream : IDrink
 #region Ngày 1 – Cơ bản
 // Đề bài: Hệ thống đặt phòng khách sạn cho phép cộng thêm bữa sáng và đưa đón sân bay vào tổng tiền phòng.
 
+public interface IRoom
+{
+    int Price();
+}
+
+public class StandardRoom : IRoom
+{
+    public int Price() => 500_000;
+}
+
+public class WithBreakfast : IRoom
+{
+    private readonly IRoom room;
+
+    public WithBreakfast(IRoom room)
+    {
+        this.room = room;
+    }
+
+    public int Price() => room.Price() + 100_000;
+}
+
+public class WithAirportPickup : IRoom
+{
+    private readonly IRoom room;
+
+    public WithAirportPickup(IRoom room)
+    {
+        this.room = room;
+    }
+
+    public int Price() => room.Price() + 250_000;
+}
+
 #endregion
 
 #region Ngày 2 – Trung bình

@@ -36,6 +36,40 @@ public class LessonInbox
 #region Ngày 1 – Cơ bản
 // Đề bài: Khi trạm khí tượng cập nhật nhiệt độ mới, tất cả màn hình hiển thị đang kết nối đều tự động nhận và in ra nhiệt độ đó.
 
+public class WeatherStation
+{
+    public event Action<double>? TemperatureChanged;
+
+    public void SetTemperature(double celsius)
+    {
+        TemperatureChanged?.Invoke(celsius);
+    }
+}
+
+public class TemperatureDisplay
+{
+    private readonly List<string> logs = new();
+
+    public string Name { get; }
+    public IReadOnlyList<string> Logs => logs;
+
+    public TemperatureDisplay(string name)
+    {
+        Name = name;
+    }
+
+    public void Connect(WeatherStation station) => station.TemperatureChanged += Show;
+
+    public void Disconnect(WeatherStation station) => station.TemperatureChanged -= Show;
+
+    private void Show(double celsius)
+    {
+        string text = $"{Name}: {celsius} °C";
+        logs.Add(text);
+        Console.WriteLine(text);
+    }
+}
+
 #endregion
 
 #region Ngày 2 – Trung bình

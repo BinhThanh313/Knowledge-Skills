@@ -23,6 +23,43 @@ public class Practice : ICourseItem
 #region Ngày 1 – Cơ bản
 // Đề bài: Xây dựng thực đơn nhà hàng gồm món lẻ và set ăn chứa nhiều món lẻ, tính tổng lượng calo của cả set.
 
+public interface IMenuItem
+{
+    int Calories();
+}
+
+public class Dish : IMenuItem
+{
+    private readonly int calories;
+
+    public string Name { get; }
+
+    public Dish(string name, int calories)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(calories);
+        Name = name;
+        this.calories = calories;
+    }
+
+    public int Calories() => calories;
+}
+
+public class MealSet : IMenuItem
+{
+    private readonly List<IMenuItem> items = new();
+
+    public void Add(IMenuItem item) => items.Add(item);
+
+    public int Calories()
+    {
+        int total = 0;
+        foreach (IMenuItem item in items)
+            total += item.Calories();
+
+        return total;
+    }
+}
+
 #endregion
 
 #region Ngày 2 – Trung bình

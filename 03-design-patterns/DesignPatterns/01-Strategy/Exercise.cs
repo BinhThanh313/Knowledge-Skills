@@ -16,6 +16,34 @@ public class DeliveryWithPriceLimit : IDelivery
 #region Ngày 1 – Cơ bản
 // Đề bài: Tính cước taxi theo quãng đường áp dụng đơn giá ban ngày hoặc ban đêm.
 
+public interface ITaxiFare
+{
+    int GetPrice(int km);
+}
+
+public class DayFare : ITaxiFare
+{
+    public int GetPrice(int km)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(km);
+        return km * 12_000;
+    }
+}
+
+public class NightFare : ITaxiFare
+{
+    public int GetPrice(int km)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(km);
+        return km * 15_000;
+    }
+}
+
+public class TaxiTrip
+{
+    public int CalculateFare(int km, ITaxiFare fare) => fare.GetPrice(km);
+}
+
 #endregion
 
 #region Ngày 2 – Trung bình
